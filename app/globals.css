@@ -66,3 +66,34 @@ textarea {
   background: var(--accent-soft);
   color: var(--ink);
 }
+
+/* Sketchbook scroll lock — class toggled on <html> from Sketchbook.tsx */
+html.sketchbook-snap {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  background: #d9c6a0;
+}
+
+html.sketchbook-snap body {
+  overflow-x: hidden;
+  background: transparent;
+}
+
+/* Phone / portrait: pages swipe sideways; window scroll is locked. */
+html.sketchbook-snap.sketchbook-mobile {
+  scroll-snap-type: none;
+  overflow: hidden;
+  height: 100%;
+}
+
+html.sketchbook-snap.sketchbook-mobile body {
+  overflow: hidden;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.sketchbook-snap {
+    scroll-behavior: auto;
+  }
+}
