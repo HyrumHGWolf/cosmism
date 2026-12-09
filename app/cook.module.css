@@ -227,6 +227,25 @@
   -webkit-user-drag: none;
 }
 
+/* Cover: drawing lifts with its caption on hover */
+.artStage[data-focus="cover"] .piece:has(.pieceHit) .pieceImg {
+  transform-origin: 50% 85%;
+  transition: transform 200ms ease;
+}
+
+.artStage[data-focus="cover"] .piece:has(.pieceHit):hover .pieceImg {
+  transform: translate(1.2px, -2.2px) rotate(-0.95deg) skewX(-0.45deg);
+}
+
+/* Full-drawing hit target on the cover collage */
+.pieceHit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  pointer-events: none;
+}
+
 /* Captions ride under each drawing — centered on the piece */
 .coverContents {
   display: contents;
@@ -449,7 +468,8 @@
 }
 
 .inkAffordance:hover,
-.inkAffordance:focus-visible {
+.inkAffordance:focus-visible,
+.artStage[data-focus="cover"] .piece:hover .inkAffordance {
   transform: translate(1.2px, -2.2px) rotate(-0.95deg) skewX(-0.45deg);
 }
 
@@ -483,6 +503,7 @@
 
 .inkAffordance:hover .inkWord,
 .inkAffordance:focus-visible .inkWord,
+.artStage[data-focus="cover"] .piece:hover .inkWord,
 .heroJumpGroup:hover .inkWord,
 .heroJumpGroup:has(.heroJump:focus-visible) .inkWord {
   transform: translateY(var(--ink-lift, -2px)) rotate(var(--ink-twist, -0.7deg));
@@ -521,23 +542,27 @@
 }
 
 .inkRuleHover:hover .inkRule,
-.inkRuleHover:focus-visible .inkRule {
+.inkRuleHover:focus-visible .inkRule,
+.artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule {
   opacity: 0.92;
   transform: translateY(0);
 }
 
 .inkRuleHover:hover .inkRule path,
-.inkRuleHover:focus-visible .inkRule path {
+.inkRuleHover:focus-visible .inkRule path,
+.artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule path {
   stroke-dashoffset: 0;
 }
 
 .inkRuleHover:hover .inkRule path:nth-child(2),
-.inkRuleHover:focus-visible .inkRule path:nth-child(2) {
+.inkRuleHover:focus-visible .inkRule path:nth-child(2),
+.artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule path:nth-child(2) {
   transition-delay: 40ms;
 }
 
 .inkRuleHover:hover .inkRule path:nth-child(3),
-.inkRuleHover:focus-visible .inkRule path:nth-child(3) {
+.inkRuleHover:focus-visible .inkRule path:nth-child(3),
+.artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule path:nth-child(3) {
   transition-delay: 70ms;
 }
 
@@ -589,12 +614,18 @@
   .inkRule,
   .inkRule path,
   .heroJumpGroup,
-  .heroRule {
+  .heroRule,
+  .artStage[data-focus="cover"] .piece:has(.pieceHit) .pieceImg {
     transition: none;
+  }
+
+  .artStage[data-focus="cover"] .piece:has(.pieceHit):hover .pieceImg {
+    transform: none;
   }
 
   .inkAffordance:hover,
   .inkAffordance:focus-visible,
+  .artStage[data-focus="cover"] .piece:hover .inkAffordance,
   .inkLight:hover,
   .inkLight:focus-visible,
   .heroJumpGroup:hover,
@@ -604,6 +635,7 @@
 
   .inkAffordance:hover .inkWord,
   .inkAffordance:focus-visible .inkWord,
+  .artStage[data-focus="cover"] .piece:hover .inkWord,
   .heroJumpGroup:hover .inkWord,
   .heroJumpGroup:has(.heroJump:focus-visible) .inkWord {
     transform: none;
@@ -611,7 +643,8 @@
 
   .inkRuleHover .inkRule,
   .inkRuleHover:hover .inkRule,
-  .inkRuleHover:focus-visible .inkRule {
+  .inkRuleHover:focus-visible .inkRule,
+  .artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule {
     opacity: 0.85;
     transform: none;
   }
@@ -801,7 +834,8 @@
   pointer-events: auto;
 }
 
-/* Captions live under pointer-events:none artSticky — re-enable the links */
+/* Captions + drawings live under pointer-events:none artSticky — re-enable hits */
+.page[data-active-chapter="cover"] .pieceHit,
 .page[data-active-chapter="cover"] .pieceCaption,
 .page[data-active-chapter="cover"] .captionGlass,
 .page[data-active-chapter="cover"] .captionGlass a {
@@ -814,7 +848,8 @@
 }
 
 .caption .inkAffordance:hover,
-.caption .inkAffordance:focus-visible {
+.caption .inkAffordance:focus-visible,
+.artStage[data-focus="cover"] .piece:hover .pieceCaption .inkAffordance {
   color: var(--ink);
 }
 
@@ -2039,6 +2074,7 @@
     pointer-events: auto;
   }
 
+  .page[data-active-chapter="cover"] .pieceHit,
   .page[data-active-chapter="cover"] .pieceCaption,
   .page[data-active-chapter="cover"] .captionGlass,
   .page[data-active-chapter="cover"] .captionGlass a {

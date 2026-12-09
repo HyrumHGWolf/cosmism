@@ -132,7 +132,7 @@ function CaptionGlass({ children }: { children: ReactNode }) {
 const COVER_CAPTIONS: Partial<
   Record<
     PieceId,
-    { href: string; numeral: string; label: string; delay: number }
+    { href: string; numeral?: string; label: string; delay?: number }
   >
 > = {
   elevation: { href: "#task", numeral: "i.", label: "Common Task", delay: 200 },
@@ -140,9 +140,21 @@ const COVER_CAPTIONS: Partial<
   pillar: { href: "#duty", numeral: "iii.", label: "four pillars", delay: 440 },
   tower: { href: "#building", numeral: "iv.", label: "first building", delay: 560 },
   battlement: { href: "#contact", numeral: "v.", label: "come to work", delay: 680 },
+  /** No caption — click advances to the next page */
+  window: { href: "#task", label: "Turn the page" },
 };
 
-function Piece({ id, caption }: { id: PieceId; caption?: ReactNode }) {
+function Piece({
+  id,
+  caption,
+  href,
+  label,
+}: {
+  id: PieceId;
+  caption?: ReactNode;
+  href?: string;
+  label?: string;
+}) {
   const { src, ink, ratio } = PIECES[id];
   const [x, y, w, h] = ink;
   const vars = {
@@ -157,6 +169,14 @@ function Piece({ id, caption }: { id: PieceId; caption?: ReactNode }) {
     <div className={styles.piece} data-piece={id} style={vars}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={styles.pieceImg} src={src} alt="" draggable={false} />
+      {href ? (
+        <a
+          className={styles.pieceHit}
+          href={href}
+          aria-label={label ?? undefined}
+          {...scribbleOnHover()}
+        />
+      ) : null}
       {caption}
     </div>
   );
@@ -721,15 +741,24 @@ export function Sketchbook() {
               <nav className={styles.coverContents} aria-label="Contents">
                 {PIECE_ORDER.map((id) => {
                   const cap = COVER_CAPTIONS[id];
+                  const showCaption = Boolean(cap?.numeral);
                   return (
                     <Piece
                       key={id}
                       id={id}
+                      href={cap?.href}
+                      label={
+                        cap
+                          ? cap.numeral
+                            ? `${cap.numeral} ${cap.label}`
+                            : cap.label
+                          : undefined
+                      }
                       caption={
-                        cap ? (
+                        showCaption && cap ? (
                           <div className={styles.pieceCaption}>
                             <CaptionGlass>
-                              <Reveal as="div" delay={cap.delay}>
+                              <Reveal as="div" delay={cap.delay ?? 0}>
                                 <InkLink
                                   href={cap.href}
                                   leading={
