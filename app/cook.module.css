@@ -22,22 +22,8 @@
   /* Page-corner hint; kept inside the gutter so it clears the footer note. */
   --corner: clamp(1.9rem, calc(var(--gutter) + 2px), 3.1rem);
 
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  min-height: 100dvh;
-  color: var(--ink);
-}
-
-/* Paper lives on a fixed layer so scrolling never repaints it. */
-.page::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: var(--paper);
-  background-image:
+  /* Shared sheet stack — wafers mirror this through the collage */
+  --paper-stack:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E"),
     radial-gradient(
       circle at 13% 82%,
@@ -73,7 +59,7 @@
       var(--paper-lo) 80%,
       var(--paper-edge) 100%
     );
-  background-size:
+  --paper-stack-size:
     140px 140px,
     100% 100%,
     100% 100%,
@@ -81,10 +67,30 @@
     100% 100%,
     100% 100%,
     100% 100%;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+  --paper-stack-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat,
     no-repeat, no-repeat;
-  background-blend-mode: soft-light, normal, normal, normal, normal, normal,
+  --paper-stack-blend: soft-light, normal, normal, normal, normal, normal,
     normal;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100dvh;
+  color: var(--ink);
+}
+
+/* Paper lives on a fixed layer so scrolling never repaints it. */
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--paper);
+  background-image: var(--paper-stack);
+  background-size: var(--paper-stack-size);
+  background-repeat: var(--paper-stack-repeat);
+  background-blend-mode: var(--paper-stack-blend);
 }
 
 :global(html.sketchbook-snap) {
@@ -141,6 +147,11 @@
   /* PNG padding around the ink must never widen the page on phones. */
   overflow: clip;
   pointer-events: none;
+}
+
+/* Cover: let labels hang just under the drawings */
+.page[data-active-chapter="cover"] .artSticky {
+  overflow: visible;
 }
 
 .artStageShell {
@@ -214,6 +225,104 @@
   top: calc(-100% * var(--iy) / var(--ih));
   user-select: none;
   -webkit-user-drag: none;
+}
+
+/* Captions ride under each drawing — centered on the piece */
+.coverContents {
+  display: contents;
+}
+
+.pieceCaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.35cqw);
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 1.8cqw, 1.9rem);
+  line-height: 1.05;
+  color: var(--ink-soft);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.pieceCaption .reveal {
+  display: inline-block;
+  width: max-content;
+  translate: none;
+}
+
+.artStage[data-focus="cover"] .pieceCaption {
+  opacity: 1;
+}
+
+.artStage[data-cover-armed="true"] .pieceCaption .reveal {
+  opacity: 1;
+  transition: opacity 0.8s ease var(--d, 0ms);
+}
+
+.artStage:not([data-focus="cover"]) .pieceCaption {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * Looking-glass wafer: full-viewport paper clipped to this text box,
+ * so the sheet behind the collage shows through at that screen spot.
+ */
+.captionGlass {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.02em 0.08em;
+  line-height: inherit;
+  white-space: nowrap;
+  pointer-events: auto;
+  vertical-align: baseline;
+  isolation: isolate;
+}
+
+.coverHero .captionGlass {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* Underline sits under the text without fattening the wafer */
+.captionGlass a,
+.captionGlass button {
+  position: relative;
+}
+
+.captionGlass a > svg,
+.captionGlass button > svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.92em;
+  width: 100%;
+  margin: 0;
+}
+
+.captionGlassPane {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--paper);
+  background-image: var(--paper-stack);
+  background-size: var(--paper-stack-size);
+  background-repeat: var(--paper-stack-repeat);
+  background-blend-mode: var(--paper-stack-blend);
+  clip-path: inset(
+    var(--glass-top, 0px) var(--glass-right, 100%) var(--glass-bottom, 100%)
+      var(--glass-left, 100%)
+  );
 }
 
 /* Tall drawings are sized by height, wide ones by width. */
@@ -633,6 +742,13 @@
   width: 19%;
 }
 
+.coverHero .heroJumpGroup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
 .coverHero .heroRule {
   width: min(100%, 14cqw);
   height: auto;
@@ -654,6 +770,16 @@
   line-height: 1.05;
   white-space: nowrap;
   color: var(--ink-soft);
+}
+
+/* Cover board has no TOC links now; pass clicks through except the hero */
+.cover .coverBoardShell,
+.cover .coverBoard {
+  pointer-events: none;
+}
+
+.cover .coverHero {
+  pointer-events: auto;
 }
 
 .caption .inkAffordance {
@@ -680,27 +806,13 @@
   color: var(--ink-faint);
 }
 
-/* Captions locked to their drawings — same places as before */
+/* Legacy board captions — labels live on .pieceCaption now */
 .capTask,
+.capMuseum,
 .capDuty,
-.capBuilding {
-  top: 91.6%;
-  transform: translateX(-50%);
-}
-
-.capTask { left: 21.2%; }
-.capBuilding { left: 53%; }
-.capDuty { left: 67%; }
-
-.capMuseum {
-  left: 56.5%;
-  top: 34%;
-  transform: translateX(-50%);
-}
-
+.capBuilding,
 .capContact {
-  left: 84%;
-  top: 35%;
+  display: none;
 }
 
 .scrollCueSlot {
@@ -1875,50 +1987,27 @@
     display: none;
   }
 
-  /* Captions centered on their drawings (left = image center) */
-  .cover .capTask,
-  .cover .capMuseum,
-  .cover .capDuty,
-  .cover .capBuilding,
-  .cover .capContact {
-    transform: translateX(-50%);
-  }
-
-  .cover .capTask {
-    left: 36.7%;
-    top: 93.5%;
-  }
-
-  .cover .capMuseum {
-    left: 37.9%;
-    top: 45.7%;
-  }
-
-  .cover .capDuty {
-    left: 83%;
-    top: 59%;
-  }
-
-  .cover .capBuilding {
-    left: 83%;
-    top: 92%;
-  }
-
-  /* Left edge of the caption meets the battlement ink, not past it */
-  .cover .capContact {
-    left: 44%;
-    top: 17%;
-    transform: none;
-  }
-
-  .cover .caption {
+  .pieceCaption {
     font-size: clamp(1.02rem, 4.4vw, 1.28rem);
+    top: calc(100% + 0.2rem);
+  }
+
+  .coverHero {
     z-index: 4;
   }
 
-  .coverHero,
-  .cover .caption {
-    z-index: 4;
+  .page[data-active-chapter="cover"] .artSticky {
+    overflow: visible;
+  }
+
+  /* Cover board is empty of TOC now — clicks go to piece captions */
+  .cover .coverBoardShell,
+  .cover .coverBoard {
+    pointer-events: none;
+  }
+
+  .cover .coverHero {
+    pointer-events: auto;
   }
 
   /* Text follows the image in normal flow — no sticky sheet overlay */

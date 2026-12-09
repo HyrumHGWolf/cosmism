@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -85,7 +86,64 @@ const PIECE_ORDER: PieceId[] = [
   "battlement",
 ];
 
-function Piece({ id }: { id: PieceId }) {
+/**
+ * Tight wafer that samples the back paper at this screen spot —
+ * like bringing the sheet forward through a looking-glass cutout.
+ */
+function CaptionGlass({ children }: { children: ReactNode }) {
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const paneRef = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const pane = paneRef.current;
+    if (!root || !pane) return;
+
+    const sync = () => {
+      const rect = root.getBoundingClientRect();
+      const right = Math.max(0, window.innerWidth - rect.right);
+      const bottom = Math.max(0, window.innerHeight - rect.bottom);
+      pane.style.setProperty("--glass-top", `${Math.max(0, rect.top)}px`);
+      pane.style.setProperty("--glass-right", `${right}px`);
+      pane.style.setProperty("--glass-bottom", `${bottom}px`);
+      pane.style.setProperty("--glass-left", `${Math.max(0, rect.left)}px`);
+    };
+
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(root);
+    window.addEventListener("scroll", sync, true);
+    window.addEventListener("resize", sync);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("scroll", sync, true);
+      window.removeEventListener("resize", sync);
+    };
+  }, []);
+
+  return (
+    <span ref={rootRef} className={styles.captionGlass}>
+      <span ref={paneRef} className={styles.captionGlassPane} aria-hidden="true" />
+      {children}
+    </span>
+  );
+}
+
+/** Cover TOC labels — ride under each drawing so they stay centered with it. */
+const COVER_CAPTIONS: Partial<
+  Record<
+    PieceId,
+    { href: string; numeral: string; label: string; delay: number }
+  >
+> = {
+  elevation: { href: "#task", numeral: "i.", label: "Common Task", delay: 200 },
+  floorPlan: { href: "#museum", numeral: "ii.", label: "temple-museum", delay: 320 },
+  pillar: { href: "#duty", numeral: "iii.", label: "four pillars", delay: 440 },
+  tower: { href: "#building", numeral: "iv.", label: "first building", delay: 560 },
+  battlement: { href: "#contact", numeral: "v.", label: "come to work", delay: 680 },
+};
+
+function Piece({ id, caption }: { id: PieceId; caption?: ReactNode }) {
   const { src, ink, ratio } = PIECES[id];
   const [x, y, w, h] = ink;
   const vars = {
@@ -100,6 +158,7 @@ function Piece({ id }: { id: PieceId }) {
     <div className={styles.piece} data-piece={id} style={vars}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={styles.pieceImg} src={src} alt="" draggable={false} />
+      {caption}
     </div>
   );
 }
@@ -650,18 +709,51 @@ export function Sketchbook() {
   return (
     <main className={styles.page} data-active-chapter={chapter}>
       <div className={styles.story}>
-        <div className={styles.artSticky} aria-hidden="true">
+        <div
+          className={styles.artSticky}
+          aria-hidden={chapter === "cover" ? undefined : true}
+        >
           <div className={styles.artStageShell}>
-            <div className={`${styles.frame} ${styles.artStage}`} data-focus={chapter}>
-              {PIECE_ORDER.map((id) => (
-                <Piece key={id} id={id} />
-              ))}
+            <div
+              className={`${styles.frame} ${styles.artStage}`}
+              data-focus={chapter}
+              data-cover-armed={is("cover") ? "true" : "false"}
+            >
+              <nav className={styles.coverContents} aria-label="Contents">
+                {PIECE_ORDER.map((id) => {
+                  const cap = COVER_CAPTIONS[id];
+                  return (
+                    <Piece
+                      key={id}
+                      id={id}
+                      caption={
+                        cap ? (
+                          <div className={styles.pieceCaption}>
+                            <CaptionGlass>
+                              <Reveal as="div" delay={cap.delay}>
+                                <InkLink
+                                  href={cap.href}
+                                  leading={
+                                    <span className={styles.numeral}>{cap.numeral}</span>
+                                  }
+                                >
+                                  {cap.label}
+                                </InkLink>
+                              </Reveal>
+                            </CaptionGlass>
+                          </div>
+                        ) : null
+                      }
+                    />
+                  );
+                })}
+              </nav>
             </div>
           </div>
         </div>
 
         <div className={styles.chapters} ref={chaptersRef}>
-          {/* COVER: the sheet of studies, captioned like a contents page */}
+          {/* COVER: hero scribble; piece captions ride under the drawings above */}
           <section {...chapterProps("cover", "Sketchbook cover", styles.cover)}>
             <div className={styles.frame}>
               <div className={styles.coverBoardShell}>
@@ -669,47 +761,25 @@ export function Sketchbook() {
                 <h1 className={styles.srOnly}>Temple of Divine Wisdom</h1>
                 <div className={styles.coverHero}>
                   <div className={styles.heroJumpGroup}>
-                    <HandwrittenNote
-                      as="button"
-                      type="button"
-                      className={`${styles.hero} ${styles.heroJump}`}
-                      wordClassName={styles.inkWord}
-                      armed={is("cover")}
-                      delay={250}
-                      tilt={-2.2}
-                      aria-label="Go to the Common Task"
-                      {...scribbleOnHover()}
-                      onClick={() => scrollToChapter("task")}
-                    >
-                      resurrection starts here
-                    </HandwrittenNote>
+                    <CaptionGlass>
+                      <HandwrittenNote
+                        as="button"
+                        type="button"
+                        className={`${styles.hero} ${styles.heroJump}`}
+                        wordClassName={styles.inkWord}
+                        armed={is("cover")}
+                        delay={250}
+                        tilt={-2.2}
+                        aria-label="Go to the Common Task"
+                        {...scribbleOnHover()}
+                        onClick={() => scrollToChapter("task")}
+                      >
+                        resurrection starts here
+                      </HandwrittenNote>
+                    </CaptionGlass>
                     <Mark kind="underline" className={styles.heroRule} delay={1400} />
                   </div>
                 </div>
-
-                <nav className={styles.contents} aria-label="Contents">
-                  {(
-                    [
-                      ["task", styles.capTask, "#task", "i.", "Common Task", 200],
-                      ["museum", styles.capMuseum, "#museum", "ii.", "temple-museum", 320],
-                      ["duty", styles.capDuty, "#duty", "iii.", "four pillars", 440],
-                      ["building", styles.capBuilding, "#building", "iv.", "first building", 560],
-                      ["contact", styles.capContact, "#contact", "v.", "come to work", 680],
-                    ] as const
-                  ).map(([id, cls, href, numeral, label, delay]) => (
-                    <div key={id} className={`${styles.caption} ${cls}`}>
-                      <Reveal as="div" delay={delay}>
-                        <InkLink
-                          href={href}
-                          leading={<span className={styles.numeral}>{numeral}</span>}
-                        >
-                          {label}
-                        </InkLink>
-                      </Reveal>
-                    </div>
-                  ))}
-                </nav>
-
               </div>
               </div>
             </div>
