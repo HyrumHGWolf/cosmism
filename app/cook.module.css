@@ -784,13 +784,27 @@
   color: var(--ink-soft);
 }
 
-/* Cover board has no TOC links now; pass clicks through except the hero */
+/*
+ * Cover chapter sits above the art stage — pass clicks through to the
+ * piece captions, except the hero jump which lives on the board.
+ */
+.page[data-active-chapter="cover"] .chapters,
+.cover,
+.cover .frame,
 .cover .coverBoardShell,
 .cover .coverBoard {
   pointer-events: none;
 }
 
-.cover .coverHero {
+.page[data-active-chapter="cover"] .coverHero,
+.page[data-active-chapter="cover"] .coverHero * {
+  pointer-events: auto;
+}
+
+/* Captions live under pointer-events:none artSticky — re-enable the links */
+.page[data-active-chapter="cover"] .pieceCaption,
+.page[data-active-chapter="cover"] .captionGlass,
+.page[data-active-chapter="cover"] .captionGlass a {
   pointer-events: auto;
 }
 
@@ -2012,13 +2026,22 @@
     overflow: visible;
   }
 
-  /* Cover board is empty of TOC now — clicks go to piece captions */
+  .page[data-active-chapter="cover"] .chapters,
+  .cover,
+  .cover .frame,
   .cover .coverBoardShell,
   .cover .coverBoard {
     pointer-events: none;
   }
 
-  .cover .coverHero {
+  .page[data-active-chapter="cover"] .coverHero,
+  .page[data-active-chapter="cover"] .coverHero * {
+    pointer-events: auto;
+  }
+
+  .page[data-active-chapter="cover"] .pieceCaption,
+  .page[data-active-chapter="cover"] .captionGlass,
+  .page[data-active-chapter="cover"] .captionGlass a {
     pointer-events: auto;
   }
 
