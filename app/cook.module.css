@@ -310,19 +310,31 @@
 }
 
 .captionGlassPane {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  inset: -0.05em -0.1em;
   z-index: -1;
   pointer-events: none;
+  border-radius: 50%;
   background-color: var(--paper);
   background-image: var(--paper-stack);
-  background-size: var(--paper-stack-size);
+  background-size:
+    140px 140px,
+    var(--glass-vw, 100vw) var(--glass-vh, 100vh),
+    var(--glass-vw, 100vw) var(--glass-vh, 100vh),
+    var(--glass-vw, 100vw) var(--glass-vh, 100vh),
+    var(--glass-vw, 100vw) var(--glass-vh, 100vh),
+    var(--glass-vw, 100vw) var(--glass-vh, 100vh),
+    var(--glass-vw, 100vw) var(--glass-vh, 100vh);
+  background-position:
+    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
+    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
+    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
+    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
+    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
+    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
+    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px));
   background-repeat: var(--paper-stack-repeat);
   background-blend-mode: var(--paper-stack-blend);
-  clip-path: inset(
-    var(--glass-top, 0px) var(--glass-right, 100%) var(--glass-bottom, 100%)
-      var(--glass-left, 100%)
-  );
 }
 
 /* Tall drawings are sized by height, wide ones by width. */

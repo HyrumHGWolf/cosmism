@@ -100,18 +100,17 @@ function CaptionGlass({ children }: { children: ReactNode }) {
     if (!root || !pane) return;
 
     const sync = () => {
-      const rect = root.getBoundingClientRect();
-      const right = Math.max(0, window.innerWidth - rect.right);
-      const bottom = Math.max(0, window.innerHeight - rect.bottom);
-      pane.style.setProperty("--glass-top", `${Math.max(0, rect.top)}px`);
-      pane.style.setProperty("--glass-right", `${right}px`);
-      pane.style.setProperty("--glass-bottom", `${bottom}px`);
-      pane.style.setProperty("--glass-left", `${Math.max(0, rect.left)}px`);
+      const rect = pane.getBoundingClientRect();
+      pane.style.setProperty("--glass-x", `${rect.left}px`);
+      pane.style.setProperty("--glass-y", `${rect.top}px`);
+      pane.style.setProperty("--glass-vw", `${window.innerWidth}px`);
+      pane.style.setProperty("--glass-vh", `${window.innerHeight}px`);
     };
 
     sync();
     const ro = new ResizeObserver(sync);
     ro.observe(root);
+    ro.observe(pane);
     window.addEventListener("scroll", sync, true);
     window.addEventListener("resize", sync);
     return () => {
