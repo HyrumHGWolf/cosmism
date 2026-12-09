@@ -95,10 +95,20 @@ function Piece({ id }: { id: PieceId }) {
     "--iw": w,
     "--ih": h,
   } as CSSProperties;
+
   return (
     <div className={styles.piece} data-piece={id} style={vars}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={styles.pieceImg} src={src} alt="" draggable={false} />
+    </div>
+  );
+}
+
+/** Phone chapter header art — scrolls away with the page. */
+function ChapterArt({ piece }: { piece: PieceId }) {
+  return (
+    <div className={styles.chapterArt} aria-hidden="true">
+      <Piece id={piece} />
     </div>
   );
 }
@@ -123,6 +133,71 @@ const MARKS = {
   arrowRight: {
     viewBox: "0 0 120 40",
     d: ["M4 22 C 34 30, 76 30, 110 18", "M110 18 L 98 14", "M110 18 L 101 27"],
+  },
+  /**
+   * Phone connectors: compact marks that live in the gap between a note
+   * and the drawing above it. Tip near the top edge, base near the bottom —
+   * CSS keeps them clear of both image and text.
+   */
+  hookUp: {
+    viewBox: "0 0 72 96",
+    d: [
+      "M26 90 C 16 70, 14 48, 26 30 C 34 18, 44 11, 50 6",
+      "M50 6 L 32 22",
+      "M50 6 L 62 24",
+    ],
+  },
+  hookUpRight: {
+    viewBox: "0 0 96 96",
+    d: [
+      "M20 90 C 18 66, 28 44, 46 28 C 58 18, 72 11, 82 6",
+      "M82 6 L 62 18",
+      "M82 6 L 80 28",
+    ],
+  },
+  hookUpCenter: {
+    viewBox: "0 0 64 96",
+    d: [
+      "M32 90 C 20 68, 18 46, 26 28 C 32 18, 38 11, 42 6",
+      "M42 6 L 26 22",
+      "M42 6 L 54 24",
+    ],
+  },
+  /** Phone: from a side note, curve left into a centered drawing. */
+  hookLeft: {
+    viewBox: "0 0 88 52",
+    d: [
+      "M80 34 C 58 42, 34 36, 12 16",
+      "M12 16 L 26 12",
+      "M12 16 L 22 28",
+    ],
+  },
+  /** Phone: from a left-side note, curve right into a centered drawing. */
+  hookRight: {
+    viewBox: "0 0 88 52",
+    d: [
+      "M8 34 C 30 42, 54 36, 76 16",
+      "M76 16 L 62 12",
+      "M76 16 L 66 28",
+    ],
+  },
+  /** Phone: from text above-left — soft drop, then ease horizontal into the drawing. */
+  hookDownRight: {
+    viewBox: "0 0 120 110",
+    d: [
+      "M16 10 C 22 36, 30 58, 42 72 C 56 86, 78 92, 108 90",
+      "M108 90 L 92 80",
+      "M108 90 L 96 102",
+    ],
+  },
+  /** Phone: from the left of a note, up into the bottom-left of the art. */
+  hookUpLeft: {
+    viewBox: "0 0 80 100",
+    d: [
+      "M60 94 C 52 72, 30 48, 20 26 C 16 16, 14 8, 18 4",
+      "M18 4 L 6 14",
+      "M18 4 L 30 14",
+    ],
   },
   tick: {
     viewBox: "0 0 60 10",
@@ -359,30 +434,65 @@ export function Sketchbook() {
   const [chapter, setChapter] = useState<ChapterId>("cover");
   /** False while scrolling/snapping: hides text so mid-states stay clean. */
   const [settled, setSettled] = useState(true);
+  const [isPhone, setIsPhone] = useState(false);
   const chapterRefs = useRef<Partial<Record<ChapterId, HTMLElement | null>>>(
     {},
   );
+  const chaptersRef = useRef<HTMLDivElement | null>(null);
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** Stops the Russian→English hover scribble when the pointer leaves. */
   const stopTaskScribble = useRef<(() => void) | null>(null);
   useJournalSounds();
 
+  const mobileBookMq = () =>
+    window.matchMedia("(max-width: 640px), (max-aspect-ratio: 5/4)");
+
+  /** Desktop delay, or phone delay — phone runs top-of-page first. */
+  const d = (desktop: number, phone: number) => (isPhone ? phone : desktop);
+
+  const scrollToChapter = (id: ChapterId, behavior: ScrollBehavior = "smooth") => {
+    const el = chapterRefs.current[id];
+    if (!el) return;
+    if (mobileBookMq().matches) {
+      el.scrollIntoView({ behavior, inline: "start", block: "nearest" });
+    } else {
+      el.scrollIntoView({ behavior, block: "start" });
+    }
+  };
+
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("sketchbook-snap");
-    return () => root.classList.remove("sketchbook-snap");
+    const syncMobileClass = () => {
+      const phone = mobileBookMq().matches;
+      root.classList.toggle("sketchbook-mobile", phone);
+      setIsPhone(phone);
+    };
+    syncMobileClass();
+    const mq = mobileBookMq();
+    mq.addEventListener("change", syncMobileClass);
+    return () => {
+      root.classList.remove("sketchbook-snap", "sketchbook-mobile");
+      mq.removeEventListener("change", syncMobileClass);
+    };
   }, []);
 
   useEffect(() => {
     const ratios = new Map<ChapterId, number>();
+    let io: IntersectionObserver | null = null;
+    let scroller: HTMLElement | Window = window;
+    let resting: ChapterId = "cover";
+    let turned = false;
 
     const nearestChapter = (): ChapterId => {
+      const mobile = mobileBookMq().matches;
       let best: ChapterId = "cover";
       let bestDist = Number.POSITIVE_INFINITY;
       for (const id of CHAPTERS) {
         const el = chapterRefs.current[id];
         if (!el) continue;
-        const dist = Math.abs(el.getBoundingClientRect().top);
+        const rect = el.getBoundingClientRect();
+        const dist = mobile ? Math.abs(rect.left) : Math.abs(rect.top);
         if (dist < bestDist) {
           bestDist = dist;
           best = id;
@@ -393,8 +503,6 @@ export function Sketchbook() {
 
     // One flip per gesture, heard as the next page takes over rather than
     // after it lands; a contents jump across several chapters is one turn.
-    let resting = nearestChapter();
-    let turned = false;
     const turnTo = (id: ChapterId) => {
       if (turned || id === resting) return;
       turned = true;
@@ -425,31 +533,10 @@ export function Sketchbook() {
       setSettled(true);
     };
 
-    const nodes = CHAPTERS.map((id) => chapterRefs.current[id]).filter(
-      Boolean,
-    ) as HTMLElement[];
-    if (!nodes.length) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const id = entry.target.getAttribute(
-            "data-chapter",
-          ) as ChapterId | null;
-          if (!id) continue;
-          ratios.set(id, entry.intersectionRatio);
-        }
-        pickFocus();
-      },
-      { threshold: [0, 0.25, 0.4, 0.55, 0.65, 0.75, 0.9, 1] },
-    );
-
-    for (const node of nodes) io.observe(node);
-
     const onScroll = () => {
-      setSettled(false);
+      // Don't blank the sheet during horizontal phone swipes.
+      if (!mobileBookMq().matches) setSettled(false);
       if (settleTimer.current) clearTimeout(settleTimer.current);
-      // Fallback when scrollend is missing (older Safari).
       settleTimer.current = setTimeout(settle, 160);
     };
 
@@ -458,25 +545,95 @@ export function Sketchbook() {
       settle();
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("scrollend", onScrollEnd);
+    const bind = () => {
+      io?.disconnect();
+      if (scroller === window) {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("scrollend", onScrollEnd);
+      } else {
+        scroller.removeEventListener("scroll", onScroll);
+        scroller.removeEventListener("scrollend", onScrollEnd);
+      }
+
+      const nodes = CHAPTERS.map((id) => chapterRefs.current[id]).filter(
+        Boolean,
+      ) as HTMLElement[];
+      if (!nodes.length) return;
+
+      const mobile = mobileBookMq().matches;
+      scroller = mobile && chaptersRef.current ? chaptersRef.current : window;
+      resting = nearestChapter();
+      turned = false;
+
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const id = entry.target.getAttribute(
+              "data-chapter",
+            ) as ChapterId | null;
+            if (!id) continue;
+            ratios.set(id, entry.intersectionRatio);
+          }
+          pickFocus();
+        },
+        {
+          root: mobile && chaptersRef.current ? chaptersRef.current : null,
+          threshold: [0, 0.25, 0.4, 0.55, 0.65, 0.75, 0.9, 1],
+        },
+      );
+      for (const node of nodes) io.observe(node);
+
+      scroller.addEventListener("scroll", onScroll, { passive: true });
+      scroller.addEventListener("scrollend", onScrollEnd);
+    };
+
+    bind();
+    const mq = mobileBookMq();
+    mq.addEventListener("change", bind);
+
     return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("scrollend", onScrollEnd);
+      mq.removeEventListener("change", bind);
+      io?.disconnect();
+      if (scroller === window) {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("scrollend", onScrollEnd);
+      } else {
+        scroller.removeEventListener("scroll", onScroll);
+        scroller.removeEventListener("scrollend", onScrollEnd);
+      }
       if (settleTimer.current) clearTimeout(settleTimer.current);
     };
   }, []);
 
-  const is = (id: ChapterId) => settled && chapter === id;
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as Element | null)?.closest?.(
+        "a[href^='#']",
+      ) as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const hash = anchor.getAttribute("href")?.slice(1);
+      if (!hash) return;
+      const id = (hash === "top" ? "cover" : hash) as ChapterId;
+      if (!CHAPTERS.includes(id)) return;
+      event.preventDefault();
+      scrollToChapter(id);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  // Phone pages are full-width sheets — keep copy visible while swiping.
+  // Desktop still blanks mid-scroll so absolute layers don't overlap.
+  const is = (id: ChapterId) => {
+    if (chapter !== id) return false;
+    if (typeof window !== "undefined" && mobileBookMq().matches) return true;
+    return settled;
+  };
 
   const goToNextChapter = () => {
     const idx = CHAPTERS.indexOf(chapter);
     if (idx < 0 || idx >= CHAPTERS.length - 1) return;
-    chapterRefs.current[CHAPTERS[idx + 1]]?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    scrollToChapter(CHAPTERS[idx + 1]);
   };
 
   const chapterProps = (id: ChapterId, label: string, className: string) => ({
@@ -494,122 +651,127 @@ export function Sketchbook() {
     <main className={styles.page} data-active-chapter={chapter}>
       <div className={styles.story}>
         <div className={styles.artSticky} aria-hidden="true">
-          <div className={`${styles.frame} ${styles.artStage}`} data-focus={chapter}>
-            {PIECE_ORDER.map((id) => (
-              <Piece key={id} id={id} />
-            ))}
+          <div className={styles.artStageShell}>
+            <div className={`${styles.frame} ${styles.artStage}`} data-focus={chapter}>
+              {PIECE_ORDER.map((id) => (
+                <Piece key={id} id={id} />
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className={styles.chapters}>
+        <div className={styles.chapters} ref={chaptersRef}>
           {/* COVER: the sheet of studies, captioned like a contents page */}
           <section {...chapterProps("cover", "Sketchbook cover", styles.cover)}>
             <div className={styles.frame}>
-              <h1 className={styles.srOnly}>Temple of Divine Wisdom</h1>
-              <div className={styles.coverHero}>
-                <div className={styles.heroJumpGroup}>
-                  <HandwrittenNote
-                    as="button"
-                    type="button"
-                    className={`${styles.hero} ${styles.heroJump}`}
-                    wordClassName={styles.inkWord}
-                    armed={is("cover")}
-                    delay={250}
-                    tilt={-2.2}
-                    aria-label="Go to the Common Task"
-                    {...scribbleOnHover()}
-                    onClick={() => {
-                      chapterRefs.current.task?.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start",
-                      });
-                    }}
-                  >
-                    resurrection starts here
-                  </HandwrittenNote>
-                  <Mark kind="underline" className={styles.heroRule} delay={1500} />
+              <div className={styles.coverBoardShell}>
+              <div className={styles.coverBoard}>
+                <h1 className={styles.srOnly}>Temple of Divine Wisdom</h1>
+                <div className={styles.coverHero}>
+                  <div className={styles.heroJumpGroup}>
+                    <HandwrittenNote
+                      as="button"
+                      type="button"
+                      className={`${styles.hero} ${styles.heroJump}`}
+                      wordClassName={styles.inkWord}
+                      armed={is("cover")}
+                      delay={250}
+                      tilt={-2.2}
+                      aria-label="Go to the Common Task"
+                      {...scribbleOnHover()}
+                      onClick={() => scrollToChapter("task")}
+                    >
+                      resurrection starts here
+                    </HandwrittenNote>
+                    <Mark kind="underline" className={styles.heroRule} delay={1400} />
+                  </div>
                 </div>
+
+                <nav className={styles.contents} aria-label="Contents">
+                  {(
+                    [
+                      ["task", styles.capTask, "#task", "i.", "Common Task", 200],
+                      ["museum", styles.capMuseum, "#museum", "ii.", "temple-museum", 320],
+                      ["duty", styles.capDuty, "#duty", "iii.", "four pillars", 440],
+                      ["building", styles.capBuilding, "#building", "iv.", "first building", 560],
+                      ["contact", styles.capContact, "#contact", "v.", "come to work", 680],
+                    ] as const
+                  ).map(([id, cls, href, numeral, label, delay]) => (
+                    <div key={id} className={`${styles.caption} ${cls}`}>
+                      <Reveal as="div" delay={delay}>
+                        <InkLink
+                          href={href}
+                          leading={<span className={styles.numeral}>{numeral}</span>}
+                        >
+                          {label}
+                        </InkLink>
+                      </Reveal>
+                    </div>
+                  ))}
+                </nav>
+
               </div>
-
-              <nav className={styles.contents} aria-label="Contents">
-                <Reveal as="div" className={`${styles.caption} ${styles.capTask}`} delay={200}>
-                  <InkLink
-                    href="#task"
-                    leading={<span className={styles.numeral}>i.</span>}
-                  >
-                    the Common Task
-                  </InkLink>
-                </Reveal>
-                <Reveal as="div" className={`${styles.caption} ${styles.capMuseum}`} delay={320}>
-                  <InkLink
-                    href="#museum"
-                    leading={<span className={styles.numeral}>ii.</span>}
-                  >
-                    the temple-museum
-                  </InkLink>
-                </Reveal>
-                <Reveal as="div" className={`${styles.caption} ${styles.capDuty}`} delay={440}>
-                  <InkLink
-                    href="#duty"
-                    leading={<span className={styles.numeral}>iii.</span>}
-                  >
-                    the four pillars
-                  </InkLink>
-                </Reveal>
-                <Reveal as="div" className={`${styles.caption} ${styles.capBuilding}`} delay={560}>
-                  <InkLink
-                    href="#building"
-                    leading={<span className={styles.numeral}>iv.</span>}
-                  >
-                    the first building
-                  </InkLink>
-                </Reveal>
-                <Reveal as="div" className={`${styles.caption} ${styles.capContact}`} delay={680}>
-                  <InkLink
-                    href="#contact"
-                    leading={<span className={styles.numeral}>v.</span>}
-                  >
-                    write to us
-                  </InkLink>
-                </Reveal>
-              </nav>
-
-              <Reveal as="div" className={styles.scrollCueSlot} delay={1900}>
-                <InkLink
-                  as="button"
-                  type="button"
-                  className={styles.scrollCue}
-                  aria-label="Turn the page"
-                  onClick={goToNextChapter}
-                >
-                  turn the page
-                </InkLink>
-              </Reveal>
+              </div>
             </div>
           </section>
 
           {/* i. COMMON TASK: elevation left, entry right */}
           <section {...chapterProps("task", "The Common Task", styles.task)}>
             <div className={styles.frame}>
+              <ChapterArt piece="elevation" />
+              {!isPhone ? (
+                <div
+                  className={styles.taskLabel}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "touch") return;
+                    stopTaskScribble.current?.();
+                    stopTaskScribble.current = journalSound.write(560);
+                  }}
+                  onPointerLeave={() => {
+                    stopTaskScribble.current?.();
+                    stopTaskScribble.current = null;
+                  }}
+                >
+                  <div className={styles.taskLabelRow}>
+                    <Mark kind="arrowLeft" className={styles.taskArrow} delay={2300} />
+                    <div className={styles.taskWhisperBlock}>
+                      <HandwrittenNote
+                        className={`${styles.whisper} ${styles.taskWhisper}`}
+                        armed={is("task")}
+                        delay={1600}
+                        tilt={-1.6}
+                        lang="ru"
+                      >
+                        Храм Премудрости Божией
+                      </HandwrittenNote>
+                      <span className={styles.taskTranslation} aria-hidden="true">
+                        Temple of Divine Wisdom
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
               <div className={`${styles.entry} ${styles.taskEntry}`}>
-                <Reveal className={styles.kicker}>i. &nbsp;The Common Task</Reveal>
+                <Reveal className={styles.kicker} delay={d(0, 480)}>
+                  i. &nbsp;The Common Task
+                </Reveal>
                 <HandwrittenNote
                   as="h2"
                   className={styles.title}
                   armed={is("task")}
-                  delay={150}
+                  delay={d(150, 560)}
                 >
                   Death is to be overcome.
                 </HandwrittenNote>
-                <Mark kind="underline" className={styles.titleRule} delay={1350} />
-                <Reveal className={styles.passage} delay={650}>
+                <Mark kind="underline" className={styles.titleRule} delay={d(1350, 1100)} />
+                <Reveal className={styles.passage} delay={d(650, 1250)}>
                   The Common Task is humanity&apos;s shared duty: to overcome
                   death, restore life to all who have died, and bring nature
                   under intelligent and moral dominion so that life may continue
                   without end. That work belongs to every living person. It is
                   not a private hope. It is the Task.
                 </Reveal>
-                <Reveal className={styles.passage} delay={800}>
+                <Reveal className={styles.passage} delay={d(800, 1500)}>
                   Death is evil. With death, pain becomes permanent: what was
                   suffered cannot be healed, and what was unfinished cannot be
                   completed. Progress stops at the grave. Life itself is cut
@@ -619,7 +781,7 @@ export function Sketchbook() {
                   to itself. Humanity must therefore live without end, or the
                   light that knows the world goes out.
                 </Reveal>
-                <Reveal className={styles.passage} delay={950}>
+                <Reveal className={styles.passage} delay={d(950, 1750)}>
                   Death is not to be accepted as final. The living bear a duty
                   to the dead and to the unborn. Science, prayer, and moral
                   labor are not separate callings; they are one work. Progress
@@ -631,102 +793,96 @@ export function Sketchbook() {
                   universe.
                 </Reveal>
               </div>
-              <div
-                className={styles.taskLabel}
-                onPointerEnter={(event) => {
-                  if (event.pointerType === "touch") return;
-                  stopTaskScribble.current?.();
-                  stopTaskScribble.current = journalSound.write(560);
-                }}
-                onPointerLeave={() => {
-                  stopTaskScribble.current?.();
-                  stopTaskScribble.current = null;
-                }}
-              >
-                <div className={styles.taskLabelRow}>
-                  <Mark kind="arrowLeft" className={styles.taskArrow} delay={2300} />
-                  <div className={styles.taskWhisperBlock}>
-                    <HandwrittenNote
-                      className={`${styles.whisper} ${styles.taskWhisper}`}
-                      armed={is("task")}
-                      delay={1600}
-                      tilt={-1.6}
-                      lang="ru"
-                    >
-                      Храм Премудрости Божией
-                    </HandwrittenNote>
-                    <span className={styles.taskTranslation} aria-hidden="true">
-                      Temple of Divine Wisdom
-                    </span>
-                  </div>
-                </div>
-              </div>
             </div>
           </section>
 
           {/* ii. TEMPLE-MUSEUM: entry left, plan right, Fyodorov beneath */}
           <section {...chapterProps("museum", "Temple-Museum", styles.museum)}>
             <div className={styles.frame}>
+              <ChapterArt piece="floorPlan" />
+              {!isPhone ? (
+                <div className={styles.artNote}>
+                  <Mark kind="arrowUpLeft" className={styles.museumArrow} delay={2400} />
+                  <HandwrittenNote
+                    className={`${styles.whisper} ${styles.museumWhisper}`}
+                    armed={is("museum")}
+                    delay={1700}
+                    tilt={-2}
+                  >
+                    resurrection needs an address
+                  </HandwrittenNote>
+                </div>
+              ) : null}
               <div className={`${styles.entry} ${styles.museumEntry}`}>
-                <Reveal className={styles.kicker}>
+                <Reveal className={styles.kicker} delay={d(0, 480)}>
                   ii. &nbsp;The Temple-Museum · <span lang="ru">Храм Премудрости</span>
                 </Reveal>
                 <HandwrittenNote
                   as="h2"
                   className={styles.title}
                   armed={is("museum")}
-                  delay={150}
+                  delay={d(150, 560)}
                 >
                   A house for the dead until their return.
                 </HandwrittenNote>
-                <Mark kind="underline" className={styles.titleRule} delay={1350} />
-                <Reveal className={styles.passage} delay={650}>
+                <Mark kind="underline" className={styles.titleRule} delay={d(1350, 1100)} />
+                <Reveal className={styles.passage} delay={d(650, 1250)}>
                   The Task requires a house: temple, archive, school, and
                   laboratory joined as one. Not a cabinet of curiosities. Not a
                   church whose work ends when the liturgy does. A place where
                   science and prayer serve the same return, and the living keep
                   faith with those who wait.
                 </Reveal>
-                <Reveal className={styles.passage} delay={850}>
+                <Reveal className={styles.passage} delay={d(850, 1500)}>
                   The archive is a grave left deliberately open. Keep every
                   letter, photograph, and fragment of a life, because
                   restoration will need them. Remembrance alone is not enough.
                   We mean to see them stand among us again.
                 </Reveal>
               </div>
-              <Reveal as="blockquote" className={styles.quote} delay={1150}>
+              <Reveal as="blockquote" className={styles.quote} delay={d(1150, 1800)}>
                 <p>
                   “The museum is not a collection of things, but a sobor of
                   persons; its activity is the restoration of the dead.”
                 </p>
+                <footer>N. F. Fyodorov</footer>
               </Reveal>
-              <HandwrittenNote
-                className={`${styles.whisper} ${styles.museumWhisper}`}
-                armed={is("museum")}
-                delay={1700}
-                tilt={-2}
-              >
-                resurrection needs an address
-              </HandwrittenNote>
-              <Mark kind="arrowUpLeft" className={styles.museumArrow} delay={2400} />
             </div>
           </section>
 
           {/* iii. FOUR PILLARS: entry left, pillar centered, duties orbit right */}
           <section {...chapterProps("duty", "Four pillars", styles.duty)}>
             <div className={styles.frame}>
+              <div className={styles.dutyStage}>
+                <ChapterArt piece="pillar" />
+                {!isPhone ? (
+                  <div className={styles.artNote}>
+                    <Mark kind="arrowRight" className={styles.dutyArrow} delay={2700} />
+                    <HandwrittenNote
+                      className={`${styles.whisper} ${styles.dutyWhisper}`}
+                      armed={is("duty")}
+                      delay={2100}
+                      tilt={-1.4}
+                    >
+                      {"knowledge above, earth beneath: one sought, one held, neither forsaken"}
+                    </HandwrittenNote>
+                  </div>
+                ) : null}
+              </div>
               <div className={`${styles.entry} ${styles.dutyEntry}`}>
-                <Reveal className={styles.kicker}>iii. &nbsp;What we owe them</Reveal>
+                <Reveal className={styles.kicker} delay={d(0, 480)}>
+                  iii. &nbsp;What we owe them
+                </Reveal>
                 <HandwrittenNote
                   as="h2"
                   className={styles.title}
                   armed={is("duty")}
-                  delay={150}
+                  delay={d(150, 560)}
                 >
                   {"Four pillars owed to\u00a0the\u00a0dead."}
                 </HandwrittenNote>
-                <Mark kind="underline" className={styles.titleRule} delay={1300} />
-                <Reveal className={styles.passage} delay={650}>
+                <Mark kind="underline" className={styles.titleRule} delay={d(1300, 1050)} />
+                <Reveal className={styles.passage} delay={d(650, 1200)}>
                   The Task does not stay an idea. It stands on four pillars:
                   what the living owe the dead, and the unborn after them. The
                   work begins in our own generation.
@@ -757,77 +913,90 @@ export function Sketchbook() {
                   },
                 ].map((labor, i) => (
                   <li key={labor.n} className={styles.labor}>
-                    <Mark kind="tick" className={styles.laborTick} delay={900 + i * 260} />
-                    <Reveal as="div" className={styles.laborNum} delay={800 + i * 260}>
+                    <Mark
+                      kind="tick"
+                      className={styles.laborTick}
+                      delay={d(900, 1450) + i * 260}
+                    />
+                    <Reveal
+                      as="div"
+                      className={styles.laborNum}
+                      delay={d(800, 1400) + i * 260}
+                    >
                       {labor.n}
                     </Reveal>
                     <HandwrittenNote
                       as="h3"
                       className={styles.laborTitle}
                       armed={is("duty")}
-                      delay={900 + i * 260}
+                      delay={d(900, 1450) + i * 260}
                     >
                       {labor.title}
                     </HandwrittenNote>
-                    <Reveal className={styles.laborBody} delay={1100 + i * 260}>
+                    <Reveal
+                      className={styles.laborBody}
+                      delay={d(1100, 1650) + i * 260}
+                    >
                       {labor.body}
                     </Reveal>
                   </li>
                 ))}
               </ol>
-              <HandwrittenNote
-                className={`${styles.whisper} ${styles.dutyWhisper}`}
-                armed={is("duty")}
-                delay={2100}
-                tilt={-1.4}
-              >
-                {"knowledge above, earth beneath: one sought, one held, neither forsaken"}
-              </HandwrittenNote>
-              <Mark kind="arrowRight" className={styles.dutyArrow} delay={2700} />
             </div>
           </section>
 
           {/* iv. FIRST BUILDING: facts orbit the tower, entry right */}
           <section {...chapterProps("building", "The first building", styles.building)}>
             <div className={styles.frame}>
-              <div className={styles.facts}>
-                {[
-                  { text: "$1-3M to acquire & restore", tilt: -1.8 },
-                  { text: "archive & lab from the outset", tilt: 1.2 },
-                  { text: "consecrated ground. a church", tilt: -1 },
-                ].map((fact, i) => (
-                  <div key={fact.text} className={styles.fact}>
-                    <HandwrittenNote
-                      className={styles.whisper}
-                      armed={is("building")}
-                      delay={1500 + i * 450}
-                      tilt={fact.tilt}
-                    >
-                      {fact.text}
-                    </HandwrittenNote>
-                    <Mark kind="arrowRight" className={styles.factArrow} delay={2000 + i * 450} />
+              <div className={styles.buildingStage}>
+                <ChapterArt piece="tower" />
+                {!isPhone ? (
+                  <div className={styles.facts}>
+                    {[
+                      { text: "$1-3M to acquire & restore", tilt: -1.8 },
+                      { text: "archive & lab from the outset", tilt: 1.2 },
+                      { text: "consecrated ground. a church", tilt: -1 },
+                    ].map((fact, i) => (
+                      <div key={fact.text} className={styles.fact}>
+                        <HandwrittenNote
+                          className={styles.whisper}
+                          armed={is("building")}
+                          delay={1500 + i * 450}
+                          tilt={fact.tilt}
+                        >
+                          {fact.text}
+                        </HandwrittenNote>
+                        <Mark
+                          kind="arrowRight"
+                          className={styles.factArrow}
+                          delay={2000 + i * 450}
+                        />
+                      </div>
+                    ))}
                   </div>
-                ))}
+                ) : null}
               </div>
               <div className={`${styles.entry} ${styles.buildingEntry}`}>
-                <Reveal className={styles.kicker}>iv. &nbsp;Where the work begins</Reveal>
+                <Reveal className={styles.kicker} delay={d(0, 1100)}>
+                  iv. &nbsp;Where the work begins
+                </Reveal>
                 <HandwrittenNote
                   as="h2"
                   className={styles.title}
                   armed={is("building")}
-                  delay={150}
+                  delay={d(150, 1200)}
                 >
                   The work begins with one building.
                 </HandwrittenNote>
-                <Mark kind="underline" className={styles.titleRule} delay={1400} />
-                <Reveal className={styles.passage} delay={650}>
+                <Mark kind="underline" className={styles.titleRule} delay={d(1400, 1750)} />
+                <Reveal className={styles.passage} delay={d(650, 1900)}>
                   The full temple-museum may take generations. Descendants may
                   finish what we begin. Still the Task is real work set before
                   us now: buy the first building, restore it, bring the dead
                   within its walls, and open the laboratory. We do not wait for
                   a more convenient century.
                 </Reveal>
-                <Reveal className={styles.passage} delay={850}>
+                <Reveal className={styles.passage} delay={d(850, 2150)}>
                   Begin with what a hand can touch: a deed, a door, rooms for
                   keeping the dead, and one research bay. That first foothold of
                   the Temple of Divine Wisdom is where the Common Task becomes
@@ -838,44 +1007,51 @@ export function Sketchbook() {
           </section>
 
           {/* v. CONTACT: battlement crowning a quiet invitation */}
-          <section {...chapterProps("contact", "Write to us", styles.contact)}>
+          <section {...chapterProps("contact", "Come to work", styles.contact)}>
             <div className={styles.frame}>
+              <ChapterArt piece="battlement" />
+              {!isPhone ? (
+                <div className={styles.artNote}>
+                  <HandwrittenNote
+                    className={`${styles.whisper} ${styles.contactWhisper}`}
+                    armed={is("contact")}
+                    delay={d(2300, 160)}
+                    tilt={-1.2}
+                  >
+                    they have waited long enough
+                  </HandwrittenNote>
+                </div>
+              ) : null}
               <div className={`${styles.entry} ${styles.contactEntry}`}>
-                <Reveal className={styles.kicker}>v. &nbsp;Write to us</Reveal>
+                <Reveal className={styles.kicker} delay={d(0, 420)}>
+                  v. &nbsp;Come to work
+                </Reveal>
                 <HandwrittenNote
                   as="h2"
                   className={styles.title}
                   armed={is("contact")}
-                  delay={150}
+                  delay={d(150, 500)}
                 >
                   Remember whom you have lost, and come to work.
                 </HandwrittenNote>
-                <Mark kind="underline" className={styles.titleRule} delay={1200} />
-                <Reveal className={styles.passage} delay={600}>
+                <Mark kind="underline" className={styles.titleRule} delay={d(1200, 1000)} />
+                <Reveal className={styles.passage} delay={d(600, 1150)}>
                   The Task is already under way. It has room for people who know
                   building, law, capital, or how to preserve the body against
                   decay. If all you bring is conviction, come to work all the
                   same. Step into what is already being raised.
                 </Reveal>
-                <Reveal className={styles.passage} delay={800}>
+                <Reveal className={styles.passage} delay={d(800, 1400)}>
                   Love was never meant to end at the graveside. The Common Task
                   is what that love becomes when it will not stop: real work,
                   set before the living, owed to the dead.
                 </Reveal>
               </div>
               <div className={styles.contactNote}>
-                <Mark kind="asterisk" className={styles.asterisk} delay={1300} />
-                <Reveal className={styles.formReveal} delay={1200}>
+                <Mark kind="asterisk" className={styles.asterisk} delay={d(1300, 1700)} />
+                <Reveal className={styles.formReveal} delay={d(1200, 1650)}>
                   <ContactForm />
                 </Reveal>
-                <HandwrittenNote
-                  className={`${styles.whisper} ${styles.contactWhisper}`}
-                  armed={is("contact")}
-                  delay={2300}
-                  tilt={-1.2}
-                >
-                  they have waited long enough
-                </HandwrittenNote>
               </div>
             </div>
           </section>

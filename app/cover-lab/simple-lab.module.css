@@ -1,0 +1,138 @@
+.page {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  background: #e9ddc2;
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #2a2119;
+  touch-action: none;
+}
+
+.board {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  border: 2px dashed rgba(42, 33, 25, 0.45);
+  background: transparent;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.item:active,
+.itemDragging {
+  border-color: #2a2119;
+  z-index: 100 !important;
+}
+
+.handle {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  z-index: 5;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid #2a2119;
+  border-radius: 3px;
+  background: #fff8e8;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.imgWrap {
+  position: relative;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.caption {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  margin: 0;
+  padding: 2px 4px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-notes), "Segoe Print", cursive;
+  font-size: 18px;
+  line-height: 1.1;
+  color: #4f4135;
+  pointer-events: none;
+}
+
+.solo {
+  position: absolute;
+  margin: 0;
+  padding: 4px 6px;
+  border: 2px dashed rgba(42, 33, 25, 0.45);
+  font-family: var(--font-notes), "Segoe Print", cursive;
+  font-size: 20px;
+  line-height: 1;
+  color: #2a2119;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.solo:active,
+.soloDragging {
+  border-color: #2a2119;
+  z-index: 100 !important;
+}
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(242, 233, 212, 0.95);
+  border-top: 1px solid rgba(42, 33, 25, 0.2);
+}
+
+.bar button {
+  appearance: none;
+  padding: 10px 14px;
+  border: 1px solid #2a2119;
+  background: #f2e9d4;
+  color: #2a2119;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.bar span {
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.7;
+  max-width: 40vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
