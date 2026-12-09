@@ -1,0 +1,140 @@
+{
+  "source": "/images/temple-collage-paper.jpg",
+  "approach": "Temples: fixed generous rects tuned to full building. Circles: outer-ring refine; mask = r + ≥18% parchment margin.",
+  "temples": [
+    {
+      "id": "temple-kirtland",
+      "src": "/images/collage-parts/temple-kirtland.jpg",
+      "box": {
+        "left": 100,
+        "top": 48,
+        "width": 232,
+        "height": 308
+      }
+    },
+    {
+      "id": "temple-nauvoo",
+      "src": "/images/collage-parts/temple-nauvoo.jpg",
+      "box": {
+        "left": 528,
+        "top": 42,
+        "width": 262,
+        "height": 316
+      }
+    },
+    {
+      "id": "temple-salt-lake",
+      "src": "/images/collage-parts/temple-salt-lake.jpg",
+      "box": {
+        "left": 292,
+        "top": 262,
+        "width": 286,
+        "height": 610
+      }
+    },
+    {
+      "id": "temple-st-george",
+      "src": "/images/collage-parts/temple-st-george.jpg",
+      "box": {
+        "left": 95,
+        "top": 752,
+        "width": 265,
+        "height": 330
+      }
+    },
+    {
+      "id": "temple-manti",
+      "src": "/images/collage-parts/temple-manti.jpg",
+      "box": {
+        "left": 505,
+        "top": 752,
+        "width": 285,
+        "height": 330
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "id": "symbol-moroni",
+      "src": "/images/collage-parts/symbol-moroni.png",
+      "cx": 141,
+      "cy": 455,
+      "r": 52,
+      "s": 0.887
+    },
+    {
+      "id": "symbol-sunstone",
+      "src": "/images/collage-parts/symbol-sunstone.png",
+      "cx": 141,
+      "cy": 599,
+      "r": 53,
+      "s": 0.613
+    },
+    {
+      "id": "symbol-compass",
+      "src": "/images/collage-parts/symbol-compass.png",
+      "cx": 140,
+      "cy": 748,
+      "r": 52,
+      "s": 0.798
+    },
+    {
+      "id": "symbol-eye",
+      "src": "/images/collage-parts/symbol-eye.png",
+      "cx": 722,
+      "cy": 456,
+      "r": 52,
+      "s": 0.8
+    },
+    {
+      "id": "symbol-hands",
+      "src": "/images/collage-parts/symbol-hands.png",
+      "cx": 722,
+      "cy": 600,
+      "r": 52,
+      "s": 0.861
+    },
+    {
+      "id": "symbol-star",
+      "src": "/images/collage-parts/symbol-star.png",
+      "cx": 722,
+      "cy": 748,
+      "r": 52,
+      "s": 0.678
+    }
+  ],
+  "beehives": [
+    {
+      "id": "beehive-tl",
+      "src": "/images/collage-parts/beehive-tl.png",
+      "cx": 54,
+      "cy": 51,
+      "r": 15,
+      "s": 0.522
+    },
+    {
+      "id": "beehive-tr",
+      "src": "/images/collage-parts/beehive-tr.png",
+      "cx": 810,
+      "cy": 51,
+      "r": 15,
+      "s": 0.493
+    },
+    {
+      "id": "beehive-bl",
+      "src": "/images/collage-parts/beehive-bl.png",
+      "cx": 56,
+      "cy": 1082,
+      "r": 18,
+      "s": 0.554
+    },
+    {
+      "id": "beehive-br",
+      "src": "/images/collage-parts/beehive-br.png",
+      "cx": 806,
+      "cy": 1087,
+      "r": 22,
+      "s": 0.544
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "generatedAt": "2026-12-08T02:55:33.466Z",
+  "parts": [
+    {
+      "id": "south-elevation-archive",
+      "label": "South elevation, Truman O. Angell archive",
+      "width": 2400,
+      "height": 1900,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/south-elevation-archive.png",
+      "svg": "/images/sheet-parts/traced/south-elevation-archive.svg",
+      "preview": "/images/sheet-parts/traced/south-elevation-archive-preview.png",
+      "source": "archive:angell-south-elevation.jpg"
+    },
+    {
+      "id": "east-elevation-archive",
+      "label": "East elevation, Truman O. Angell archive",
+      "width": 1647,
+      "height": 2400,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/east-elevation-archive.png",
+      "svg": "/images/sheet-parts/traced/east-elevation-archive.svg",
+      "preview": "/images/sheet-parts/traced/east-elevation-archive-preview.png",
+      "source": "archive:angell-east-elevation.jpg"
+    },
+    {
+      "id": "basement-plan-archive",
+      "label": "Basement floor plan, Angell archive",
+      "width": 2400,
+      "height": 2093,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/basement-plan-archive.png",
+      "svg": "/images/sheet-parts/traced/basement-plan-archive.svg",
+      "preview": "/images/sheet-parts/traced/basement-plan-archive-preview.png",
+      "source": "archive:angell-basement-plan.jpg"
+    },
+    {
+      "id": "footings-plan-archive",
+      "label": "Footings plan, Angell archive",
+      "width": 2400,
+      "height": 1869,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/footings-plan-archive.png",
+      "svg": "/images/sheet-parts/traced/footings-plan-archive.svg",
+      "preview": "/images/sheet-parts/traced/footings-plan-archive-preview.png",
+      "source": "archive:angell-footings-plan.jpg"
+    },
+    {
+      "id": "piercy-engraving",
+      "label": "Piercy / Ward temple engraving (1854)",
+      "width": 2400,
+      "height": 1998,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/piercy-engraving.png",
+      "svg": "/images/sheet-parts/traced/piercy-engraving.svg",
+      "preview": "/images/sheet-parts/traced/piercy-engraving-preview.png",
+      "source": "archive:piercy-temple-engraving.jpg"
+    },
+    {
+      "id": "principal-elevation",
+      "label": "Principal elevation from collage (with Moroni + height marks)",
+      "width": 1200,
+      "height": 1567,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/principal-elevation.png",
+      "svg": "/images/sheet-parts/traced/principal-elevation.svg",
+      "preview": "/images/sheet-parts/traced/principal-elevation-preview.png",
+      "source": "poster-crop"
+    },
+    {
+      "id": "tower-detail",
+      "label": "Tower detail, Moroni on sphere",
+      "width": 1200,
+      "height": 2541,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/tower-detail.png",
+      "svg": "/images/sheet-parts/traced/tower-detail.svg",
+      "preview": "/images/sheet-parts/traced/tower-detail-preview.png",
+      "source": "poster-crop"
+    },
+    {
+      "id": "longitudinal-section",
+      "label": "Longitudinal section (interior cutaway)",
+      "width": 1200,
+      "height": 1088,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/longitudinal-section.png",
+      "svg": "/images/sheet-parts/traced/longitudinal-section.svg",
+      "preview": "/images/sheet-parts/traced/longitudinal-section-preview.png",
+      "source": "poster-crop"
+    },
+    {
+      "id": "proportion-diagrams",
+      "label": "Proportion / geometry diagrams",
+      "width": 1200,
+      "height": 1086,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/proportion-diagrams.png",
+      "svg": "/images/sheet-parts/traced/proportion-diagrams.svg",
+      "preview": "/images/sheet-parts/traced/proportion-diagrams-preview.png",
+      "source": "poster-crop"
+    },
+    {
+      "id": "inscription-stone",
+      "label": "Holiness to the Lord inscription stone",
+      "width": 1200,
+      "height": 988,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/inscription-stone.png",
+      "svg": "/images/sheet-parts/traced/inscription-stone.svg",
+      "preview": "/images/sheet-parts/traced/inscription-stone-preview.png",
+      "source": "poster-crop"
+    },
+    {
+      "id": "baptismal-font",
+      "label": "Baptismal font on twelve oxen",
+      "width": 1200,
+      "height": 923,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/baptismal-font.png",
+      "svg": "/images/sheet-parts/traced/baptismal-font.svg",
+      "preview": "/images/sheet-parts/traced/baptismal-font-preview.png",
+      "source": "poster-crop"
+    },
+    {
+      "id": "window-study",
+      "label": "Gothic window study",
+      "width": 1200,
+      "height": 2000,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/window-study.png",
+      "svg": "/images/sheet-parts/traced/window-study.svg",
+      "preview": "/images/sheet-parts/traced/window-study-preview.png",
+      "source": "poster-crop"
+    },
+    {
+      "id": "doorknob-beehive",
+      "label": "Beehive doorknob medallion",
+      "width": 1200,
+      "height": 1271,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/doorknob-beehive.png",
+      "svg": "/images/sheet-parts/traced/doorknob-beehive.svg",
+      "preview": "/images/sheet-parts/traced/doorknob-beehive-preview.png",
+      "source": "poster-crop"
+    },
+    {
+      "id": "masonry-detail",
+      "label": "Masonry / stonework detail",
+      "width": 1200,
+      "height": 1200,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/masonry-detail.png",
+      "svg": "/images/sheet-parts/traced/masonry-detail.svg",
+      "preview": "/images/sheet-parts/traced/masonry-detail-preview.png",
+      "source": "poster-crop"
+    },
+    {
+      "id": "floor-plan",
+      "label": "Floor plan from collage",
+      "width": 1200,
+      "height": 507,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/floor-plan.png",
+      "svg": "/images/sheet-parts/traced/floor-plan.svg",
+      "preview": "/images/sheet-parts/traced/floor-plan-preview.png",
+      "source": "poster-crop"
+    },
+    {
+      "id": "ornament",
+      "label": "Decorative ornament / finial motif",
+      "width": 1200,
+      "height": 971,
+      "paths": 1,
+      "crop": "/images/sheet-parts/crops/ornament.png",
+      "svg": "/images/sheet-parts/traced/ornament.svg",
+      "preview": "/images/sheet-parts/traced/ornament-preview.png",
+      "source": "poster-crop"
+    }
+  ]
+}

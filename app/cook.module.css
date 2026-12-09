@@ -1,0 +1,1843 @@
+/* ── Sheet: palette, measures, parchment ───────────────────────── */
+
+.page {
+  --paper-hi: #f2e9d4;
+  --paper: #e9ddc2;
+  --paper-lo: #dccaa6;
+  --paper-edge: #c7ad82;
+
+  --ink: #2a2119;
+  --graphite: #3a3027;
+  --ink-soft: #4f4135;
+  --ink-faint: #6a5844;
+
+  --font-hand: var(--font-notes), "Segoe Print", cursive;
+  --font-serif: var(--font-display), "Times New Roman", serif;
+
+  --ratio: 1.75;
+  --footer-h: clamp(4.9rem, 10.5vh, 6rem);
+  --stage-h: calc(100dvh - var(--footer-h));
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --edge: clamp(0.75rem, 2.6vh, 1.75rem);
+  /* Page-corner hint; kept inside the gutter so it clears the footer note. */
+  --corner: clamp(1.9rem, calc(var(--gutter) + 2px), 3.1rem);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100dvh;
+  color: var(--ink);
+}
+
+/* Paper lives on a fixed layer so scrolling never repaints it. */
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E"),
+    radial-gradient(
+      circle at 13% 82%,
+      rgba(150, 108, 58, 0.08) 0,
+      rgba(150, 108, 58, 0.035) 2.2rem,
+      transparent 4.5rem
+    ),
+    radial-gradient(
+      circle at 88% 14%,
+      rgba(150, 108, 58, 0.06) 0,
+      transparent 3.2rem
+    ),
+    radial-gradient(
+      40% 34% at 28% 30%,
+      rgba(255, 250, 236, 0.32) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      36% 42% at 72% 62%,
+      rgba(176, 140, 88, 0.1) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 78% 70% at 50% 46%,
+      transparent 55%,
+      rgba(150, 112, 62, 0.16) 82%,
+      rgba(128, 92, 48, 0.3) 100%
+    ),
+    radial-gradient(
+      120% 100% at 50% 40%,
+      var(--paper-hi) 0%,
+      var(--paper) 46%,
+      var(--paper-lo) 80%,
+      var(--paper-edge) 100%
+    );
+  background-size:
+    140px 140px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+    no-repeat, no-repeat;
+  background-blend-mode: soft-light, normal, normal, normal, normal, normal,
+    normal;
+}
+
+:global(html.sketchbook-snap) {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  background: #d9c6a0;
+}
+
+:global(html.sketchbook-snap body) {
+  overflow-x: hidden;
+  background: transparent;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Stage + chapters share one frame geometry ─────────────────── */
+
+.story {
+  position: relative;
+}
+
+.artSticky,
+.chapter {
+  width: 100%;
+  height: var(--stage-h);
+  /* Stage fills the viewport; no letterboxed/centered postage-stamp frame. */
+  display: block;
+}
+
+.artSticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  /* PNG padding around the ink must never widen the page on phones. */
+  overflow: clip;
+  pointer-events: none;
+}
+
+.chapters {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * var(--stage-h));
+  /* Lets the last chapter snap flush above the fixed footer. */
+  padding-bottom: var(--footer-h);
+}
+
+.chapter {
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Full-viewport art/copy stage — percentages land on the whole sheet. */
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+}
+
+/* ── Drawings ──────────────────────────────────────────────────── */
+
+.piece {
+  position: absolute;
+  aspect-ratio: var(--ar);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.7s ease,
+    left 0.95s cubic-bezier(0.3, 0.1, 0.2, 1),
+    top 0.95s cubic-bezier(0.3, 0.1, 0.2, 1),
+    width 0.95s cubic-bezier(0.3, 0.1, 0.2, 1),
+    height 0.95s cubic-bezier(0.3, 0.1, 0.2, 1),
+    rotate 1.2s cubic-bezier(0.3, 0.1, 0.2, 1),
+    scale 0.95s cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+.pieceImg {
+  position: absolute;
+  max-width: none;
+  width: calc(100% / var(--iw));
+  height: calc(100% / var(--ih));
+  left: calc(-100% * var(--ix) / var(--iw));
+  top: calc(-100% * var(--iy) / var(--ih));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Tall drawings are sized by height, wide ones by width. */
+.piece[data-piece="elevation"],
+.piece[data-piece="pillar"],
+.piece[data-piece="tower"],
+.piece[data-piece="window"] {
+  width: auto;
+}
+
+.piece[data-piece="floorPlan"],
+.piece[data-piece="battlement"] {
+  height: auto;
+}
+
+/* Cover — a sheet of studies standing on one ground line (90%). */
+.piece[data-piece="elevation"] { left: 3%; top: 4%; height: 86%; }
+.piece[data-piece="floorPlan"] { left: 44.5%; top: 4%; width: 30%; }
+.piece[data-piece="battlement"] { left: 79%; top: 25%; width: 18%; }
+.piece[data-piece="tower"] { left: 45%; top: 40%; height: 50%; }
+.piece[data-piece="pillar"] { left: 61.5%; top: 35%; height: 55%; }
+.piece[data-piece="window"] { left: 76%; top: 44%; height: 46%; }
+
+/* Chapters — only the focal drawing stays; the rest fade back. */
+.artStage:not([data-focus="cover"]) .piece {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.artStage[data-focus="task"] .piece[data-piece="elevation"] {
+  opacity: 1;
+  scale: 1;
+  left: 5%;
+  top: 4.5%;
+  height: 90%;
+  rotate: -0.4deg;
+}
+
+.artStage[data-focus="museum"] .piece[data-piece="floorPlan"] {
+  opacity: 1;
+  scale: 1;
+  left: 39.5%;
+  top: 5%;
+  width: 57%;
+  rotate: 0.6deg;
+}
+
+.artStage[data-focus="duty"] .piece[data-piece="pillar"] {
+  opacity: 1;
+  scale: 1;
+  left: 43.5%;
+  top: 4.5%;
+  height: 90%;
+  rotate: 0.5deg;
+}
+
+.artStage[data-focus="building"] .piece[data-piece="tower"] {
+  opacity: 1;
+  scale: 1;
+  left: 22%;
+  top: 5%;
+  height: 89%;
+  rotate: -0.6deg;
+}
+
+.artStage[data-focus="contact"] .piece[data-piece="battlement"] {
+  opacity: 1;
+  scale: 1;
+  left: 32%;
+  top: 7%;
+  width: 54%;
+  rotate: 0.4deg;
+}
+
+/* ── Type system ───────────────────────────────────────────────── */
+/* hero scribble › title (hand) › passage (serif) › whisper (hand) */
+
+.hero {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(2.2rem, 4.1cqw, 4.4rem);
+  line-height: 0.98;
+  word-spacing: 0.06em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* Shared scribble affordance: group lift + per-word jiggle + wobbly rule */
+.inkAffordance {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.08em;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transform-origin: 18% 60%;
+  transition:
+    transform 200ms ease,
+    color 180ms ease;
+}
+
+.inkAffordance:hover,
+.inkAffordance:focus-visible {
+  transform: translate(1.2px, -2.2px) rotate(-0.95deg) skewX(-0.45deg);
+}
+
+.inkAffordance:focus-visible {
+  outline: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  outline-offset: 5px;
+}
+
+.inkLight:hover,
+.inkLight:focus-visible {
+  transform: translate(0.6px, -1.1px) rotate(-0.4deg) skewX(-0.2deg);
+}
+
+.inkText {
+  display: inline;
+}
+
+.inkPrefix {
+  display: inline;
+}
+
+.caption .inkPrefix .numeral {
+  margin-right: 0;
+}
+
+.inkWord {
+  display: inline-block;
+  transform-origin: 50% 85%;
+  transition: transform 200ms ease;
+}
+
+.inkAffordance:hover .inkWord,
+.inkAffordance:focus-visible .inkWord,
+.heroJumpGroup:hover .inkWord,
+.heroJumpGroup:has(.heroJump:focus-visible) .inkWord {
+  transform: translateY(var(--ink-lift, -2px)) rotate(var(--ink-twist, -0.7deg));
+}
+
+.inkRule {
+  display: block;
+  width: 100%;
+  height: 0.52em;
+  margin-top: 0.02em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.inkRule path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 240ms ease;
+}
+
+.inkRuleAlways .inkRule path {
+  stroke-dashoffset: 0;
+}
+
+.inkRuleHover .inkRule {
+  opacity: 0.28;
+  transform: translateY(1px);
+}
+
+.inkRuleHover:hover .inkRule,
+.inkRuleHover:focus-visible .inkRule {
+  opacity: 0.92;
+  transform: translateY(0);
+}
+
+.inkRuleHover:hover .inkRule path,
+.inkRuleHover:focus-visible .inkRule path {
+  stroke-dashoffset: 0;
+}
+
+.inkRuleHover:hover .inkRule path:nth-child(2),
+.inkRuleHover:focus-visible .inkRule path:nth-child(2) {
+  transition-delay: 40ms;
+}
+
+.inkRuleHover:hover .inkRule path:nth-child(3),
+.inkRuleHover:focus-visible .inkRule path:nth-child(3) {
+  transition-delay: 70ms;
+}
+
+.heroJumpGroup {
+  display: inline-block;
+  max-width: 100%;
+  transform-origin: 18% 55%;
+  transition: transform 200ms ease;
+}
+
+.heroJumpGroup:hover,
+.heroJumpGroup:has(.heroJump:focus-visible) {
+  transform: translate(1.5px, -2.5px) rotate(-1.1deg) skewX(-0.6deg);
+}
+
+.heroJumpGroup:hover .heroRule,
+.heroJumpGroup:has(.heroJump:focus-visible) .heroRule {
+  transform: translate(0.5px, 0.6px) rotate(0.4deg);
+}
+
+.heroJump {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: inherit;
+  cursor: pointer;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.heroJumpGroup:hover .heroJump,
+.heroJump:hover,
+.heroJump:focus-visible {
+  color: color-mix(in srgb, var(--ink) 72%, var(--accent));
+}
+
+.heroJump:focus-visible {
+  outline: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  outline-offset: 6px;
+}
+
+.heroRule {
+  transition: transform 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inkAffordance,
+  .inkWord,
+  .inkRule,
+  .inkRule path,
+  .heroJumpGroup,
+  .heroRule {
+    transition: none;
+  }
+
+  .inkAffordance:hover,
+  .inkAffordance:focus-visible,
+  .inkLight:hover,
+  .inkLight:focus-visible,
+  .heroJumpGroup:hover,
+  .heroJumpGroup:has(.heroJump:focus-visible) {
+    transform: none;
+  }
+
+  .inkAffordance:hover .inkWord,
+  .inkAffordance:focus-visible .inkWord,
+  .heroJumpGroup:hover .inkWord,
+  .heroJumpGroup:has(.heroJump:focus-visible) .inkWord {
+    transform: none;
+  }
+
+  .inkRuleHover .inkRule,
+  .inkRuleHover:hover .inkRule,
+  .inkRuleHover:focus-visible .inkRule {
+    opacity: 0.85;
+    transform: none;
+  }
+
+  .inkRuleHover .inkRule path {
+    stroke-dashoffset: 0;
+  }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.7cqw, 3.9rem);
+  line-height: 1.02;
+  word-spacing: 0.06em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.32cqw, 1.35rem);
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+}
+
+.passage {
+  margin: 0;
+  max-width: 58ch;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.48cqw, 1.5rem);
+  line-height: 1.5;
+  color: var(--graphite);
+  text-wrap: pretty;
+  hanging-punctuation: first;
+}
+
+.whisper {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.2rem, 2.15cqw, 2.2rem);
+  line-height: 1.02;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+/* ── Motion: reveal + pencil marks ─────────────────────────────── */
+
+.reveal {
+  opacity: 0;
+  translate: 0 0.45rem;
+  transition:
+    opacity 0.25s ease,
+    translate 0.25s ease;
+}
+
+.chapter[data-snapped="true"] .reveal {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.8s ease var(--d, 0ms),
+    translate 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+
+.mark {
+  display: block;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: var(--sw, 1.4);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.2s ease;
+}
+
+.chapter[data-snapped="true"] .mark path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.45, 0.05, 0.25, 1)
+    var(--d, 0ms);
+}
+
+.chapter[data-snapped="true"] .mark path:nth-child(n + 2) {
+  transition-duration: 0.25s;
+  transition-delay: calc(var(--d, 0ms) + 700ms);
+}
+
+/* ── Entries (title + passages) ────────────────────────────────── */
+
+.entry {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.entry .kicker {
+  margin-bottom: 1.1cqw;
+}
+
+.titleRule {
+  width: 13cqw;
+  margin: 0.7cqw 0 1.9cqw 0.2cqw;
+  --sw: 1.7;
+}
+
+.entry .passage + .passage {
+  margin-top: 1.1cqw;
+}
+
+/* ── Cover ─────────────────────────────────────────────────────── */
+
+.coverHero {
+  position: absolute;
+  left: 79%;
+  top: 4.5%;
+  width: 19%;
+}
+
+.coverHero .heroRule {
+  width: 12cqw;
+  margin: 0.9cqw 0 0 1.2cqw;
+  --sw: 1.6;
+}
+
+.contents {
+  display: contents;
+}
+
+.caption {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 1.8cqw, 1.9rem);
+  line-height: 1.05;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.caption .inkAffordance {
+  color: inherit;
+  gap: 0.12em;
+}
+
+.caption .inkAffordance:hover,
+.caption .inkAffordance:focus-visible {
+  color: var(--ink);
+}
+
+.caption .inkRule {
+  height: 0.42em;
+  stroke-width: 1.35;
+}
+
+.numeral {
+  margin-right: 0.15em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.72em;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+}
+
+.capTask,
+.capDuty,
+.capBuilding {
+  top: 91.6%;
+  transform: translateX(-50%);
+}
+
+.capTask { left: 21.2%; }
+.capBuilding { left: 51%; }
+.capDuty { left: 65.7%; }
+
+.capMuseum {
+  left: 45%;
+  top: 33%;
+}
+
+.capContact {
+  left: 79.6%;
+  top: 36%;
+}
+
+.scrollCueSlot {
+  position: absolute;
+  left: 84.3%;
+  top: 92.4%;
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+.scrollCue {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.85rem, 1.1cqw, 1.1rem);
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.scrollCue:hover,
+.scrollCue:focus-visible {
+  color: color-mix(in srgb, var(--ink-faint) 45%, var(--ink));
+}
+
+.scrollCue .inkText::after {
+  content: "↓";
+  margin-left: 0.45em;
+  font-style: normal;
+}
+
+.scrollCue .inkRule {
+  height: 0.38em;
+  stroke-width: 1.2;
+  width: 88%;
+}
+
+/* ── i. Common Task ───────────────────────────────────────────── */
+
+.taskEntry {
+  left: 52.5%;
+  top: 8.5%;
+  width: 40%;
+}
+
+/* Arrow at full size; Russian sits to its right on the same row. */
+.taskLabel {
+  position: absolute;
+  left: 46.5%;
+  top: 91%;
+  width: 48%;
+  z-index: 3;
+}
+
+.taskLabelRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.taskWhisperBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.taskWhisper {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  /* Cyrillic: Reenie Beanie has no glyphs; use the sheet serif. */
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.85cqw, 1.7rem);
+  letter-spacing: 0.01em;
+  word-spacing: 0.08em;
+  cursor: default;
+}
+
+.taskTranslation {
+  display: block;
+  margin: 0.05rem 0 0;
+  max-width: 90%;
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 2cqw, 1.85rem);
+  line-height: 0.96;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+  word-spacing: 0.06em;
+  transform: rotate(-1.4deg);
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 100% 0 0);
+  transition:
+    opacity 0.2s ease,
+    visibility 0s linear 0.45s,
+    clip-path 0.45s cubic-bezier(0.3, 0.1, 0.2, 1);
+  pointer-events: none;
+}
+
+.taskWhisperBlock:hover .taskTranslation,
+.taskWhisperBlock:focus-within .taskTranslation {
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition:
+    opacity 0.15s ease,
+    visibility 0s,
+    clip-path 0.55s cubic-bezier(0.25, 0.1, 0.2, 1);
+}
+
+.taskArrow {
+  position: relative;
+  left: auto;
+  top: auto;
+  flex: 0 0 11cqw;
+  width: 11cqw;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* ── ii. Temple-Museum ────────────────────────────────────────── */
+
+.museumEntry {
+  left: 5.5%;
+  top: 11%;
+  width: 29%;
+}
+
+.quote {
+  position: absolute;
+  left: 46%;
+  top: 66%;
+  width: 30%;
+  margin: 0;
+}
+
+.quote p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1rem, 1.55cqw, 1.55rem);
+  line-height: 1.45;
+  color: var(--graphite);
+  text-indent: -0.4em;
+  text-wrap: pretty;
+}
+
+.quote footer {
+  margin-top: 0.8cqw;
+  font-family: var(--font-serif);
+  font-size: clamp(0.82rem, 1.05cqw, 1.05rem);
+  letter-spacing: 0.08em;
+  font-variant: small-caps;
+  color: var(--ink-faint);
+}
+
+.museumWhisper {
+  position: absolute;
+  left: 80.5%;
+  top: 70%;
+  width: 16%;
+}
+
+.museumArrow {
+  position: absolute;
+  left: 81.5%;
+  top: 59.5%;
+  width: 4.2cqw;
+}
+
+/* ── iii. Four labors ─────────────────────────────────────────── */
+
+.dutyEntry {
+  left: 5.5%;
+  top: 13%;
+  width: 31%;
+}
+
+.labors {
+  position: absolute;
+  left: 62%;
+  top: 5%;
+  width: 32%;
+  height: 88%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.labor {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6cqw 1fr;
+  column-gap: 0.6cqw;
+  align-items: baseline;
+}
+
+.laborTick {
+  position: absolute;
+  right: calc(100% + 0.9cqw);
+  top: 1.2cqw;
+  width: 3.8cqw;
+}
+
+.laborNum {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.85rem, 1.15cqw, 1.15rem);
+  color: var(--ink-faint);
+}
+
+.laborTitle {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.3cqw, 2.4rem);
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.dutyWhisper {
+  position: absolute;
+  left: 12%;
+  top: 75%;
+  width: 26%;
+  text-align: right;
+}
+
+.dutyArrow {
+  position: absolute;
+  left: 38.6%;
+  top: 76.5%;
+  width: 4.6cqw;
+}
+
+.laborBody {
+  grid-column: 2;
+  margin: 0.35cqw 0 0;
+  max-width: 46ch;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.3cqw, 1.3rem);
+  line-height: 1.42;
+  color: var(--graphite);
+  text-wrap: pretty;
+}
+
+/* ── iv. First building ───────────────────────────────────────── */
+
+.facts {
+  display: contents;
+}
+
+.fact {
+  position: absolute;
+  right: 81%;
+  width: 16%;
+  text-align: right;
+}
+
+.fact:nth-child(1) { top: 21%; }
+.fact:nth-child(2) { top: 45%; }
+.fact:nth-child(3) { top: 69%; }
+
+.factArrow {
+  position: absolute;
+  left: calc(100% + 0.6cqw);
+  top: 0.4cqw;
+}
+
+.fact:nth-child(1) .factArrow { width: 9cqw; }
+.fact:nth-child(2) .factArrow { width: 6.5cqw; }
+.fact:nth-child(3) .factArrow { width: 2.6cqw; }
+
+.buildingEntry {
+  left: 53%;
+  top: 10%;
+  width: 39%;
+}
+
+/* ── v. Contact ───────────────────────────────────────────────── */
+
+.contactEntry {
+  left: 8%;
+  top: 42%;
+  width: 38%;
+}
+
+.contactNote {
+  position: absolute;
+  left: 57%;
+  top: 48%;
+  width: 36%;
+}
+
+.asterisk {
+  position: absolute;
+  left: -2.6cqw;
+  top: 0.3cqw;
+  width: 1.6cqw;
+  --sw: 1.6;
+}
+
+.formReveal {
+  width: 100%;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85cqw;
+  width: min(100%, 28cqw);
+  max-width: 22rem;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.formLabel {
+  font-family: var(--font-hand);
+  font-size: clamp(1rem, 1.55cqw, 1.35rem);
+  line-height: 1;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+}
+
+.formInput {
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  padding: 0.2rem 0 0.35rem;
+  border: none;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ink) 38%, transparent);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.35cqw, 1.15rem);
+  line-height: 1.35;
+  color: var(--ink);
+  outline: none;
+  resize: none;
+  transition: border-color 180ms ease;
+}
+
+.formInput:hover {
+  border-bottom-color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.formInput:focus {
+  border-bottom-color: var(--ink);
+}
+
+.formInput:disabled {
+  opacity: 0.55;
+}
+
+.formTextarea {
+  min-height: 4.2rem;
+  line-height: 1.4;
+}
+
+.formSubmit {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  padding: 0.15rem 0.1rem;
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 2.1cqw, 1.85rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.formSubmit:hover:not(:disabled),
+.formSubmit:focus-visible:not(:disabled) {
+  color: #000;
+}
+
+.formSubmit:focus-visible {
+  outline: 1px dashed var(--ink-faint);
+  outline-offset: 0.35rem;
+}
+
+.formSubmit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.formSubmit:disabled,
+.formSubmit:disabled:hover,
+.formSubmit:disabled:focus-visible {
+  transform: none;
+}
+
+.formSubmit:disabled .inkWord {
+  transform: none;
+}
+
+.formSubmit:disabled.inkRuleHover .inkRule,
+.formSubmit:disabled.inkRuleHover:hover .inkRule {
+  opacity: 0.28;
+  transform: translateY(1px);
+}
+
+.formSubmit:disabled.inkRuleHover .inkRule path {
+  stroke-dashoffset: 1;
+}
+
+.formSubmit .inkRule {
+  height: 0.4em;
+  width: 100%;
+  stroke-width: 1.3;
+}
+
+.formHoney {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.formThanks {
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 2.4cqw, 2.2rem);
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0.2rem 0 0;
+}
+
+.formThanksNote {
+  font-family: var(--font-hand);
+  font-size: clamp(1.1rem, 1.8cqw, 1.55rem);
+  line-height: 1.15;
+  color: var(--ink-soft);
+  margin: 0.35rem 0 0.6rem;
+}
+
+.formError {
+  font-family: var(--font-hand);
+  font-size: clamp(1rem, 1.5cqw, 1.25rem);
+  line-height: 1.25;
+  color: var(--ink-soft);
+  margin: 0.15rem 0 0;
+  max-width: 22rem;
+}
+
+.contactWhisper {
+  margin-top: 1.4cqw;
+}
+
+/* ── Fixed footer: the sheet’s title block ────────────────────── */
+
+.sheetCaption {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: var(--footer-h);
+  margin: 0;
+  padding: 0 var(--gutter) clamp(0.6rem, 1.8vh, 1.1rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.rule {
+  display: block;
+  width: 100%;
+  height: 0.85rem;
+  margin: 0 0 clamp(0.35rem, 1vh, 0.6rem);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+
+.rule path {
+  vector-effect: non-scaling-stroke;
+}
+
+.captionRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  column-gap: clamp(1rem, 3vw, 3rem);
+}
+
+.captionNote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.62rem, 0.78vw, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.55;
+  color: var(--ink-faint);
+  justify-self: start;
+}
+
+.captionNoteRight {
+  text-align: right;
+  justify-self: end;
+}
+
+.captionCenter {
+  text-align: center;
+}
+
+.captionTitle {
+  margin: 0 -0.2em 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.captionSubtitle {
+  margin: 0.3rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 0.55em;
+  row-gap: 0.15em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.8rem, 1vw, 0.95rem);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: var(--ink-faint);
+}
+
+.captionSep {
+  opacity: 0.55;
+}
+
+.captionRussian {
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ── Page corner: above the fixed footer baseline, right of the stage ─ */
+
+.pageCorner {
+  position: fixed;
+  right: clamp(0.35rem, 1.2vw, 1rem);
+  /* Sit on the art stage, just above the caption bar that never moves. */
+  bottom: calc(var(--footer-h) + 0.15rem);
+  z-index: 35;
+  width: calc(var(--corner) * 1.15);
+  height: calc(var(--corner) * 1.15);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 1;
+  visibility: visible;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pageCorner[data-mode="idle"] {
+  opacity: 0.7;
+  transition: opacity 0.45s ease;
+}
+
+.pageCorner[data-mode="hint"],
+.pageCorner[data-mode="flip"],
+.pageCorner:hover,
+.pageCorner:focus-visible {
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.pageCorner:focus-visible {
+  outline: 1px dashed var(--ink-soft);
+  outline-offset: 3px;
+}
+
+.pageCorner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cornerHover,
+.cornerFold {
+  transform-box: view-box;
+  transform-origin: 100% 100%;
+}
+
+.cornerFold {
+  transform: scale(0.28);
+  transition: transform 280ms cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+/* Cover: keep lifting until the reader turns a page. */
+.cornerFold[data-mode="hint"] {
+  animation: cornerLift 3.6s 0.4s infinite;
+}
+
+/* Every chapter change / click: one visible peel. */
+.cornerFold[data-mode="flip"] {
+  animation: cornerFlip 0.85s cubic-bezier(0.3, 0.05, 0.2, 1) both;
+}
+
+.cornerFold[data-mode="idle"] {
+  transform: scale(0.22);
+}
+
+/*
+ * Hover: freeze the idle/hint loop and peel the corner open as if the page
+ * is starting to turn. Click finishes the turn (see .cornerFlip).
+ */
+.pageCorner:hover .cornerFold[data-mode="hint"],
+.pageCorner:hover .cornerFold[data-mode="idle"],
+.pageCorner:focus-visible .cornerFold[data-mode="hint"],
+.pageCorner:focus-visible .cornerFold[data-mode="idle"] {
+  animation: none;
+  transform: scale(1.08) rotate(-7deg);
+  transition: transform 320ms cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+@keyframes cornerLift {
+  0%,
+  16% {
+    transform: scale(0.28);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  36% {
+    transform: scale(1);
+    animation-timing-function: ease-in-out;
+  }
+  44% {
+    transform: scale(0.88);
+    animation-timing-function: ease-in-out;
+  }
+  51% {
+    transform: scale(0.96);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.7, 1);
+  }
+  70%,
+  100% {
+    transform: scale(0.28);
+  }
+}
+
+@keyframes cornerFlip {
+  0% {
+    transform: scale(0.22) rotate(0deg);
+  }
+  28% {
+    transform: scale(1.05) rotate(-4deg);
+  }
+  55% {
+    transform: scale(0.92) rotate(2deg);
+  }
+  78% {
+    transform: scale(0.35) rotate(-1deg);
+  }
+  100% {
+    transform: scale(0.22) rotate(0deg);
+  }
+}
+
+.cornerPaper {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+
+.cornerEdge,
+.cornerHatch {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.cornerEdge {
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  stroke-opacity: 0.8;
+}
+
+.cornerHatch {
+  stroke-width: 0.8;
+  opacity: 0.4;
+}
+
+/* ── Portrait / phone: art above, entry anchored to the footer ─── */
+
+@media (max-aspect-ratio: 5/4), (max-width: 640px) {
+  .page {
+    --footer-h: clamp(4.1rem, 9vh, 5rem);
+    --gutter: clamp(1.1rem, 5vw, 2.5rem);
+    --edge: clamp(0.9rem, 2.4vh, 1.5rem);
+  }
+
+  .frame {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero {
+    font-size: clamp(2.2rem, 10vw, 3.4rem);
+  }
+
+  .title {
+    font-size: clamp(1.85rem, 8.2vw, 2.9rem);
+  }
+
+  .kicker {
+    font-size: clamp(0.92rem, 3.6vw, 1.15rem);
+  }
+
+  .entry .kicker {
+    margin-bottom: 0.45rem;
+  }
+
+  .passage {
+    font-size: clamp(1rem, 4.25vw, 1.25rem);
+    line-height: 1.45;
+  }
+
+  .entry .passage + .passage {
+    margin-top: 0.6rem;
+  }
+
+  .whisper {
+    font-size: clamp(1.2rem, 5.2vw, 1.6rem);
+  }
+
+  .titleRule {
+    width: clamp(6rem, 34vw, 10rem);
+    margin: 0.35rem 0 0.9rem;
+  }
+
+  .entry {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+  }
+
+  /* Art placement — portrait */
+  .piece[data-piece="floorPlan"] { left: 0; top: 15%; width: 100%; }
+  .piece[data-piece="elevation"] { left: 0; top: 45%; height: 46%; }
+  .piece[data-piece="pillar"] { left: auto; right: 0; top: 51%; height: 40%; }
+  .piece[data-piece="tower"],
+  .piece[data-piece="window"],
+  .piece[data-piece="battlement"] {
+    left: 30%;
+    top: 55%;
+    opacity: 0;
+  }
+
+  .artStage[data-focus="task"] .piece[data-piece="elevation"] {
+    left: 36%;
+    top: 0.5%;
+    height: 43%;
+  }
+
+  .artStage[data-focus="museum"] .piece[data-piece="floorPlan"] {
+    left: 0;
+    top: 1.5%;
+    width: 100%;
+  }
+
+  .artStage[data-focus="duty"] .piece[data-piece="pillar"] {
+    left: auto;
+    right: 3%;
+    top: 31%;
+    height: 68%;
+  }
+
+  .artStage[data-focus="building"] .piece[data-piece="tower"] {
+    left: 3%;
+    top: 0.5%;
+    height: 45%;
+  }
+
+  .artStage[data-focus="contact"] .piece[data-piece="battlement"] {
+    left: 0;
+    top: 2%;
+    width: 100%;
+  }
+
+  /* Cover */
+  .coverHero {
+    left: 0;
+    top: 1%;
+    width: 80%;
+  }
+
+  .heroRule {
+    width: clamp(6rem, 36vw, 11rem);
+    margin: 0.5rem 0 0 0.6rem;
+  }
+
+  .caption {
+    font-size: clamp(1.15rem, 4.8vw, 1.5rem);
+  }
+
+  .capTask {
+    left: 34.5%;
+    top: 92.2%;
+  }
+
+  .capMuseum {
+    left: 0;
+    top: 40.3%;
+  }
+
+  .capDuty {
+    left: auto;
+    right: 0;
+    top: 92.2%;
+    transform: none;
+  }
+
+  .capBuilding,
+  .capContact,
+  .scrollCueSlot {
+    display: none;
+  }
+
+  /* i. */
+  .taskLabel {
+    left: 0;
+    top: 11%;
+    width: 52%;
+  }
+
+  .taskLabelRow {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  .taskWhisper {
+    text-align: left;
+  }
+
+  .taskTranslation {
+    margin-left: 0.2rem;
+    margin-right: 2.2rem;
+  }
+
+  .taskArrow {
+    flex-basis: 18%;
+    width: 18%;
+    scale: -1 1;
+  }
+
+  /* ii. */
+  .museumEntry {
+    top: 30%;
+    bottom: auto;
+  }
+
+  .quote {
+    left: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+  }
+
+  .quote p {
+    font-size: clamp(1rem, 4.2vw, 1.2rem);
+  }
+
+  .quote footer {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+  }
+
+  .museumWhisper,
+  .museumArrow {
+    display: none;
+  }
+
+  /* iii. — labors orbit the pillar from the left */
+  .dutyEntry {
+    top: 0;
+    bottom: auto;
+  }
+
+  .labors {
+    left: 0;
+    top: 36%;
+    bottom: 4%;
+    width: 54%;
+    height: auto;
+  }
+
+  .labor {
+    grid-template-columns: 1.6rem 1fr;
+    column-gap: 0.35rem;
+  }
+
+  .laborNum {
+    font-size: 0.85rem;
+  }
+
+  .laborTitle {
+    font-size: clamp(1.45rem, 6.4vw, 2rem);
+  }
+
+  .laborTick {
+    right: auto;
+    left: calc(100% + 0.3rem);
+    top: 0.95rem;
+    width: 9vw;
+  }
+
+  .laborBody,
+  .dutyWhisper,
+  .dutyArrow {
+    display: none;
+  }
+
+  /* iv. */
+  .fact {
+    left: 50%;
+    right: 0;
+    width: auto;
+    text-align: left;
+  }
+
+  .fact:nth-child(1) { top: 7%; }
+  .fact:nth-child(2) { top: 19%; }
+  .fact:nth-child(3) { top: 31%; }
+
+  .factArrow {
+    left: auto;
+    right: calc(100% + 0.3rem);
+    top: 0.2rem;
+    scale: -1 1;
+  }
+
+  .fact:nth-child(1) .factArrow { width: 10vw; }
+  .fact:nth-child(2) .factArrow { width: 7vw; }
+  .fact:nth-child(3) .factArrow { width: 4vw; }
+
+  /* v. */
+  .contactEntry {
+    top: 22%;
+    bottom: auto;
+  }
+
+  .contactNote {
+    left: 1.6rem;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+  }
+
+  .asterisk {
+    left: -1.5rem;
+    top: 0.25rem;
+    width: 0.95rem;
+  }
+
+  .contactForm {
+    gap: 0.55rem;
+    max-width: 22rem;
+  }
+
+  .formLabel {
+    font-size: clamp(1.15rem, 5vw, 1.45rem);
+  }
+
+  .formInput,
+  .formTextarea {
+    font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+    padding-bottom: 0.2rem;
+  }
+
+  .formTextarea {
+    min-height: 4.5rem;
+  }
+
+  .formSubmit {
+    font-size: clamp(1.35rem, 5.5vw, 1.75rem);
+  }
+
+  .formThanks {
+    font-size: clamp(1.45rem, 5.8vw, 2rem);
+  }
+
+  .formThanksNote {
+    font-size: clamp(1.15rem, 5vw, 1.45rem);
+  }
+
+  .formError {
+    font-size: clamp(1.05rem, 4.4vw, 1.25rem);
+  }
+
+  .contactWhisper {
+    margin-top: 0.75rem;
+  }
+
+  /* Footer — title block only */
+  .captionRow {
+    grid-template-columns: 1fr;
+  }
+
+  .captionNote {
+    display: none;
+  }
+
+  .captionTitle {
+    font-size: clamp(0.95rem, 4.1vw, 1.35rem);
+    letter-spacing: 0.16em;
+    margin-right: -0.16em;
+  }
+
+  .captionSubtitle {
+    font-size: clamp(0.78rem, 3.2vw, 0.9rem);
+    margin-top: 0.2rem;
+  }
+}
+
+/* Tall portrait tablets: more room, so larger art and the full contents. */
+@media (max-aspect-ratio: 5/4) and (min-width: 700px) {
+  .coverHero {
+    width: 55%;
+  }
+
+  .piece[data-piece="battlement"] {
+    left: 60%;
+    top: 3.5%;
+    width: 38%;
+    opacity: 1;
+  }
+
+  .piece[data-piece="floorPlan"] { left: 0; top: 18%; width: 64%; }
+  .piece[data-piece="elevation"] { left: 0; top: 47%; height: 44%; }
+  .piece[data-piece="pillar"] { left: auto; right: 3%; top: 52%; height: 39%; }
+
+  .piece[data-piece="tower"] {
+    left: 52%;
+    top: 58%;
+    height: 33%;
+    opacity: 1;
+  }
+
+  .capBuilding,
+  .capContact {
+    display: block;
+  }
+
+  .capContact {
+    left: 60%;
+    top: 13%;
+  }
+
+  .capMuseum {
+    top: 41.5%;
+  }
+
+  .capTask {
+    left: 23.2%;
+  }
+
+  .capBuilding {
+    left: 61.9%;
+    top: 92.2%;
+  }
+
+  .capDuty {
+    left: 88.5%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .artStage[data-focus="task"] .piece[data-piece="elevation"] {
+    left: 40%;
+    height: 52%;
+  }
+
+  .taskLabel {
+    top: 13%;
+    width: 50%;
+  }
+
+  .museumEntry {
+    top: 41%;
+  }
+
+  .labors {
+    width: 60%;
+  }
+
+  .laborBody {
+    display: block;
+    font-size: clamp(1rem, 2.1vw, 1.2rem);
+  }
+
+  .laborTick {
+    width: 6vw;
+  }
+
+  .artStage[data-focus="building"] .piece[data-piece="tower"] {
+    height: 56%;
+  }
+
+  .fact {
+    left: 44%;
+  }
+
+  .fact:nth-child(1) { top: 9%; }
+  .fact:nth-child(2) { top: 25%; }
+  .fact:nth-child(3) { top: 41%; }
+
+  .artStage[data-focus="contact"] .piece[data-piece="battlement"] {
+    left: 8%;
+    width: 84%;
+  }
+
+  .contactEntry {
+    top: 26%;
+  }
+
+  .contactNote {
+    top: 56%;
+    bottom: auto;
+  }
+}
+
+/* Short phones: drop the second passage so the entry never meets the art. */
+@media (max-aspect-ratio: 5/4) and (max-height: 760px),
+  (max-width: 640px) and (max-height: 760px) {
+  .task .passage + .passage,
+  .building .passage + .passage,
+  .contact .passage + .passage {
+    display: none;
+  }
+}
+
+/* ── Reduced motion ───────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html.sketchbook-snap) {
+    scroll-behavior: auto;
+  }
+
+  .piece,
+  .reveal,
+  .chapter[data-snapped="true"] .reveal,
+  .mark path,
+  .chapter[data-snapped="true"] .mark path {
+    transition: none;
+  }
+
+  .reveal {
+    translate: 0 0;
+  }
+
+  .cornerFold {
+    animation: none;
+    transform: scale(0.7);
+  }
+
+  .cornerHover {
+    transition: none;
+  }
+}

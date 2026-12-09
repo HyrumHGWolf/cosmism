@@ -1,0 +1,68 @@
+:root {
+  --bg: #f2f3f0;
+  --bg-deep: #e6e8e3;
+  --ink: #121614;
+  --muted: #5c6460;
+  --line: #cfd4ce;
+  --accent: #1d4a44;
+  --accent-soft: #d7e4df;
+  --paper: #fafaf7;
+  --hero-veil: linear-gradient(
+    105deg,
+    rgba(28, 20, 12, 0.48) 0%,
+    rgba(28, 20, 12, 0.22) 50%,
+    rgba(28, 20, 12, 0.06) 100%
+  );
+  --font-display: var(--font-display), "Times New Roman", serif;
+  --font-body: var(--font-body), "Segoe UI", sans-serif;
+  --font-notes: var(--font-notes), "Segoe Print", cursive;
+  --space: clamp(1.25rem, 3vw, 2rem);
+  --max: 68rem;
+  --narrow: 42rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  min-height: 100dvh;
+  background: #e8d5b0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
