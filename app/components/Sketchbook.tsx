@@ -86,9 +86,31 @@ const PIECE_ORDER: PieceId[] = [
   "battlement",
 ];
 
+/** Keep --frame-w/h on .page equal to the layout viewport (fixed paper size). */
+function usePaperFrameSize() {
+  useLayoutEffect(() => {
+    const page = document.querySelector(`.${styles.page}`) as HTMLElement | null;
+    if (!page) return;
+
+    const sync = () => {
+      const { clientWidth: w, clientHeight: h } = document.documentElement;
+      page.style.setProperty("--frame-w", `${w}px`);
+      page.style.setProperty("--frame-h", `${h}px`);
+    };
+
+    sync();
+    window.addEventListener("resize", sync);
+    window.visualViewport?.addEventListener("resize", sync);
+    return () => {
+      window.removeEventListener("resize", sync);
+      window.visualViewport?.removeEventListener("resize", sync);
+    };
+  }, []);
+}
+
 /**
- * Tight wafer that samples the back paper at this screen spot —
- * like bringing the sheet forward through a looking-glass cutout.
+ * Looking-glass wafer: full-viewport paper (same as .page::before) clipped
+ * to this caption’s oval, so fill always matches the paper behind it.
  */
 function CaptionGlass({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLSpanElement>(null);
@@ -99,24 +121,38 @@ function CaptionGlass({ children }: { children: ReactNode }) {
     const pane = paneRef.current;
     if (!root || !pane) return;
 
+    let raf = 0;
     const sync = () => {
-      const rect = pane.getBoundingClientRect();
-      pane.style.setProperty("--glass-x", `${rect.left}px`);
-      pane.style.setProperty("--glass-y", `${rect.top}px`);
-      pane.style.setProperty("--glass-vw", `${window.innerWidth}px`);
-      pane.style.setProperty("--glass-vh", `${window.innerHeight}px`);
+      const r = root.getBoundingClientRect();
+      // Expand slightly past the text box (matches prior inset waffle).
+      const padX = Math.max(4, r.height * 0.35);
+      const padY = Math.max(2, r.height * 0.18);
+      const w = r.width + padX * 2;
+      const h = r.height + padY * 2;
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      pane.style.setProperty("--glass-w", `${w}px`);
+      pane.style.setProperty("--glass-h", `${h}px`);
+      pane.style.setProperty("--glass-cx", `${cx}px`);
+      pane.style.setProperty("--glass-cy", `${cy}px`);
     };
 
-    sync();
-    const ro = new ResizeObserver(sync);
-    ro.observe(root);
-    ro.observe(pane);
+    const loop = () => {
+      sync();
+      raf = window.requestAnimationFrame(loop);
+    };
+    loop();
+
     window.addEventListener("scroll", sync, true);
     window.addEventListener("resize", sync);
+    window.visualViewport?.addEventListener("resize", sync);
+    window.visualViewport?.addEventListener("scroll", sync);
     return () => {
-      ro.disconnect();
+      window.cancelAnimationFrame(raf);
       window.removeEventListener("scroll", sync, true);
       window.removeEventListener("resize", sync);
+      window.visualViewport?.removeEventListener("resize", sync);
+      window.visualViewport?.removeEventListener("scroll", sync);
     };
   }, []);
 
@@ -386,8 +422,8 @@ function SheetFooter() {
 }
 
 /**
- * Page-corner peel above the fixed footer baseline. Hover peels it open as if
- * the sheet is starting to turn; click finishes the turn to the next chapter.
+ * Page-corner peel above the fixed footer baseline. Hover peels it open on
+ * fine pointers; a drag up/left finishes the turn (phone: the main gesture).
  * Also peels once on every snap change.
  */
 function PageCorner({
@@ -397,9 +433,26 @@ function PageCorner({
   chapter: ChapterId;
   onTurn: () => void;
 }) {
-  const [mode, setMode] = useState<"hint" | "idle" | "flip">("hint");
+  const [mode, setMode] = useState<"hint" | "idle" | "flip" | "pull">("hint");
   const [flipKey, setFlipKey] = useState(0);
+  const [peel, setPeel] = useState(0);
   const prevChapter = useRef<ChapterId | null>(null);
+  const dragRef = useRef<{
+    id: number;
+    x0: number;
+    y0: number;
+    pulled: boolean;
+    peel: number;
+  } | null>(null);
+  /** Ignore the synthetic click after a pointer-handled turn/cancel. */
+  const suppressClick = useRef(false);
+
+  const turn = () => {
+    setMode("flip");
+    setFlipKey((k) => k + 1);
+    setPeel(0);
+    onTurn();
+  };
 
   useEffect(() => {
     if (prevChapter.current === null) {
@@ -423,13 +476,80 @@ function PageCorner({
       type="button"
       className={styles.pageCorner}
       data-mode={mode}
+      style={{ "--peel": peel } as CSSProperties}
       aria-label="Turn the page"
-      onPointerEnter={() => journalSound.peel()}
-      onFocus={() => journalSound.peel()}
+      onPointerEnter={(event) => {
+        // Phones synthesize mouse pointerenter after taps — only real hover peels.
+        if (
+          event.pointerType !== "touch" &&
+          window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        ) {
+          journalSound.peel();
+        }
+      }}
+      onFocus={() => {
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          journalSound.peel();
+        }
+      }}
+      onPointerDown={(event) => {
+        if (mode === "flip" || event.button !== 0) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        dragRef.current = {
+          id: event.pointerId,
+          x0: event.clientX,
+          y0: event.clientY,
+          pulled: false,
+          peel: 0,
+        };
+        setMode("pull");
+        setPeel(0);
+      }}
+      onPointerMove={(event) => {
+        const drag = dragRef.current;
+        if (!drag || drag.id !== event.pointerId) return;
+        // Peel open by dragging up and/or left from the bottom-right corner.
+        const dx = Math.max(0, drag.x0 - event.clientX);
+        const dy = Math.max(0, drag.y0 - event.clientY);
+        const next = Math.min(1, Math.hypot(dx, dy) / 78);
+        if (next > 0.1 && !drag.pulled) {
+          drag.pulled = true;
+          journalSound.peel();
+        }
+        drag.peel = next;
+        setPeel(next);
+      }}
+      onPointerUp={(event) => {
+        const drag = dragRef.current;
+        if (!drag || drag.id !== event.pointerId) return;
+        const amount = drag.peel;
+        const pulled = drag.pulled;
+        const touch = event.pointerType === "touch";
+        dragRef.current = null;
+        suppressClick.current = true;
+        // Phone: a lighter peel still turns; desktop keeps a firmer pull.
+        if (pulled && amount < (touch ? 0.22 : 0.42)) {
+          setPeel(0);
+          setMode("idle");
+          return;
+        }
+        // Tap, or a peel past the threshold → slide to the next page.
+        turn();
+      }}
+      onPointerCancel={() => {
+        if (!dragRef.current) return;
+        dragRef.current = null;
+        suppressClick.current = true;
+        setPeel(0);
+        setMode("idle");
+      }}
       onClick={() => {
-        setMode("flip");
-        setFlipKey((k) => k + 1);
-        onTurn();
+        if (suppressClick.current) {
+          suppressClick.current = false;
+          return;
+        }
+        // Keyboard activation (Enter / Space).
+        turn();
       }}
     >
       <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -513,6 +633,7 @@ export function Sketchbook() {
   /** False while scrolling/snapping: hides text so mid-states stay clean. */
   const [settled, setSettled] = useState(true);
   const [isPhone, setIsPhone] = useState(false);
+  usePaperFrameSize();
   const chapterRefs = useRef<Partial<Record<ChapterId, HTMLElement | null>>>(
     {},
   );
@@ -531,8 +652,16 @@ export function Sketchbook() {
   const scrollToChapter = (id: ChapterId, behavior: ScrollBehavior = "smooth") => {
     const el = chapterRefs.current[id];
     if (!el) return;
+    // Start the art morph immediately — don't wait for intersection settle.
+    setChapter(id);
+    setSettled(true);
     if (mobileBookMq().matches) {
-      el.scrollIntoView({ behavior, inline: "start", block: "nearest" });
+      const scroller = chaptersRef.current;
+      if (scroller) {
+        scroller.scrollTo({ left: el.offsetLeft, behavior });
+      } else {
+        el.scrollIntoView({ behavior, inline: "start", block: "nearest" });
+      }
     } else {
       el.scrollIntoView({ behavior, block: "start" });
     }
@@ -714,6 +843,121 @@ export function Sketchbook() {
     scrollToChapter(CHAPTERS[idx + 1]);
   };
 
+  const goToPrevChapter = () => {
+    const idx = CHAPTERS.indexOf(chapter);
+    if (idx <= 0) return;
+    scrollToChapter(CHAPTERS[idx - 1]);
+  };
+
+  /**
+   * Phone cover: swipe anywhere — including over drawings — turns the page.
+   * Drawing hit-links sit above the scroller, so we own the gesture here and
+   * only let a true tap fall through as a click.
+   */
+  useEffect(() => {
+    if (!isPhone) return;
+    const root = document.querySelector(`.${styles.page}`);
+    if (!(root instanceof HTMLElement)) return;
+
+    let x0 = 0;
+    let y0 = 0;
+    let active = false;
+    let axis: "undecided" | "x" | "y" = "undecided";
+    let startEl: Element | null = null;
+
+    const ignoreTarget = (target: EventTarget | null) => {
+      if (!(target instanceof Element)) return true;
+      if (target.closest("input, textarea, select, label")) return true;
+      // Corner button owns its peel drag.
+      if (target.closest(`.${styles.pageCorner}`)) return true;
+      return false;
+    };
+
+    const suppressClick = (el: Element | null) => {
+      if (!el) return;
+      const lock = (event: Event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      };
+      el.addEventListener("click", lock, true);
+      window.setTimeout(() => el.removeEventListener("click", lock, true), 450);
+    };
+
+    const onStart = (event: TouchEvent) => {
+      if (event.touches.length !== 1 || ignoreTarget(event.target)) return;
+      active = true;
+      axis = "undecided";
+      startEl = event.target instanceof Element ? event.target : null;
+      x0 = event.touches[0].clientX;
+      y0 = event.touches[0].clientY;
+    };
+
+    const onMove = (event: TouchEvent) => {
+      if (!active || event.touches.length !== 1) return;
+      const dx = event.touches[0].clientX - x0;
+      const dy = event.touches[0].clientY - y0;
+      const ax = Math.abs(dx);
+      const ay = Math.abs(dy);
+      if (axis === "undecided" && (ax > 10 || ay > 10)) {
+        axis = ax >= ay ? "x" : "y";
+      }
+      // Once it's a horizontal page swipe, don't let links steal the gesture.
+      if (axis === "x" && chapter === "cover") {
+        event.preventDefault();
+      }
+    };
+
+    const onEnd = (event: TouchEvent) => {
+      if (!active) return;
+      active = false;
+      const touch = event.changedTouches[0];
+      if (!touch) {
+        axis = "undecided";
+        return;
+      }
+      const dx = touch.clientX - x0;
+      const dy = touch.clientY - y0;
+      const ax = Math.abs(dx);
+      const ay = Math.abs(dy);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const decided = axis;
+      axis = "undecided";
+
+      // Bottom-right: swipe up (or up-left) turns the page.
+      if (x0 > w * 0.55 && y0 > h * 0.62 && dy < -36 && ay >= ax * 0.6) {
+        suppressClick(startEl);
+        goToNextChapter();
+        return;
+      }
+
+      // Cover only — later pages use the native horizontal scroller.
+      if (chapter !== "cover") return;
+      if (decided === "y") return;
+      if (ax < 40 || ax < ay * 1.05) return;
+      suppressClick(startEl);
+      if (dx < 0) goToNextChapter();
+      else goToPrevChapter();
+    };
+
+    const onCancel = () => {
+      active = false;
+      axis = "undecided";
+      startEl = null;
+    };
+
+    root.addEventListener("touchstart", onStart, { passive: true, capture: true });
+    root.addEventListener("touchmove", onMove, { passive: false, capture: true });
+    root.addEventListener("touchend", onEnd, { passive: true, capture: true });
+    root.addEventListener("touchcancel", onCancel, { passive: true, capture: true });
+    return () => {
+      root.removeEventListener("touchstart", onStart, true);
+      root.removeEventListener("touchmove", onMove, true);
+      root.removeEventListener("touchend", onEnd, true);
+      root.removeEventListener("touchcancel", onCancel, true);
+    };
+  }, [isPhone, chapter]);
+
   const chapterProps = (id: ChapterId, label: string, className: string) => ({
     id: id === "cover" ? "top" : id,
     "data-chapter": id,
@@ -726,7 +970,11 @@ export function Sketchbook() {
   });
 
   return (
-    <main className={styles.page} data-active-chapter={chapter}>
+    <main
+      className={styles.page}
+      data-active-chapter={chapter}
+      data-phone-ui={isPhone ? "true" : undefined}
+    >
       <div className={styles.story}>
         <div
           className={styles.artSticky}

@@ -607,9 +607,17 @@ type HoverHandlers<E extends HTMLElement> = {
   onFocus?: FocusEventHandler<E>;
 };
 
+/** Same gate as the CSS hover lift — phones synthesize mouse events on tap. */
+function finePointerHover() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  );
+}
+
 /**
  * Handlers that scribble when an ink link is hovered or keyboard-focused,
- * calling through to any the element already had. Touch taps stay silent.
+ * calling through to any the element already had. Phone / touch stay silent.
  */
 export function scribbleOnHover<E extends HTMLElement>(
   own: HoverHandlers<E> = {},
@@ -618,6 +626,7 @@ export function scribbleOnHover<E extends HTMLElement>(
   return {
     onPointerEnter(event) {
       if (
+        finePointerHover() &&
         event.pointerType !== "touch" &&
         !event.currentTarget.matches(":disabled")
       ) {
@@ -626,7 +635,12 @@ export function scribbleOnHover<E extends HTMLElement>(
       own.onPointerEnter?.(event);
     },
     onFocus(event) {
-      if (event.currentTarget.matches(":focus-visible")) scribble(weight);
+      if (
+        finePointerHover() &&
+        event.currentTarget.matches(":focus-visible")
+      ) {
+        scribble(weight);
+      }
       own.onFocus?.(event);
     },
   };

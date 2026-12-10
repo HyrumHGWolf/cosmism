@@ -59,14 +59,17 @@
       var(--paper-lo) 80%,
       var(--paper-edge) 100%
     );
+  /* Viewport sheet size — JS keeps --frame-w/h in sync with the layout viewport */
+  --frame-w: 100vw;
+  --frame-h: 100vh;
   --paper-stack-size:
     140px 140px,
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    100% 100%,
-    100% 100%;
+    var(--frame-w) var(--frame-h),
+    var(--frame-w) var(--frame-h),
+    var(--frame-w) var(--frame-h),
+    var(--frame-w) var(--frame-h),
+    var(--frame-w) var(--frame-h),
+    var(--frame-w) var(--frame-h);
   --paper-stack-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat,
     no-repeat, no-repeat;
   --paper-stack-blend: soft-light, normal, normal, normal, normal, normal,
@@ -203,14 +206,10 @@
   -webkit-user-drag: none;
 }
 
-/* Cover: drawing lifts with its caption on hover */
+/* Cover: drawing lifts with its caption on hover (fine pointer only) */
 .artStage[data-focus="cover"] .piece:has(.pieceHit) .pieceImg {
   transform-origin: 50% 85%;
   transition: transform 200ms ease;
-}
-
-.artStage[data-focus="cover"] .piece:has(.pieceHit):hover .pieceImg {
-  transform: translate(1.2px, -2.2px) rotate(-0.95deg) skewX(-0.45deg);
 }
 
 /* Full-drawing hit target on the cover collage */
@@ -280,7 +279,6 @@
   white-space: nowrap;
   pointer-events: auto;
   vertical-align: baseline;
-  isolation: isolate;
 }
 
 .coverHero .captionGlass {
@@ -288,10 +286,10 @@
   white-space: normal;
 }
 
-/* Underline sits under the text without fattening the wafer */
-.captionGlass a,
-.captionGlass button {
+/* Text + underline above the wafer; never transform away from it */
+.captionGlass > :not(.captionGlassPane) {
   position: relative;
+  z-index: 1;
 }
 
 .captionGlass a > svg,
@@ -304,32 +302,24 @@
   margin: 0;
 }
 
+/*
+ * Full-viewport clone of .page::before, clipped to this caption’s oval.
+ * Same paint + same box as the fixed paper → perfect positional match.
+ */
 .captionGlassPane {
-  position: absolute;
-  inset: -0.05em -0.1em;
-  z-index: -1;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
-  border-radius: 50%;
   background-color: var(--paper);
   background-image: var(--paper-stack);
-  background-size:
-    140px 140px,
-    var(--glass-vw, 100vw) var(--glass-vh, 100vh),
-    var(--glass-vw, 100vw) var(--glass-vh, 100vh),
-    var(--glass-vw, 100vw) var(--glass-vh, 100vh),
-    var(--glass-vw, 100vw) var(--glass-vh, 100vh),
-    var(--glass-vw, 100vw) var(--glass-vh, 100vh),
-    var(--glass-vw, 100vw) var(--glass-vh, 100vh);
-  background-position:
-    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
-    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
-    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
-    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
-    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
-    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px)),
-    calc(-1 * var(--glass-x, 0px)) calc(-1 * var(--glass-y, 0px));
+  background-size: var(--paper-stack-size);
   background-repeat: var(--paper-stack-repeat);
   background-blend-mode: var(--paper-stack-blend);
+  clip-path: ellipse(
+    calc(var(--glass-w, 0px) / 2) calc(var(--glass-h, 0px) / 2) at
+      var(--glass-cx, -9999px) var(--glass-cy, -9999px)
+  );
 }
 
 /* Tall drawings are sized by height, wide ones by width. */
@@ -443,18 +433,17 @@
     color 180ms ease;
 }
 
-.inkAffordance:hover,
-.inkAffordance:focus-visible,
-.artStage[data-focus="cover"] .piece:hover .inkAffordance {
-  transform: translate(1.2px, -2.2px) rotate(-0.95deg) skewX(-0.45deg);
-}
-
 .inkAffordance:focus-visible {
+  transform: translate(1.2px, -2.2px) rotate(-0.95deg) skewX(-0.45deg);
   outline: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent);
   outline-offset: 5px;
 }
 
-.inkLight:hover,
+.pieceCaption .inkAffordance:focus-visible,
+.coverHero .inkAffordance:focus-visible {
+  transform: none;
+}
+
 .inkLight:focus-visible {
   transform: translate(0.6px, -1.1px) rotate(-0.4deg) skewX(-0.2deg);
 }
@@ -477,10 +466,7 @@
   transition: transform 200ms ease;
 }
 
-.inkAffordance:hover .inkWord,
 .inkAffordance:focus-visible .inkWord,
-.artStage[data-focus="cover"] .piece:hover .inkWord,
-.heroJumpGroup:hover .inkWord,
 .heroJumpGroup:has(.heroJump:focus-visible) .inkWord {
   transform: translateY(var(--ink-lift, -2px)) rotate(var(--ink-twist, -0.7deg));
 }
@@ -517,28 +503,20 @@
   transform: translateY(1px);
 }
 
-.inkRuleHover:hover .inkRule,
-.inkRuleHover:focus-visible .inkRule,
-.artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule {
+.inkRuleHover:focus-visible .inkRule {
   opacity: 0.92;
   transform: translateY(0);
 }
 
-.inkRuleHover:hover .inkRule path,
-.inkRuleHover:focus-visible .inkRule path,
-.artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule path {
+.inkRuleHover:focus-visible .inkRule path {
   stroke-dashoffset: 0;
 }
 
-.inkRuleHover:hover .inkRule path:nth-child(2),
-.inkRuleHover:focus-visible .inkRule path:nth-child(2),
-.artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule path:nth-child(2) {
+.inkRuleHover:focus-visible .inkRule path:nth-child(2) {
   transition-delay: 40ms;
 }
 
-.inkRuleHover:hover .inkRule path:nth-child(3),
-.inkRuleHover:focus-visible .inkRule path:nth-child(3),
-.artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule path:nth-child(3) {
+.inkRuleHover:focus-visible .inkRule path:nth-child(3) {
   transition-delay: 70ms;
 }
 
@@ -549,12 +527,10 @@
   transition: transform 200ms ease;
 }
 
-.heroJumpGroup:hover,
 .heroJumpGroup:has(.heroJump:focus-visible) {
   transform: translate(1.5px, -2.5px) rotate(-1.1deg) skewX(-0.6deg);
 }
 
-.heroJumpGroup:hover .heroRule,
 .heroJumpGroup:has(.heroJump:focus-visible) .heroRule {
   transform: translate(0.5px, 0.6px) rotate(0.4deg);
 }
@@ -569,19 +545,84 @@
   transition: color 180ms ease, opacity 180ms ease;
 }
 
-.heroJumpGroup:hover .heroJump,
-.heroJump:hover,
 .heroJump:focus-visible {
   color: color-mix(in srgb, var(--ink) 72%, var(--accent));
-}
-
-.heroJump:focus-visible {
   outline: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent);
   outline-offset: 6px;
 }
 
 .heroRule {
   transition: transform 200ms ease;
+}
+
+/*
+ * Hover lift + scribble underline: fine pointers only.
+ * Cover caption wafers stay put — never transform the link off the oval.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .artStage[data-focus="cover"] .piece:has(.pieceHit):hover .pieceImg {
+    transform: translate(1.2px, -2.2px) rotate(-0.95deg) skewX(-0.45deg);
+  }
+
+  .inkAffordance:hover {
+    transform: translate(1.2px, -2.2px) rotate(-0.95deg) skewX(-0.45deg);
+  }
+
+  .inkLight:hover {
+    transform: translate(0.6px, -1.1px) rotate(-0.4deg) skewX(-0.2deg);
+  }
+
+  /* Keep TOC / hero text glued to their paper wafers */
+  .pieceCaption .inkAffordance:hover,
+  .coverHero .inkAffordance:hover,
+  .artStage[data-focus="cover"] .piece:hover .pieceCaption .inkAffordance {
+    transform: none;
+  }
+
+  .inkAffordance:hover .inkWord,
+  .artStage[data-focus="cover"] .piece:hover .pieceCaption .inkWord,
+  .heroJumpGroup:hover .inkWord {
+    transform: translateY(var(--ink-lift, -2px)) rotate(var(--ink-twist, -0.7deg));
+  }
+
+  .inkRuleHover:hover .inkRule,
+  .artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule {
+    opacity: 0.92;
+    transform: translateY(0);
+  }
+
+  .inkRuleHover:hover .inkRule path,
+  .artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule path {
+    stroke-dashoffset: 0;
+  }
+
+  .inkRuleHover:hover .inkRule path:nth-child(2),
+  .artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule path:nth-child(2) {
+    transition-delay: 40ms;
+  }
+
+  .inkRuleHover:hover .inkRule path:nth-child(3),
+  .artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule path:nth-child(3) {
+    transition-delay: 70ms;
+  }
+
+  .heroJumpGroup:hover {
+    transform: translate(1.5px, -2.5px) rotate(-1.1deg) skewX(-0.6deg);
+  }
+
+  .heroJumpGroup:hover .heroRule {
+    transform: translate(0.5px, 0.6px) rotate(0.4deg);
+  }
+
+  .heroJumpGroup:hover .heroJump,
+  .heroJump:hover {
+    color: color-mix(in srgb, var(--ink) 72%, var(--accent));
+  }
+
+  .caption .inkAffordance:hover,
+  .artStage[data-focus="cover"] .piece:hover .pieceCaption .inkAffordance {
+    color: var(--ink);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -595,38 +636,47 @@
     transition: none;
   }
 
-  .artStage[data-focus="cover"] .piece:has(.pieceHit):hover .pieceImg {
-    transform: none;
-  }
-
-  .inkAffordance:hover,
   .inkAffordance:focus-visible,
-  .artStage[data-focus="cover"] .piece:hover .inkAffordance,
-  .inkLight:hover,
   .inkLight:focus-visible,
-  .heroJumpGroup:hover,
   .heroJumpGroup:has(.heroJump:focus-visible) {
     transform: none;
   }
 
-  .inkAffordance:hover .inkWord,
   .inkAffordance:focus-visible .inkWord,
-  .artStage[data-focus="cover"] .piece:hover .inkWord,
-  .heroJumpGroup:hover .inkWord,
   .heroJumpGroup:has(.heroJump:focus-visible) .inkWord {
     transform: none;
   }
 
   .inkRuleHover .inkRule,
-  .inkRuleHover:hover .inkRule,
-  .inkRuleHover:focus-visible .inkRule,
-  .artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule {
+  .inkRuleHover:focus-visible .inkRule {
     opacity: 0.85;
     transform: none;
   }
 
   .inkRuleHover .inkRule path {
     stroke-dashoffset: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .artStage[data-focus="cover"] .piece:has(.pieceHit):hover .pieceImg,
+    .inkAffordance:hover,
+    .artStage[data-focus="cover"] .piece:hover .inkAffordance,
+    .inkLight:hover,
+    .heroJumpGroup:hover {
+      transform: none;
+    }
+
+    .inkAffordance:hover .inkWord,
+    .artStage[data-focus="cover"] .piece:hover .inkWord,
+    .heroJumpGroup:hover .inkWord {
+      transform: none;
+    }
+
+    .inkRuleHover:hover .inkRule,
+    .artStage[data-focus="cover"] .piece:hover .inkRuleHover .inkRule {
+      opacity: 0.85;
+      transform: none;
+    }
   }
 }
 
@@ -823,9 +873,7 @@
   gap: 0.12em;
 }
 
-.caption .inkAffordance:hover,
-.caption .inkAffordance:focus-visible,
-.artStage[data-focus="cover"] .piece:hover .pieceCaption .inkAffordance {
+.caption .inkAffordance:focus-visible {
   color: var(--ink);
 }
 
@@ -1418,6 +1466,7 @@
 /* ── Page corner: above the fixed footer baseline, right of the stage ─ */
 
 .pageCorner {
+  --peel: 0;
   position: fixed;
   right: clamp(0.35rem, 1.2vw, 1rem);
   /* Sit on the art stage, just above the caption bar that never moves. */
@@ -1433,6 +1482,9 @@
   visibility: visible;
   cursor: pointer;
   pointer-events: auto;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1443,7 +1495,7 @@
 
 .pageCorner[data-mode="hint"],
 .pageCorner[data-mode="flip"],
-.pageCorner:hover,
+.pageCorner[data-mode="pull"],
 .pageCorner:focus-visible {
   opacity: 1;
   transition: opacity 0.25s ease;
@@ -1486,12 +1538,33 @@
   transform: scale(0.22);
 }
 
+/* Finger follows the peel — drag up/left from the corner to turn. */
+.cornerFold[data-mode="pull"] {
+  animation: none;
+  transition: none;
+  transform: scale(calc(0.28 + var(--peel) * 0.82))
+    rotate(calc(var(--peel) * -9deg));
+}
+
 /*
- * Hover: freeze the idle/hint loop and peel the corner open as if the page
- * is starting to turn. Click finishes the turn (see .cornerFlip).
+ * Hover peel only on fine pointers — touch sticky-:hover must not freeze open.
  */
-.pageCorner:hover .cornerFold[data-mode="hint"],
-.pageCorner:hover .cornerFold[data-mode="idle"],
+@media (hover: hover) and (pointer: fine) {
+  .pageCorner:hover {
+    opacity: 1;
+    transition: opacity 0.25s ease;
+  }
+
+  .pageCorner:hover .cornerFold[data-mode="hint"],
+  .pageCorner:hover .cornerFold[data-mode="idle"],
+  .pageCorner:focus-visible .cornerFold[data-mode="hint"],
+  .pageCorner:focus-visible .cornerFold[data-mode="idle"] {
+    animation: none;
+    transform: scale(1.08) rotate(-7deg);
+    transition: transform 320ms cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+}
+
 .pageCorner:focus-visible .cornerFold[data-mode="hint"],
 .pageCorner:focus-visible .cornerFold[data-mode="idle"] {
   animation: none;
@@ -1575,7 +1648,9 @@
     --gutter: clamp(1.25rem, 5.8vw, 1.9rem);
     --edge: clamp(0.85rem, 2.2vh, 1.35rem);
     /* vh/rem only — % in margin-top resolves against width */
-    --art-band: clamp(13rem, 36vh, 18.5rem);
+    --art-band: clamp(15rem, 44vh, 23rem);
+    /* Wide drawings (floor plan / battlement) need less vertical room */
+    --art-band-wide: clamp(11.5rem, 30vh, 17rem);
     --sheet-pull: 1.85rem;
     --sheet-veil: color-mix(in srgb, var(--paper) 92%, var(--paper-lo));
     --sheet-fill: color-mix(in srgb, var(--paper) 95%, var(--paper-lo));
@@ -1595,72 +1670,57 @@
     overflow: hidden;
   }
 
-  /* Cover still uses the shared collage stage; chapter pages do not */
+  /*
+   * Shared collage stage stays mounted (like desktop sticky):
+   * cover = full sheet; chapters = top art-band. Focus CSS morphs the piece.
+   * Chapters sit above (z-index 2) with a transparent pad so the band shows through.
+   */
   .artSticky {
-    display: none;
-  }
-
-  .page[data-active-chapter="cover"] .artSticky {
     display: block;
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     width: 100%;
-    height: 100%;
+    height: var(--art-band);
+    z-index: 1;
     overflow: hidden;
     pointer-events: none;
+    transition: height 0.75s cubic-bezier(0.33, 0.1, 0.2, 1);
+  }
+
+  .page[data-active-chapter="cover"] .artSticky {
+    height: 100%;
+  }
+
+  .page[data-active-chapter="museum"] .artSticky,
+  .page[data-active-chapter="contact"] .artSticky {
+    height: var(--art-band-wide);
   }
 
   .artSticky::after {
     display: none;
   }
 
-  /* Drawing sits at the top of each chapter and scrolls away with it */
-  .chapterArt {
-    display: block;
-    position: relative;
+  .artStageShell {
     width: 100%;
-    height: clamp(15rem, 44vh, 23rem);
-    margin: 0;
-    overflow: hidden;
+    height: 100%;
   }
 
-  .chapterArt .piece {
-    position: absolute;
-    opacity: 1;
-    scale: 1;
-    rotate: 0deg;
-    transition: none;
+  /* Sticky collage provides chapter art — keep markup, hide the duplicate */
+  .chapterArt {
+    display: none;
   }
 
-  .chapterArt .piece[data-piece="elevation"],
-  .chapterArt .piece[data-piece="pillar"],
-  .chapterArt .piece[data-piece="tower"] {
-    left: 50%;
-    top: 3%;
-    height: 94%;
-    width: auto;
-    translate: -50% 0;
+  .task .frame,
+  .duty .frame,
+  .building .frame {
+    padding-top: var(--art-band);
   }
 
-  .chapterArt .piece[data-piece="floorPlan"],
-  .chapterArt .piece[data-piece="battlement"] {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 92%;
-    height: auto;
-    margin: 0.75rem auto 0;
-    translate: none;
-  }
-
-  /* Wide drawings: let the header hug the image, no empty band below */
-  .museum .chapterArt,
-  .contact .chapterArt {
-    height: auto;
-    max-height: none;
-    padding-bottom: 0.15rem;
+  .museum .frame,
+  .contact .frame {
+    padding-top: var(--art-band-wide);
   }
 
   .chapters {
@@ -2037,11 +2097,24 @@
     overflow: visible;
   }
 
-  .page[data-active-chapter="cover"] .chapters,
+  /*
+   * Cover pass-through for drawing taps, without killing horizontal swipe:
+   * chapters (the x-scroller) must stay pointer-events:auto. Art sits above
+   * with none, so empty paper hits chapters; pieceHits/captions stay tappable.
+   */
+  .page[data-active-chapter="cover"] .chapters {
+    pointer-events: auto;
+  }
+
   .cover,
   .cover .frame,
   .cover .coverBoardShell,
   .cover .coverBoard {
+    pointer-events: none;
+  }
+
+  .page[data-active-chapter="cover"] .artSticky {
+    z-index: 3;
     pointer-events: none;
   }
 
@@ -2055,6 +2128,14 @@
   .page[data-active-chapter="cover"] .captionGlass,
   .page[data-active-chapter="cover"] .captionGlass a {
     pointer-events: auto;
+  }
+
+  /* Let JS decide tap vs page-swipe over drawings (no browser link-drag). */
+  .page[data-active-chapter="cover"] .pieceHit,
+  .page[data-active-chapter="cover"] .pieceCaption a,
+  .page[data-active-chapter="cover"] .captionGlass a {
+    touch-action: none;
+    -webkit-user-drag: none;
   }
 
   /* Text follows the image in normal flow — no sticky sheet overlay */
@@ -2428,9 +2509,52 @@
   }
 
   .pageCorner {
-    bottom: calc(var(--footer-h) + 0.25rem);
-    right: 0.4rem;
-    width: 2.2rem;
+    /* Wide corner grab — swipe up / up-left here to turn the page */
+    bottom: var(--footer-h);
+    right: 0;
+    width: 5.5rem;
+    height: 5.5rem;
+    padding: 1.6rem 0.45rem 0.2rem 1.6rem;
+    box-sizing: border-box;
+  }
+
+  .pageCorner svg {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-left: auto;
+    margin-top: auto;
+  }
+
+  /*
+   * Phone size: no hover animation at all.
+   * Hide the scribble underline and freeze every cover lift.
+   */
+  .inkRuleHover .inkRule {
+    display: none !important;
+  }
+
+  .artStage[data-focus="cover"] .piece:has(.pieceHit) .pieceImg,
+  .artStage[data-focus="cover"] .piece:has(.pieceHit):hover .pieceImg,
+  .inkAffordance,
+  .inkAffordance:hover,
+  .inkLight:hover,
+  .inkWord,
+  .inkAffordance:hover .inkWord,
+  .artStage[data-focus="cover"] .piece:hover .inkWord,
+  .heroJumpGroup,
+  .heroJumpGroup:hover,
+  .heroJumpGroup:hover .inkWord,
+  .heroJumpGroup:hover .heroRule,
+  .heroRule {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .heroJumpGroup:hover .heroJump,
+  .heroJump:hover,
+  .pieceCaption .inkAffordance:hover,
+  .artStage[data-focus="cover"] .piece:hover .pieceCaption .inkAffordance {
+    color: inherit !important;
   }
 }
 

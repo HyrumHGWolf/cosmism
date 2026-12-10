@@ -1,0 +1,42 @@
+.doc {
+  margin-top: 0.5rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 1.35rem;
+}
+
+.docTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.meta {
+  margin-top: -0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.doc section h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 550;
+  margin-bottom: 0.4rem;
+}
+
+.doc section p,
+.doc section li {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 38rem;
+}
+
+.doc ul {
+  margin: 0.5rem 0 0.75rem 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+}
