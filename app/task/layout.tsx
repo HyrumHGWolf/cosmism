@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Special_Elite, IBM_Plex_Mono } from "next/font/google";
+import { Source_Serif_4, IBM_Plex_Mono } from "next/font/google";
 import styles from "./task.module.css";
 
-const typewriter = Special_Elite({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-task-type",
+const serif = Source_Serif_4({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-task-serif",
   display: "swap",
 });
 
@@ -29,7 +30,7 @@ export default function TaskLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`${typewriter.variable} ${mono.variable} ${styles.root}`}>
+    <div className={`${serif.variable} ${mono.variable} ${styles.root}`}>
       {children}
     </div>
   );
