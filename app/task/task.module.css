@@ -1,10 +1,5 @@
 /* Exact structural/visual mirror of commanding-heights.com tokens + front matter. */
 
-:global(html),
-:global(body) {
-  background: #ffffff !important;
-}
-
 .root {
   --ink: #1f2428;
   --slate: #5a636a;
