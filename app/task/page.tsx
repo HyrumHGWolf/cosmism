@@ -321,7 +321,9 @@ export default function TaskPage() {
           </p>
           <p>
             In Russian he named it{" "}
-            <span lang="ru">Храм Премудрости Божией</span>. In English, it can
+            <span lang="ru" className={styles.ru}>
+              Храм Премудрости Божией
+            </span>. In English, it can
             be understood to mean Temple of Divine Wisdom.
           </p>
           <p>

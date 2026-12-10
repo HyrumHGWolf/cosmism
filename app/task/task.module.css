@@ -1,4 +1,4 @@
-/* Exact structural/visual mirror of commanding-heights.com tokens + front matter. */
+/* Typewriter announcement page — distinct from Commanding Heights hand-scribble. */
 
 .root {
   --ink: #1f2428;
@@ -7,29 +7,33 @@
   --rule: #c4cacf;
   --hair: #dde1e4;
   --wash: #f3f4f5;
-  --paper: #ffffff;
+  --paper: #f7f4ee;
   --accent: #2b6a55;
   --col: 620px;
   --gap: 52px;
   --sn: 236px;
   --pad: 22px;
-  --fs: 21px;
-  --serif: var(--font-task-serif), "Literata", "Iowan Old Style", Georgia, serif;
-  --sans: var(--font-task-sans), "DM Sans", "Helvetica Neue", Helvetica,
-    sans-serif;
-  --fell: var(--font-task-display), Spectral, var(--serif);
+  --fs: 20px;
+  --type: var(--font-task-type), "Special Elite", "Courier New", Courier,
+    monospace;
+  --mono: var(--font-task-mono), "IBM Plex Mono", "Courier New", Courier,
+    monospace;
+  --serif: var(--type);
+  --sans: var(--type);
+  --fell: var(--type);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   min-height: 100svh;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
+  font-family: var(--type);
   font-size: var(--fs);
-  line-height: 1.6;
-  font-kerning: normal;
-  font-variant-ligatures: common-ligatures;
-  font-variant-numeric: lining-nums proportional-nums;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-variant-numeric: lining-nums tabular-nums;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   color-scheme: light only;
@@ -69,7 +73,7 @@
   padding: 12px 16px;
   background: var(--ink);
   color: #fff;
-  font: 600 15px/1 var(--sans);
+  font: 400 15px/1 var(--type);
   text-decoration: none;
 }
 
@@ -104,7 +108,7 @@
   text-align: center;
   background: var(--paper);
   font-size: var(--ih);
-  font-weight: 520;
+  font-weight: 400;
   line-height: 1.2;
   color: var(--ink);
 }
@@ -131,12 +135,12 @@
 }
 
 .ihI {
-  font-family: var(--fell);
-  font-style: italic;
+  font-family: var(--type);
+  font-style: normal;
   font-weight: 400;
-  font-size: 1.08em;
+  font-size: 1em;
   font-variant-caps: normal;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.04em;
   line-height: 0;
 }
 
@@ -149,9 +153,9 @@
 }
 
 .ihSc .ihL {
-  font-variant-caps: small-caps;
-  font-variant-numeric: oldstyle-nums;
-  letter-spacing: 0.045em;
+  font-variant-caps: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .ihSc .ihI {
@@ -166,12 +170,12 @@
 
 .ihEpigraph {
   margin: 1.6em 0 0;
-  font-family: var(--fell);
-  font-style: italic;
+  font-family: var(--type);
+  font-style: normal;
   font-weight: 400;
   font-size: 0.72em;
   line-height: 1.35;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.04em;
   color: var(--ink);
   animation: fadeIn 0.7s ease-out both;
 }
@@ -208,11 +212,11 @@
 
 .ihDate {
   margin: 1.1em 0 0;
-  font-family: var(--fell);
-  font-style: italic;
+  font-family: var(--type);
+  font-style: normal;
   font-weight: 400;
   font-size: 0.92em;
-  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.04em;
   animation: fadeIn 0.7s ease-out 0.35s both;
 }
 
@@ -265,14 +269,12 @@
 
 .tocKicker {
   margin: 0 0 44px;
-  font-family: var(--serif);
+  font-family: var(--type);
   font-style: normal;
-  font-weight: 500;
-  font-variant-caps: all-small-caps;
-  font-variant-numeric: oldstyle-nums;
-  letter-spacing: 0.1em;
-  text-transform: none;
-  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 18px;
   line-height: 1;
   padding-left: 0.1em;
   color: var(--ink);
@@ -281,7 +283,7 @@
 
 .frontThanks {
   margin: 0;
-  font-style: italic;
+  font-style: normal;
   font-size: 19px;
   line-height: 1.4;
 }
@@ -349,8 +351,9 @@
 
 .tocName {
   font-size: var(--name);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.3;
+  letter-spacing: 0.01em;
   text-decoration: underline 1px transparent;
   text-underline-offset: 0.2em;
 }
@@ -385,13 +388,11 @@
   width: 0;
   left: calc(var(--rx) - 16px);
   white-space: nowrap;
-  font-family: var(--serif);
+  font-family: var(--type);
   font-style: normal;
-  font-weight: 500;
-  font-variant-caps: all-small-caps;
-  font-variant-numeric: oldstyle-nums;
-  font-size: 18px;
-  letter-spacing: 0.06em;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.08em;
   color: var(--ink);
 }
 
@@ -421,11 +422,11 @@
 }
 
 .footerTop {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.08em;
-  font-size: 1.05rem;
+  font-family: var(--type);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
   color: var(--ink);
   text-decoration: underline 1px var(--rule);
   text-underline-offset: 0.25em;
@@ -459,23 +460,23 @@
 .chKicker {
   display: block;
   margin: 0 0 22px;
-  font-family: var(--serif);
+  font-family: var(--type);
   font-style: normal;
-  font-weight: 500;
-  font-variant-caps: all-small-caps;
-  font-variant-numeric: oldstyle-nums;
-  font-size: 21px;
+  font-weight: 400;
+  font-size: 18px;
   line-height: 1;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   padding-left: 0.1em;
   color: var(--ink);
 }
 
 .chTitle {
   display: block;
-  font-size: clamp(40px, 5.6vw, 66px);
-  font-weight: 500;
-  line-height: 1.04;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
   text-wrap: balance;
   color: var(--ink);
   text-decoration: none;
@@ -496,16 +497,21 @@
   text-indent: 0 !important;
 }
 
+.ru {
+  font-family: var(--mono);
+}
+
 .it {
-  font-style: italic;
+  font-style: normal;
 }
 
 .dek {
   margin: 0 auto 58px;
   max-width: 31em;
-  font-style: italic;
-  font-size: 1.1em;
+  font-style: normal;
+  font-size: 1.05em;
   line-height: 1.55;
+  letter-spacing: 0.02em;
   color: var(--ink);
   text-align: center;
   hyphens: manual;
@@ -518,22 +524,22 @@
   background:
     linear-gradient(
       180deg,
-      #f7f1e4 0%,
-      #f0e6d2 100%
+      #efe9dc 0%,
+      #e7dfcf 100%
     );
-  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
   box-shadow:
-    0 1px 0 color-mix(in srgb, #fff 55%, transparent),
-    0 14px 36px rgb(31 36 40 / 0.08);
+    0 1px 0 color-mix(in srgb, #fff 40%, transparent),
+    0 10px 28px rgb(31 36 40 / 0.07);
 }
 
 .declarationLabel {
   margin: 0 0 0.55rem;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.1em;
-  font-size: 0.95rem;
+  font-family: var(--type);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
   color: var(--slate);
   text-indent: 0;
 }
@@ -542,8 +548,9 @@
   margin: 0 0 1.35rem;
   padding-bottom: 0.85rem;
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
-  font-size: clamp(1.55rem, 3vw, 1.95rem);
-  font-weight: 520;
+  font-size: clamp(1.4rem, 2.8vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
   line-height: 1.15;
 }
 
@@ -565,7 +572,8 @@
   margin-top: 0.25rem !important;
   padding-top: 1.15rem;
   border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
-  font-style: italic;
+  font-style: normal;
+  letter-spacing: 0.02em;
 }
 
 @media (min-width: 760px) {

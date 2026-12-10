@@ -1,28 +1,19 @@
 import type { Metadata } from "next";
-import { Literata, Spectral, DM_Sans } from "next/font/google";
+import { Special_Elite, IBM_Plex_Mono } from "next/font/google";
 import styles from "./task.module.css";
 
-const serif = Literata({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-task-serif",
+const typewriter = Special_Elite({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-task-type",
   display: "swap",
 });
 
-const display = Spectral({
+const mono = IBM_Plex_Mono({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-task-display",
-  display: "swap",
-});
-
-const sans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-task-sans",
+  variable: "--font-task-mono",
   display: "swap",
 });
 
@@ -38,9 +29,7 @@ export default function TaskLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div
-      className={`${serif.variable} ${display.variable} ${sans.variable} ${styles.root}`}
-    >
+    <div className={`${typewriter.variable} ${mono.variable} ${styles.root}`}>
       {children}
     </div>
   );
