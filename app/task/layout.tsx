@@ -29,7 +29,7 @@ const sans = Source_Sans_3({
 export const metadata: Metadata = {
   title: "Church of Cosmism",
   description:
-    "I established this church so my family may be together forever.",
+    "I will establish this church so my family may be together forever.",
 };
 
 export default function TaskLayout({

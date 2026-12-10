@@ -12,9 +12,6 @@ export default function TaskPage() {
           <h1 className={styles.ihTitle}>
             <span className={styles.vh}>Church of Cosmism</span>
             <span aria-hidden="true">
-              <span className={`${styles.ihL} ${styles.ihThe}`}>
-                <span className={styles.ihI}>the</span>
-              </span>
               <span className={styles.ihL}>
                 <span className={styles.ihWd}>CHURCH OF</span>
               </span>
@@ -26,11 +23,11 @@ export default function TaskPage() {
 
           <p className={`${styles.ihDef} ${styles.ihSc}`}>
             <span className={styles.vh}>
-              I established this church so my family may be together forever.
+              I will establish this church so my family may be together forever.
             </span>
             <span aria-hidden="true">
               <span className={`${styles.ihL} ${styles.ihQuote}`}>
-                &ldquo;I established this church so my family may be together
+                &ldquo;I will establish this church so my family may be together
                 forever.&rdquo;
               </span>
             </span>
@@ -60,13 +57,13 @@ export default function TaskPage() {
             Acknowledgments
           </h2>
           <p className={styles.frontThanks}>
-            Credit to Joseph Smith, to Nikolai Fedorov, to Jesus Christ, and to
-            the prophets of old.
+            Credit to Joseph Smith, to Nikolai Fedorov, to Jesus Christ, to the
+            prophets of old, and to my Heavenly Father.
           </p>
           <p className={styles.frontLead}>
             My journey into the Common Task is only possible on the foundations
-            you have prepared for me. I look forward to our meeting in the
-            resurrection.
+            you have prepared for me. I look forward to our meeting when the
+            kingdom of heaven has been built on earth.
           </p>
         </section>
 
@@ -76,9 +73,17 @@ export default function TaskPage() {
           </h2>
           <ol className={styles.tocList}>
             <li className={styles.tocItem}>
-              <a className={styles.tocLink} href="#formation">
+              <a className={styles.tocLink} href="#preface">
                 <span className={styles.tocNum}>
                   <span className={styles.vh}>Part </span>I
+                </span>
+                <span className={styles.tocName}>Preface</span>
+              </a>
+            </li>
+            <li className={styles.tocItem}>
+              <a className={styles.tocLink} href="#formation">
+                <span className={styles.tocNum}>
+                  <span className={styles.vh}>Part </span>II
                 </span>
                 <span className={styles.tocName}>Formation of the Church</span>
               </a>
@@ -86,7 +91,7 @@ export default function TaskPage() {
             <li className={styles.tocItem}>
               <a className={styles.tocLink} href="#declaration">
                 <span className={styles.tocNum}>
-                  <span className={styles.vh}>Part </span>II
+                  <span className={styles.vh}>Part </span>III
                 </span>
                 <span className={styles.tocName}>The Declaration</span>
               </a>
@@ -94,19 +99,65 @@ export default function TaskPage() {
             <li className={styles.tocItem}>
               <a className={styles.tocLink} href="#temple">
                 <span className={styles.tocNum}>
-                  <span className={styles.vh}>Part </span>III
+                  <span className={styles.vh}>Part </span>IV
                 </span>
                 <span className={styles.tocName}>Temple of Divine Wisdom</span>
+              </a>
+            </li>
+            <li className={styles.tocItem}>
+              <a className={styles.tocLink} href="#reality">
+                <span className={styles.tocNum}>
+                  <span className={styles.vh}>Part </span>V
+                </span>
+                <span className={styles.tocName}>Reality</span>
+              </a>
+            </li>
+            <li className={styles.tocItem}>
+              <a className={styles.tocLink} href="#conclusion">
+                <span className={styles.tocNum}>
+                  <span className={styles.vh}>Part </span>VI
+                </span>
+                <span className={styles.tocName}>Conclusion</span>
               </a>
             </li>
           </ol>
         </nav>
       </div>
 
-      <section className={`${styles.ch} ${styles.col}`} id="formation">
+      <section className={`${styles.ch} ${styles.col}`} id="preface">
         <header className={styles.chHead}>
           <h2 className={styles.chH}>
             <span className={styles.chKicker}>Part I</span>
+            <a className={styles.chTitle} href="#preface">
+              Preface
+            </a>
+          </h2>
+        </header>
+        <div className={styles.prose}>
+          <p>
+            For several years I have grappled with what to do to push forward
+            the Common Task. This Task, which I am about to lay before
+            you, is nothing short of impossible, even more so with my current
+            circumstances and resources, and while the progress I have made will
+            likely one day yield positive results, I fear real results and
+            progress toward the things I consider most important will be delayed
+            by years if not decades if I do it by myself.
+          </p>
+          <p>
+            So in this application, I am going to pitch to you what I plan to do
+            in the future, and if you see this as a thing worth doing, I&apos;d
+            ask you to back me so my work can begin immediately instead of in a
+            decade. I understand for most people the fellowship pays them to
+            drop out of school to work on what&apos;s important. I did that
+            already. Now I need help not waiting to work on what matters most.
+          </p>
+        </div>
+      </section>
+
+      <section className={`${styles.ch} ${styles.col}`} id="formation">
+        <header className={styles.chHead}>
+          <h2 className={styles.chH}>
+            <span className={styles.chKicker}>Part II</span>
             <a className={styles.chTitle} href="#formation">
               Formation of the Church
             </a>
@@ -114,20 +165,23 @@ export default function TaskPage() {
         </header>
         <div className={styles.prose}>
           <p>
-            It has been 1,993 years since Jesus Christ rose from the dead. In
-            all that time, not a single church standing today is taking on the
-            responsibility of fulfilling all the prophecies and the promises of
-            old, the highest of which is the resurrection of the dead,
-            through tangible, measurable means.
+            At the time of this application, it has been 1,993 years since Jesus
+            Christ rose from the dead. In all that time, not a single church
+            standing today is taking on the responsibility of fulfilling all the
+            prophecies and the promises of old, the highest of which is the
+            resurrection of the dead, through tangible, measurable means.
           </p>
-          <p>So today I establish this church, the Church of Cosmism.</p>
+          <p>
+            I plan to establish a church that breaks that pattern, the Church of
+            Cosmism.
+          </p>
         </div>
       </section>
 
       <section className={`${styles.ch} ${styles.col}`} id="declaration">
         <header className={styles.chHead}>
           <h2 className={styles.chH}>
-            <span className={styles.chKicker}>Part II</span>
+            <span className={styles.chKicker}>Part III</span>
             <a className={styles.chTitle} href="#declaration">
               The Declaration
             </a>
@@ -135,16 +189,16 @@ export default function TaskPage() {
         </header>
         <div className={styles.prose}>
           <p>
-            The Church of Cosmism believes in, follows, and is subject to
+            The Church of Cosmism will believe in, follow, and be subject to
             humanity&apos;s Common Task. This Task is not new to the world. Put
             in words inspired by scripture, it is written on the heart of
             everyone. It appears again and again, at least in part, across
             religions and history.
           </p>
           <p>
-            What follows is my formal declaration of that Task, written so it
-            can be known and shared, and so others can proclaim their belief in
-            it as well.
+            What follows is my current version of the formal declaration of that
+            Task, written so it can be known and shared, and so others can
+            proclaim their belief in it as well.
           </p>
         </div>
 
@@ -211,12 +265,41 @@ export default function TaskPage() {
             </p>
           </div>
         </article>
+
+        <div className={styles.prose}>
+          <p>
+            I still need to spend a lot more time studying cosmism. The
+            declaration of the Common Task has come a long way from what I had
+            even a year ago, but it still has a long way to go.
+          </p>
+          <p>
+            Studying cosmism will almost certainly mean learning Russian, and
+            going deeper into Russian Orthodox Christianity. The strongest
+            thinking on this Task comes from Nikolai Fedorov, and he never
+            published a finished work. What we have is from his personal
+            writings, kept in Russian, with only one English rendering that is
+            merely serviceable.
+          </p>
+          <p>
+            Those original pages in Russian are thick with Orthodox language and
+            symbol, and much of that meaning has not yet been carried cleanly
+            into English, or into how his ideas are usually retold.
+          </p>
+          <p>
+            I do bring a solid Mormon background into this, though, and I
+            believe it overlaps with his thought in ways that will help shape
+            some needed adaptations. On my two-year mission I spent a great deal
+            of time with teachers, thinkers, and philosophers of my faith, and
+            came to understand it more fully. That understanding is part of what
+            I am carrying into this work.
+          </p>
+        </div>
       </section>
 
       <section className={`${styles.ch} ${styles.col}`} id="temple">
         <header className={styles.chHead}>
           <h2 className={styles.chH}>
-            <span className={styles.chKicker}>Part III</span>
+            <span className={styles.chKicker}>Part IV</span>
             <a className={styles.chTitle} href="#temple">
               Temple of Divine Wisdom
             </a>
@@ -224,19 +307,129 @@ export default function TaskPage() {
         </header>
         <div className={styles.prose}>
           <p>
-            Orthodox philosopher Nikolai Fedorov described a new kind of sacred
-            building. He imagined a museum-like temple where the living gather
-            for the Common Task. He thought a place where worship and research
-            serve one duty was the highest form of holiness, and that it would
-            be the most ideal sacred place for the dead to be kept and one day
-            restored.
+            Orthodox philosopher Nikolai Fedorov wrote of a temple that was also
+            a museum and a school, a gathering of the living for the work of
+            remembering, studying, and restoring the dead. In his thought it
+            held together worship and knowledge, art and science, the memory of
+            the fathers and the work of their sons.
+          </p>
+          <p>
+            It took up the dead, and the forces in nature that cause death, so
+            those forces might be turned toward life. Hard to put cleanly. In
+            his original writings, it feels less like plans for a building and
+            more like a plan for how the world itself should be.
           </p>
           <p>
             In Russian he named it{" "}
             <span lang="ru">Храм Премудрости Божией</span>. In English, it can
-            be understood to mean the Temple of Divine Wisdom. We have
-            officially begun planning its
-            construction. Building will begin in 2027.
+            be understood to mean Temple of Divine Wisdom.
+          </p>
+          <p>
+            This is, I believe, the most important starting place for the
+            church. People around the world are coming back to these ideas on
+            their own. Technology and global markets are shifting everything,
+            and people, including myself, crave solid ground and purpose. This
+            is it.
+          </p>
+          <p>
+            While the temple will serve several purposes, there are three in
+            particular I want to focus on to start with. Here is how I am
+            working on each of them now.
+          </p>
+          <p>
+            It needs to be a religious gathering center, a place where people
+            can learn the Task and stand with one another in it. Right now I am
+            working with the Mormon Transhumanist Association as I keep learning
+            how to gather religious people around this work.
+          </p>
+          <p>
+            It needs to be a research facility, where the science required for
+            the Common Task can be developed. Right now I am working with
+            research nonprofits in biotech as I keep learning how to build that.
+          </p>
+          <p>
+            And lastly, and most important today, because my parents are growing
+            older and people I love are dying: it needs to be a place to store
+            the dead, a place with the stability, faith, and conviction that
+            only a church or a temple can provide. Right now I am working full
+            time at Cryopets. They are on the frontier of the best ways to care
+            for the dead in a way that tangibly keeps resurrection, sooner
+            rather than later, on the table.
+          </p>
+          <p>
+            I hope with the support of the fellowship to have the first Temple
+            of Divine Wisdom in operation by the 2,000 year anniversary of the
+            resurrection of Jesus Christ. But I know that with your support we
+            can at least have it planned, funded, and under construction by
+            then.
+          </p>
+        </div>
+      </section>
+
+      <section className={`${styles.ch} ${styles.col}`} id="reality">
+        <header className={styles.chHead}>
+          <h2 className={styles.chH}>
+            <span className={styles.chKicker}>Part V</span>
+            <a className={styles.chTitle} href="#reality">
+              Reality
+            </a>
+          </h2>
+        </header>
+        <div className={styles.prose}>
+          <p>
+            There are a lot of really valid objections you are probably having,
+            and I want to call them out. First of all, I do not have enough
+            momentum to make it easy for you to back this. You would be backing
+            me as a founder, and the Common Task itself, rather than a large
+            amount of progress that has already been built.
+          </p>
+          <p>
+            I understand that I am at the top of the age range, and one of my
+            greatest regrets is not having found this and started working on it
+            when I was a younger teenager. There is simply not enough time in
+            the world, and I wish I had started sooner. I understand that
+            backing a 22-year-old with little progress may be difficult when
+            there are younger people with more progress already behind them.
+          </p>
+          <p>
+            To be completely honest, I only found out recently that the
+            application deadline for this year would be December 20th. While this
+            is years of thinking and work, as it may seem clear, this
+            application was a bit thrown together. There is probably a lot more
+            polishing I would have done on it if I had known the deadline was
+            going to be sooner than it was in prior years.
+          </p>
+          <p>
+            I honestly do not know if I would be a good fit for the fellowship.
+          </p>
+        </div>
+      </section>
+
+      <section className={`${styles.ch} ${styles.col}`} id="conclusion">
+        <header className={styles.chHead}>
+          <h2 className={styles.chH}>
+            <span className={styles.chKicker}>Part VI</span>
+            <a className={styles.chTitle} href="#conclusion">
+              Conclusion
+            </a>
+          </h2>
+        </header>
+        <div className={styles.prose}>
+          <p>
+            I have laid out what I plan to do: establish the Church of Cosmism,
+            declare the Common Task, and begin the Temple of Divine Wisdom. I
+            have also said plainly what stands in the way.
+          </p>
+          <p>
+            I know this sounds impossible and implausible, but I am certain this
+            is my life&apos;s work. And that certainty comes from my love for my
+            family and my friends.
+          </p>
+          <p>
+            Jesus Christ rose from the dead. And I will spend my whole life
+            ensuring that my family, and even you, will rise from the dead as
+            well. We are up against impossible circumstances, so may God save us
+            all, or at least help us save each other.
           </p>
         </div>
       </section>
