@@ -22,6 +22,9 @@
   /* Page-corner hint; kept inside the gutter so it clears the footer note. */
   --corner: clamp(1.9rem, calc(var(--gutter) + 2px), 3.1rem);
 
+  /* Kill the default mobile blue tap flash on links/buttons */
+  -webkit-tap-highlight-color: transparent;
+
   /* Shared sheet stack — wafers mirror this through the collage */
   --paper-stack:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E"),
@@ -80,6 +83,11 @@
   width: 100%;
   min-height: 100dvh;
   color: var(--ink);
+}
+
+.page a,
+.page button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Paper lives on a fixed layer so scrolling never repaints it. */
@@ -1686,7 +1694,7 @@
     z-index: 1;
     overflow: hidden;
     pointer-events: none;
-    transition: height 0.75s cubic-bezier(0.33, 0.1, 0.2, 1);
+    transition: height 0.4s cubic-bezier(0.33, 0.1, 0.2, 1);
   }
 
   .page[data-active-chapter="cover"] .artSticky {
@@ -1787,28 +1795,31 @@
     stroke-dashoffset: 0;
   }
 
-  /* Calm swipe motion: hidden pieces only fade; the focus piece moves */
+  /*
+   * Phone page turns: don't morph the whole cover collage into the chapter.
+   * Non-focus drawings vanish quickly; the focus drawing snaps into place
+   * and fades in — avoids the mid-swipe scatter of every study at once.
+   */
   .piece {
     transition:
-      opacity 0.5s ease,
-      scale 0.5s ease;
+      opacity 0.18s ease,
+      scale 0.18s ease;
   }
 
-  .artStage[data-focus="cover"] .piece,
+  .artStage[data-focus="cover"] .piece {
+    transition:
+      opacity 0.3s ease,
+      scale 0.3s ease;
+  }
+
   .artStage[data-focus="task"] .piece[data-piece="elevation"],
   .artStage[data-focus="museum"] .piece[data-piece="floorPlan"],
   .artStage[data-focus="duty"] .piece[data-piece="pillar"],
   .artStage[data-focus="building"] .piece[data-piece="tower"],
   .artStage[data-focus="contact"] .piece[data-piece="battlement"] {
     transition:
-      opacity 0.55s ease,
-      left 0.75s cubic-bezier(0.33, 0.1, 0.2, 1),
-      top 0.75s cubic-bezier(0.33, 0.1, 0.2, 1),
-      width 0.75s cubic-bezier(0.33, 0.1, 0.2, 1),
-      height 0.75s cubic-bezier(0.33, 0.1, 0.2, 1),
-      rotate 0.85s cubic-bezier(0.33, 0.1, 0.2, 1),
-      scale 0.55s ease,
-      translate 0.75s cubic-bezier(0.33, 0.1, 0.2, 1);
+      opacity 0.35s ease,
+      scale 0.35s ease;
   }
 
   .hero {
@@ -1971,13 +1982,14 @@
 
   /* Chapter focus: one drawing, centered, filling the band */
   .artStage[data-focus="task"] .piece[data-piece="elevation"] {
-    left: 4%;
+    left: 50%;
+    right: auto;
     top: 1%;
     bottom: auto;
     height: 96%;
     width: auto;
     rotate: -0.35deg;
-    translate: 0;
+    translate: -50% 0;
   }
 
   .artStage[data-focus="museum"] .piece[data-piece="floorPlan"] {
@@ -2509,20 +2521,43 @@
   }
 
   .pageCorner {
-    /* Wide corner grab — swipe up / up-left here to turn the page */
-    bottom: var(--footer-h);
+    /*
+     * 3× fold, tip a few px above the footer rule (rule sits near the
+     * bottom of the footer via flex-end — not at --footer-h).
+     */
+    bottom: calc(
+      clamp(0.35rem, 1.1vh, 0.55rem) +
+        (clamp(0.78rem, 3.3vw, 1.05rem) * 1.05) +
+        0.08rem +
+        (clamp(0.58rem, 2.4vw, 0.74rem) * 1.2) +
+        0.2rem +
+        0.45rem +
+        4px
+    );
     right: 0;
-    width: 5.5rem;
-    height: 5.5rem;
-    padding: 1.6rem 0.45rem 0.2rem 1.6rem;
+    width: 7.5rem;
+    height: 7.5rem;
+    padding: 0;
     box-sizing: border-box;
   }
 
   .pageCorner svg {
-    width: 2.5rem;
-    height: 2.5rem;
-    margin-left: auto;
-    margin-top: auto;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 7.5rem;
+    height: 7.5rem;
+    margin: 0;
+  }
+
+  /* Extra grab above/left of the fold without moving the graphic */
+  .pageCorner::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 16.5rem;
+    height: 16.5rem;
   }
 
   /*
