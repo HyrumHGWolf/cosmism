@@ -14,11 +14,10 @@
   --sn: 236px;
   --pad: 22px;
   --fs: 21px;
-  --serif: var(--font-ch-serif), Garamond, "Iowan Old Style", "Palatino Linotype",
-    Palatino, Georgia, serif;
-  --sans: var(--font-ch-sans), "Source Sans Pro", "Helvetica Neue", Helvetica,
-    Arial, sans-serif;
-  --fell: var(--font-ch-fell), var(--serif);
+  --serif: var(--font-task-serif), "Literata", "Iowan Old Style", Georgia, serif;
+  --sans: var(--font-task-sans), "DM Sans", "Helvetica Neue", Helvetica,
+    sans-serif;
+  --fell: var(--font-task-display), Spectral, var(--serif);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   min-height: 100svh;

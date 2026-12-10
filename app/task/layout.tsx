@@ -1,28 +1,28 @@
 import type { Metadata } from "next";
-import { EB_Garamond, IM_Fell_English, Source_Sans_3 } from "next/font/google";
+import { Literata, Spectral, DM_Sans } from "next/font/google";
 import styles from "./task.module.css";
 
-const garamond = EB_Garamond({
+const serif = Literata({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-task-serif",
+  display: "swap",
+});
+
+const display = Spectral({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-ch-serif",
+  variable: "--font-task-display",
   display: "swap",
 });
 
-const fell = IM_Fell_English({
+const sans = DM_Sans({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-ch-fell",
-  display: "swap",
-});
-
-const sans = Source_Sans_3({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-ch-sans",
+  variable: "--font-task-sans",
   display: "swap",
 });
 
@@ -39,7 +39,7 @@ export default function TaskLayout({
 }) {
   return (
     <div
-      className={`${garamond.variable} ${fell.variable} ${sans.variable} ${styles.root}`}
+      className={`${serif.variable} ${display.variable} ${sans.variable} ${styles.root}`}
     >
       {children}
     </div>
