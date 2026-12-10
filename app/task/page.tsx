@@ -1,3 +1,4 @@
+import { CosmismMark } from "../components/CosmismMark";
 import styles from "./task.module.css";
 
 export default function TaskPage() {
@@ -8,50 +9,31 @@ export default function TaskPage() {
       </a>
 
       <header className={styles.hero} id="top">
+        <div className={styles.heroSky} aria-hidden="true" />
+        <div className={styles.heroGlow} aria-hidden="true" />
         <div className={styles.ihPage}>
-          <h1 className={styles.ihTitle}>
-            <span className={styles.vh}>Church of Cosmism</span>
-            <span aria-hidden="true">
-              <span className={`${styles.ihL} ${styles.ihThe}`}>
-                <span className={styles.ihI}>the</span>
-              </span>
-              <span className={styles.ihL}>
-                <span className={styles.ihWd}>CHURCH OF</span>
-              </span>
-              <span className={styles.ihL}>
-                <span className={styles.ihWd}>COSMISM</span>
-              </span>
-            </span>
-          </h1>
+          <div className={styles.brandLockup}>
+            <CosmismMark className={styles.brandMark} />
+            <h1 className={styles.ihTitle}>
+              <span className={styles.brandLine}>Church of</span>
+              <span className={styles.brandName}>Cosmism</span>
+            </h1>
+          </div>
 
-          <p className={`${styles.ihDef} ${styles.ihSc}`}>
-            <span className={styles.vh}>
-              I established this church so my family may be together forever.
-            </span>
-            <span aria-hidden="true">
-              <span className={`${styles.ihL} ${styles.ihQuote}`}>
-                &ldquo;I established this church so my family may be together
-                forever.&rdquo;
-              </span>
-            </span>
+          <p className={styles.ihDef}>
+            &ldquo;I established this church so my family may be together
+            forever.&rdquo;
           </p>
 
-          <p className={`${styles.ihNames} ${styles.ihSc}`}>
-            <span className={styles.ihL}>
-              <span className={styles.ihAu}>
-                <span className={styles.ihNm}>
-                  <span className={styles.ihWd}>Hyrum</span>{" "}
-                  <span className={styles.ihWd}>Wolf</span>
-                </span>
-              </span>
-            </span>
-          </p>
+          <p className={styles.ihNames}>Hyrum Wolf</p>
 
-          <p className={styles.ihDate}>
-            <time dateTime="2026-12-09">December 9, 2026</time>
-          </p>
+          <a className={styles.heroCue} href="#contents">
+            Continue
+            <span className={styles.heroCueArrow} aria-hidden="true">
+              ↓
+            </span>
+          </a>
         </div>
-
       </header>
 
       <div className={`${styles.front} ${styles.mid}`} id="contents">
@@ -77,25 +59,19 @@ export default function TaskPage() {
           <ol className={styles.tocList}>
             <li className={styles.tocItem}>
               <a className={styles.tocLink} href="#formation">
-                <span className={styles.tocNum}>
-                  <span className={styles.vh}>Part </span>I
-                </span>
+                <span className={styles.tocNum}>I</span>
                 <span className={styles.tocName}>Formation of the Church</span>
               </a>
             </li>
             <li className={styles.tocItem}>
               <a className={styles.tocLink} href="#declaration">
-                <span className={styles.tocNum}>
-                  <span className={styles.vh}>Part </span>II
-                </span>
+                <span className={styles.tocNum}>II</span>
                 <span className={styles.tocName}>The Declaration</span>
               </a>
             </li>
             <li className={styles.tocItem}>
               <a className={styles.tocLink} href="#temple">
-                <span className={styles.tocNum}>
-                  <span className={styles.vh}>Part </span>III
-                </span>
+                <span className={styles.tocNum}>III</span>
                 <span className={styles.tocName}>Temple of Divine Wisdom</span>
               </a>
             </li>
@@ -117,10 +93,10 @@ export default function TaskPage() {
             It has been 1,993 years since Jesus Christ rose from the dead. In
             all that time, not a single church standing today is taking on the
             responsibility of fulfilling all the prophecies and the promises of
-            old, the highest of which is the resurrection of the dead,
-            through tangible, measurable means.
+            old, the highest of which is the resurrection of the dead, through
+            tangible, measurable means.
           </p>
-          <p>So today I establish this church, the Church of Cosmism.</p>
+          <p>So today I establish this church, Church of Cosmism.</p>
         </div>
       </section>
 
@@ -135,7 +111,7 @@ export default function TaskPage() {
         </header>
         <div className={styles.prose}>
           <p>
-            The Church of Cosmism believes in, follows, and is subject to
+            Church of Cosmism believes in, follows, and is subject to
             humanity&apos;s Common Task. This Task is not new to the world. Put
             in words inspired by scripture, it is written on the heart of
             everyone. It appears again and again, at least in part, across
@@ -148,7 +124,10 @@ export default function TaskPage() {
           </p>
         </div>
 
-        <article className={styles.declarationSheet} aria-label="Formal declaration">
+        <article
+          className={styles.declarationSheet}
+          aria-label="Formal declaration"
+        >
           <p className={styles.declarationLabel}>Formal declaration</p>
           <h3 className={styles.declarationTitle}>The Common Task</h3>
           <div className={styles.declarationBody}>
@@ -235,13 +214,16 @@ export default function TaskPage() {
             In Russian he named it{" "}
             <span lang="ru">Храм Премудрости Божией</span>. In English, it can
             be understood to mean the Temple of Divine Wisdom. We have
-            officially begun planning its
-            construction. Building will begin in 2027.
+            officially begun planning its construction. Building will begin in
+            2027.
           </p>
         </div>
       </section>
 
       <footer className={styles.footer}>
+        <div className={styles.footerMarkWrap} aria-hidden="true">
+          <CosmismMark className={styles.footerMark} />
+        </div>
         <a className={styles.footerTop} href="#top">
           Return to top of page
         </a>

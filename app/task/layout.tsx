@@ -1,28 +1,19 @@
 import type { Metadata } from "next";
-import { EB_Garamond, IM_Fell_English, Source_Sans_3 } from "next/font/google";
+import { Literata, Syne } from "next/font/google";
 import styles from "./task.module.css";
 
-const garamond = EB_Garamond({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-ch-serif",
+const brand = Syne({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-ch-brand",
   display: "swap",
 });
 
-const fell = IM_Fell_English({
-  subsets: ["latin"],
-  weight: "400",
+const body = Literata({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-ch-fell",
-  display: "swap",
-});
-
-const sans = Source_Sans_3({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-ch-sans",
+  variable: "--font-ch-body",
   display: "swap",
 });
 
@@ -39,7 +30,7 @@ export default function TaskLayout({
 }) {
   return (
     <div
-      className={`${garamond.variable} ${fell.variable} ${sans.variable} ${styles.root}`}
+      className={`${brand.variable} ${body.variable} ${styles.root}`}
     >
       {children}
     </div>

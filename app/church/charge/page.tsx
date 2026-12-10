@@ -10,7 +10,7 @@ export default function ChargePage() {
 
       <div className={styles.prose}>
         <p>
-          The Church of Cosmism believes in, follows, and is subject to
+          Church of Cosmism believes in, follows, and is subject to
           humanity&apos;s Common Task. This Charge is the creed used for church
           formation and purpose language.
         </p>
