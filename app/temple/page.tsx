@@ -1,18 +1,6 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { Sketchbook } from "../components/Sketchbook";
 
-export default function Home() {
-  return (
-    <main className={styles.stage}>
-      <Image
-        src="/images/temple-sheet.jpg"
-        alt="Salt Lake Temple architectural drawing sheet on aged paper"
-        fill
-        priority
-        sizes="100vw"
-        unoptimized
-        className={styles.image}
-      />
-    </main>
-  );
+/** Temple of Divine Wisdom — will map to cosmism.info/temple */
+export default function TemplePage() {
+  return <Sketchbook />;
 }
