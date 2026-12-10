@@ -4,7 +4,7 @@ import styles from "./church.module.css";
 
 export const metadata: Metadata = {
   title: "Church of Cosmism · Legal setup",
-  description: "Texas formation workspace for the Church of Cosmism.",
+  description: "Texas formation workspace for Church of Cosmism.",
 };
 
 const nav = [
