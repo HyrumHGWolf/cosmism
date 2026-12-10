@@ -12,6 +12,7 @@ export default function TaskPage() {
         <div className={styles.heroSky} aria-hidden="true" />
         <div className={styles.heroGlow} aria-hidden="true" />
         <div className={styles.ihPage}>
+          {/* Brand lockup: Church of Cosmism — no leading "the", no date */}
           <div className={styles.brandLockup}>
             <CosmismMark className={styles.brandMark} />
             <h1 className={styles.ihTitle}>
