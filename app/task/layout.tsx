@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Source_Serif_4, IBM_Plex_Mono } from "next/font/google";
+import { TaskChrome } from "./TaskChrome";
+import "./task-surface.css";
 import styles from "./task.module.css";
 
 const serif = Source_Serif_4({
@@ -31,6 +33,7 @@ export default function TaskLayout({
 }) {
   return (
     <div className={`${serif.variable} ${mono.variable} ${styles.root}`}>
+      <TaskChrome />
       {children}
     </div>
   );
