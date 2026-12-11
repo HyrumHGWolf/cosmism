@@ -566,14 +566,6 @@
   hyphens: auto;
 }
 
-.declarationSeal {
-  margin-top: 0.25rem !important;
-  padding-top: 1.15rem;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  font-style: italic;
-  letter-spacing: 0;
-}
-
 @media (min-width: 760px) {
   .declarationBody p {
     text-align: justify;

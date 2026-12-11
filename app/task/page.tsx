@@ -48,7 +48,6 @@ export default function TaskPage() {
             <time dateTime="2026-12-09">December 9, 2026</time>
           </p>
         </div>
-
       </header>
 
       <div className={`${styles.front} ${styles.mid}`} id="contents">
@@ -135,21 +134,35 @@ export default function TaskPage() {
         </header>
         <div className={styles.prose}>
           <p>
-            For several years I have grappled with what to do to push forward
-            the Common Task. This Task, which I am about to lay before
-            you, is nothing short of impossible, even more so with my current
-            circumstances and resources, and while the progress I have made will
-            likely one day yield positive results, I fear real results and
-            progress toward the things I consider most important will be delayed
-            by years if not decades if I do it by myself.
+            I mean to found a church to raise a righteous religious order: one that
+            will care for the dead, build the means to resurrect them, and shape
+            the world toward everlasting life with my family. I love my family. I
+            want us to be together forever.
           </p>
           <p>
-            So in this application, I am going to pitch to you what I plan to do
-            in the future, and if you see this as a thing worth doing, I&apos;d
-            ask you to back me so my work can begin immediately instead of in a
-            decade. I understand for most people the fellowship pays them to
-            drop out of school to work on what&apos;s important. I did that
-            already. Now I need help not waiting to work on what matters most.
+            That means taking over care of my father&apos;s body when the time
+            comes, preparing a line of care so my sons can one day take over for
+            me, and working until we are reunited. That is the Common Task as I
+            mean to take it up, and everything that follows comes from that.
+          </p>
+          <p>
+            For my formative years my life guided me toward this, and recently I
+            have arranged my life around it. I spent two years as a missionary
+            preaching resurrection and eternal families. I work full time at a
+            cryosleep company trying to make that hope material. I help longevity
+            and biostasis nonprofits for the same reason.
+          </p>
+          <p>
+            People at church think I am nuts for what I do. People at work think
+            I am nuts for what I believe. I am prepared to sacrifice everything
+            for this. Nothing will stop it. It is my life&apos;s mission. This is
+            for my father. This is for my sons. This is it.
+          </p>
+          <p>
+            I try to see this as a gift, but it often feels more like a burden. I
+            am working on it because it does not seem like anybody else is going
+            to, or will. If I wait for someone better positioned to take it up, it
+            most likely will not save my father, and is unlikely to save me.
           </p>
         </div>
       </section>
@@ -165,15 +178,48 @@ export default function TaskPage() {
         </header>
         <div className={styles.prose}>
           <p>
-            At the time of this application, it has been 1,993 years since Jesus
-            Christ rose from the dead. In all that time, not a single church
-            standing today is taking on the responsibility of fulfilling all the
-            prophecies and the promises of old, the highest of which is the
-            resurrection of the dead, through tangible, measurable means.
+            It has been 1,993 years since Jesus Christ rose from the dead. In all
+            that time, not a single church standing today is taking on the
+            responsibility of fulfilling all the prophecies and the promises of
+            old, the highest of which is the resurrection of the dead, through
+            tangible, measurable means.
           </p>
           <p>
             I plan to establish a church that breaks that pattern, the Church of
-            Cosmism.
+            Cosmism. It does not seek to replace the faith people already have.
+            I will keep my own beliefs and practices outside of it, and I expect
+            others will too.
+          </p>
+          <p>
+            What it offers is an increase in faith: a way to bring out a more
+            perfect brightness of hope that all persons and people can carry into
+            material reality. Resurrection, reunion, everlasting life with the
+            people we love, a labor we take up together.
+          </p>
+          <p>
+            This will not be a company. It does not make sense as a for-profit,
+            and a normal nonprofit is not enough either. The core engine has to
+            be religiously fanatic, and you do not get that from a nonprofit.
+            You get it from a church. Early Mormon consecration is the pattern I
+            mean to follow: time, talents, money, and possessions, voluntarily
+            offered to something people actually believe in. Broke saints built a
+            people, a state, a global church, and one of the largest humanitarian
+            forces in the world. Mission-aligned people come first, and
+            everything else follows.
+          </p>
+          <p>
+            Today the world treats death as necessary and impossible to overcome.
+            Religion has gotten too comfortable, too focused on cushy seats and
+            talk, and not enough on work. Science and longevity often refuse
+            faith on principle, even though the work that matters requires
+            believing something the zeitgeist calls impossible.
+          </p>
+          <p>
+            A lot of what gets called progress on death is incomplete or fake: a
+            powerful narrative used to peddle supplements, while none of it will
+            save my father, or yours. Sons keep losing fathers to a problem
+            everyone treats as settled. I am pushing against that stagnation so
+            the line of care can start with me.
           </p>
         </div>
       </section>
@@ -191,14 +237,20 @@ export default function TaskPage() {
           <p>
             The Church of Cosmism will believe in, follow, and be subject to
             humanity&apos;s Common Task. This Task is not new to the world. Put
-            in words inspired by scripture, it is written on the heart of
-            everyone. It appears again and again, at least in part, across
+            in words inspired by scripture, I found it to be written on the heart
+            of everyone. It appears again and again, at least in part, across
             religions and history.
           </p>
           <p>
-            What follows is my current version of the formal declaration of that
-            Task, written so it can be known and shared, and so others can
-            proclaim their belief in it as well.
+            I am taking this Task up first for my father, and for the sons who
+            will one day stand where I stand. I love my family, and I refuse to
+            let death keep them.
+          </p>
+          <p>
+            What follows is my current version of the formal declaration. It does
+            not need to be a finished theology. History shows these things keep
+            developing. What matters first is a clear enough goal that people can
+            walk toward it. We can fine-tune the rest later.
           </p>
         </div>
 
@@ -259,7 +311,7 @@ export default function TaskPage() {
             <p>
               In this, life itself is the highest law we can and must answer to.
             </p>
-            <p className={styles.declarationSeal}>
+            <p>
               To all of which we affirm and swear, in heart and mind, wealth and
               time, for this life and every life to come.
             </p>
@@ -268,30 +320,15 @@ export default function TaskPage() {
 
         <div className={styles.prose}>
           <p>
-            I still need to spend a lot more time studying cosmism. The
-            declaration of the Common Task has come a long way from what I had
-            even a year ago, but it still has a long way to go.
+            I still have more study ahead, including Russian and the Orthodox
+            depth in Fedorov&apos;s own pages. I also bring a Mormon formation
+            into this: two years on a mission with teachers and thinkers of my
+            faith, and a conviction that we are meant to become like God, and
+            that the frontier of building the kingdom still matters.
           </p>
           <p>
-            Studying cosmism will almost certainly mean learning Russian, and
-            going deeper into Russian Orthodox Christianity. The strongest
-            thinking on this Task comes from Nikolai Fedorov, and he never
-            published a finished work. What we have is from his personal
-            writings, kept in Russian, with only one English rendering that is
-            merely serviceable.
-          </p>
-          <p>
-            Those original pages in Russian are thick with Orthodox language and
-            symbol, and much of that meaning has not yet been carried cleanly
-            into English, or into how his ideas are usually retold.
-          </p>
-          <p>
-            I do bring a solid Mormon background into this, though, and I
-            believe it overlaps with his thought in ways that will help shape
-            some needed adaptations. On my two-year mission I spent a great deal
-            of time with teachers, thinkers, and philosophers of my faith, and
-            came to understand it more fully. That understanding is part of what
-            I am carrying into this work.
+            Fedorov assumed the Task would happen whether he built it or not. I
+            think that was his greatest mistake. I will not make it.
           </p>
         </div>
       </section>
@@ -307,63 +344,76 @@ export default function TaskPage() {
         </header>
         <div className={styles.prose}>
           <p>
-            Orthodox philosopher Nikolai Fedorov wrote of a temple that was also
-            a museum and a school, a gathering of the living for the work of
-            remembering, studying, and restoring the dead. In his thought it
-            held together worship and knowledge, art and science, the memory of
-            the fathers and the work of their sons.
-          </p>
-          <p>
-            It took up the dead, and the forces in nature that cause death, so
-            those forces might be turned toward life. Hard to put cleanly. In
-            his original writings, it feels less like plans for a building and
-            more like a plan for how the world itself should be.
+            Orthodox philosopher Nikolai Fedorov described a special place that
+            needed to be built. It was at once a temple, but also a museum, and a
+            school, where the living would gather to remember, study, and restore
+            the dead. Worship and knowledge belonged together there, as did art
+            and science, and the memory of the fathers with the work of their
+            sons. The temple was meant to take up the dead, and even the forces
+            in nature that cause death, so those forces could be turned toward
+            life. He did not write this simply. His pages can feel tangled even
+            when the duty underneath is clear.
           </p>
           <p>
             In Russian he named it{" "}
             <span lang="ru" className={styles.ru}>
               Храм Премудрости Божией
-            </span>. In English, it can
-            be understood to mean Temple of Divine Wisdom.
+            </span>
+            . In English, it can be understood to mean Temple of Divine Wisdom.
           </p>
           <p>
-            This is, I believe, the most important starting place for the
-            church. People around the world are coming back to these ideas on
-            their own. Technology and global markets are shifting everything,
-            and people, including myself, crave solid ground and purpose. This
-            is it.
+            The work has to be holy for people to take it seriously. Care for
+            the dead toward revival is spiritual and ritual as well as
+            technical: a son taking over care of his father&apos;s body, and
+            preparing a place so his own sons can one day take over care for him.
+            If you actually understand the Common Task, worship, research, and
+            care of the dead are not three hobbies. Research and care for the
+            dead are worship.
           </p>
           <p>
-            While the temple will serve several purposes, there are three in
-            particular I want to focus on to start with. Here is how I am
-            working on each of them now.
+            While the temple will serve several purposes, three matter most to
+            start. It needs to be a religious gathering center, a home base from
+            which missionaries go out to the four corners of the world. I am
+            working with the Mormon Transhumanist Association to gather people
+            ready to take that mission up. It needs to be a research facility for
+            the science the Task requires. I am working with research nonprofits
+            in biotech toward that.
           </p>
           <p>
-            It needs to be a religious gathering center, a place where people
-            can learn the Task and stand with one another in it. Right now I am
-            working with the Mormon Transhumanist Association as I keep learning
-            how to gather religious people around this work.
+            And most urgent, because I love my father and he is growing older: it
+            needs to be a place to store the dead, with the stability, faith, and
+            conviction only a church or a temple can provide. This is so I can
+            take over care of his body when the time comes, and so my sons can
+            take over care for me.
           </p>
           <p>
-            It needs to be a research facility, where the science required for
-            the Common Task can be developed. Right now I am working with
-            research nonprofits in biotech as I keep learning how to build that.
+            I work full time at Cryopets, on the frontier of preservation that
+            keeps resurrection sooner rather than later on the table. I built the
+            world&apos;s largest cryosleep waitlist. That work shows me
+            where the tech is, where the industry fails, and why the best care
+            will need both financial and religious incentive.
           </p>
           <p>
-            And lastly, and most important today, because my parents are growing
-            older and people I love are dying: it needs to be a place to store
-            the dead, a place with the stability, faith, and conviction that
-            only a church or a temple can provide. Right now I am working full
-            time at Cryopets. They are on the frontier of the best ways to care
-            for the dead in a way that tangibly keeps resurrection, sooner
-            rather than later, on the table.
+            Those three uses have to live in one place, and they have to start
+            somewhere real. Unless I can get a lot more resources quickly, it
+            will probably be a warehouse with storage, a minimum lab, and
+            spiritual life held in that same building. New cryosleep efforts and
+            science need a home that is serious about patient safety. I want a
+            Temple of Divine Wisdom to be that home. If we do not have a
+            physical place where sons are religiously caring for their fathers,
+            so that my father and I, and my sons after us, have somewhere safe
+            to go, we will have treated life as a joke.
           </p>
           <p>
-            I hope with the support of the fellowship to have the first Temple
-            of Divine Wisdom in operation by the 2,000 year anniversary of the
-            resurrection of Jesus Christ. But I know that with your support we
-            can at least have it planned, funded, and under construction by
-            then.
+            With the fellowship, I launch now: I formally announce that I am
+            building the first Temple of Divine Wisdom to store the dead for the
+            resurrection, and I push to have it in operation by the 2,000 year
+            anniversary of the resurrection of Jesus Christ. In that near term I
+            secure a real site, stand up storage and patient-safety basics, and
+            gather the first missionary and research cohorts. Without the
+            fellowship, the work continues, but through other people&apos;s
+            organizations. I do not yet have the connections or the resources to
+            launch this on my own, and building those up takes time.
           </p>
         </div>
       </section>
@@ -380,29 +430,83 @@ export default function TaskPage() {
         <div className={styles.prose}>
           <p>
             There are a lot of really valid objections you are probably having,
-            and I want to call them out. First of all, I do not have enough
-            momentum to make it easy for you to back this. You would be backing
-            me as a founder, and the Common Task itself, rather than a large
-            amount of progress that has already been built.
+            and I just want to call them out.
           </p>
           <p>
-            I understand that I am at the top of the age range, and one of my
-            greatest regrets is not having found this and started working on it
-            when I was a younger teenager. There is simply not enough time in
-            the world, and I wish I had started sooner. I understand that
-            backing a 22-year-old with little progress may be difficult when
-            there are younger people with more progress already behind them.
+            This is early. I do not have a thousand members, a few million
+            dollars in my pocket, or a building yet. I am a member of the
+            organizations where this work already lives, but in a supporting
+            role, not a leadership one. I intend to found this church and temple,
+            but I do not yet have the connections or resources to launch them on
+            my own. I am still very early. Ten years from now it will still be
+            early. But this work cannot wait. I will do everything I can as soon
+            as I can.
           </p>
           <p>
-            To be completely honest, I only found out recently that the
-            application deadline for this year would be December 20th. While this
-            is years of thinking and work, as it may seem clear, this
-            application was a bit thrown together. There is probably a lot more
-            polishing I would have done on it if I had known the deadline was
-            going to be sooner than it was in prior years.
+            This application is a bet to move faster than I can alone. With the
+            support of the Thiel Fellowship, I can take the loud path now and
+            announce the temple properly. Without it, I will keep working as I
+            have been: inside organizations where I am a supporting member. My
+            conviction does not change. The timeline for launching the church and
+            temple does.
           </p>
           <p>
-            I honestly do not know if I would be a good fit for the fellowship.
+            I am 22, and I work with people five to twenty years older than me.
+            Some of them see a kid. The harder truth is that many of the older
+            people in these rooms are scared: scared that full commitment to
+            resurrection will scare off the scientists, or that full commitment
+            to the science will scare off the religious. I think they are wrong.
+            You do what is true, and you lose who you lose.
+          </p>
+          <p>
+            Yes, a 22-year-old saying he will start a church to make the
+            resurrection real sounds bonkers. I own that. When people say you
+            cannot overcome death, the answer is not an apology. The answer is
+            yes, we can. When they say you cannot exist forever, the answer is
+            yes, we can. Eternity is the only scale that is good enough for my
+            father and my sons. Death is not okay. We need an eternity of joy
+            reunited, eternal progress, and worlds without end.
+          </p>
+          <p>
+            The work has hard walls. Through the American Biostasis Foundation I
+            have already seen nightmares I expect at the temple: not being able
+            to get funding, people not willing to face death, scientists who will
+            not sit with believers, believers who think revival is already
+            handled by God alone. Cryonicists are often not focused enough on
+            bringing the dead back as a human family. Religious people often do
+            not give atheists enough credit for actually working on problems
+            instead of waiting on a mystical fix. Uniting these worlds is hard.
+          </p>
+          <p>
+            Money matters less than the right people, devout people. Economies
+            can collapse where missions survive. Mormon history is broke people
+            with a mission building far more than rich people with none.
+            Real membership in this church will mean consecration: time, talents,
+            money, basically everything. Professed belief will be common; real
+            consecration will not.
+          </p>
+          <p>
+            The hardest part of this work is that it is personal. It is a
+            personal challenge to prepare to take responsibility for my
+            father&apos;s body. I love him. It is a tall order for me to ask him
+            to be without his father for a long time, and I sometimes wonder if I
+            should take that responsibility on myself instead of asking it of
+            him. I am glad it is not something I will have to place on my sons.
+            The burden of care is far lighter than that of distance.
+          </p>
+          <p>
+            Where the work has been easiest is at Cryopets and the Mormon
+            Transhumanist Association. Ordinary people hate death more than they
+            admit, and many religious people will do physical work when they see
+            real progress aligned with their beliefs.
+          </p>
+          <p>
+            I understand this feels impossible. It may still fail. Maybe I die
+            before I get far enough. Maybe there are never enough of us. Then
+            death wins. If there is a God, we answer for not working on what we
+            should have. If there is not, that failure leaves us doomed to
+            entropy. Even then, I would rather die working on this than live
+            having never touched it.
           </p>
         </div>
       </section>
@@ -418,20 +522,32 @@ export default function TaskPage() {
         </header>
         <div className={styles.prose}>
           <p>
-            I have laid out what I plan to do: establish the Church of Cosmism,
-            declare the Common Task, and begin the Temple of Divine Wisdom. I
-            have also said plainly what stands in the way.
+            I mean to found the Church of Cosmism, declare the Common Task, and
+            build the first Temple of Divine Wisdom. I am ambitious. I am
+            serious. I am committed to this no matter what. I know this sounds
+            impossible. My certainty comes from my love for my family.
           </p>
           <p>
-            I know this sounds impossible and implausible, but I am certain this
-            is my life&apos;s work. And that certainty comes from my love for my
-            family and my friends.
+            I love my father. I love the sons I will raise. This is so I can take
+            responsibility for my father&apos;s body, and so my sons can take
+            over care for me, and so we can all be reunited. I hope I can do this
+            not just for my family, but for every family: for every father and
+            son, and every mother and daughter.
+          </p>
+          <p>
+            If there is going to be a resurrection that is not magic, it will be
+            this kind of work: religion and science, care for the dead, and
+            sons who will not quit on their fathers. Whether you are religious
+            or atheist, if you do not make plans for your father the way I am
+            making plans for mine, it is unreasonable to expect to see him
+            again. If you love him, this is what you should be working on.
           </p>
           <p>
             Jesus Christ rose from the dead. And I will spend my whole life
-            ensuring that my family, and even you, will rise from the dead as
-            well. We are up against impossible circumstances, so may God save us
-            all, or at least help us save each other.
+            ensuring that my father, my sons, my family, and even you, will rise
+            from the dead as well. That is what love asks of us. We are up
+            against impossible circumstances, so may God save us all, or at
+            least help us save each other.
           </p>
         </div>
       </section>

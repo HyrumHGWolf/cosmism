@@ -1,0 +1,634 @@
+/* Serious document page — serif body, restrained mono accents. */
+
+.root {
+  --ink: #1a1d21;
+  --slate: #5a636a;
+  --mute: #8a9298;
+  --rule: #c4cacf;
+  --hair: #dde1e4;
+  --wash: #f3f4f5;
+  --paper: #f7f9fc; /* cool blue-white */
+  --accent: #2b6a55;
+  --col: 640px;
+  --gap: 52px;
+  --sn: 236px;
+  --pad: 22px;
+  --fs: 20px;
+  --serif: var(--font-task-serif), "Source Serif 4", "Iowan Old Style", Georgia,
+    serif;
+  --mono: var(--font-task-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --type: var(--serif);
+  --sans: var(--mono);
+  --fell: var(--serif);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+  margin: 0;
+  background: #f7f9fc !important;
+  background-color: #f7f9fc !important;
+  background-image: none !important;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--fs);
+  line-height: 1.62;
+  letter-spacing: 0;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-variant-numeric: lining-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  color-scheme: light only;
+}
+
+.root ::selection {
+  background: rgb(216, 221, 225);
+}
+
+.root a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.2em;
+}
+
+.root a:hover {
+  text-decoration-color: currentcolor;
+  text-decoration-thickness: 1.5px;
+}
+
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 70;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: #fff;
+  font: 500 14px/1 var(--mono);
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 12px;
+  color: #fff;
+}
+
+.col,
+.mid {
+  width: min(var(--col), calc(100% - 2 * var(--pad)));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Hero (ih-*) ─────────────────────────────────────────────── */
+
+.hero {
+  --wd: 21.42;
+  --T: 2.835;
+  --ih: min(
+    36px,
+    calc((100vw - 2 * var(--pad)) / var(--wd)),
+    max(2.5vw, 2.3vh, 14px),
+    max(3.15vh, 14px)
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: max(560px, 100svh);
+  padding: max(40px, 7vh) var(--pad) max(20px, 3.5vh, env(safe-area-inset-bottom));
+  text-align: center;
+  background: #f7f9fc !important;
+  font-size: var(--ih);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.ihPage {
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ihTitle {
+  margin: 0;
+  font: inherit;
+  font-size: calc(var(--T) * 1em);
+  line-height: 1.02;
+}
+
+.ihL {
+  display: block;
+  white-space: nowrap;
+  letter-spacing: 0.012em;
+  animation: fadeIn 0.7s ease-out both;
+}
+
+.ihI {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1em;
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  line-height: 0;
+}
+
+.ihThe {
+  margin-bottom: -0.14em;
+}
+
+.ihWd {
+  font: inherit;
+}
+
+.ihSc .ihL {
+  font-variant-caps: normal;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.ihSc .ihI {
+  font-size: 1em;
+}
+
+.ihH {
+  display: inline-block;
+  width: 0;
+  text-align: left;
+}
+
+.ihEpigraph {
+  margin: 1.6em 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.72em;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--ink);
+  animation: fadeIn 0.7s ease-out both;
+}
+
+.ihDef {
+  margin: 2em 0 0;
+  font: inherit;
+  max-width: 18em;
+}
+
+.ihQuote {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.ihNames {
+  margin: 2.1em 0 0;
+  font: inherit;
+}
+
+.ihNames .ihL {
+  display: block;
+}
+
+.ihAu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ihNm {
+  white-space: nowrap;
+}
+
+.ihDate {
+  margin: 1.1em 0 0;
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  animation: fadeIn 0.7s ease-out 0.35s both;
+}
+
+.ihWay {
+  margin-top: 2.4em;
+  padding-top: 1px;
+}
+
+.ihWays {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: 0;
+  font-size: max(19px, 1em);
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.07em;
+  line-height: 1;
+}
+
+.ihGo {
+  box-sizing: border-box;
+  padding: 12px 6px;
+  margin-right: -0.07em;
+  cursor: pointer;
+  color: var(--ink);
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.3em;
+  font: inherit;
+  background: none;
+  border: 0;
+}
+
+.ihGo:hover {
+  text-decoration-color: currentcolor;
+}
+
+/* ── Front matter ────────────────────────────────────────────── */
+
+.front {
+  padding: 118px 0 30px;
+  text-align: center;
+}
+
+.ack {
+  width: min(460px, 100%);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.tocKicker {
+  margin: 0 0 44px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 1;
+  padding-left: 0.1em;
+  color: var(--slate);
+  text-align: center;
+}
+
+.frontThanks {
+  margin: 0;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.frontThanks + .frontThanks {
+  margin-top: 4px;
+}
+
+.frontLead {
+  margin: 24px 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.frontNames {
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.nm {
+  white-space: nowrap;
+}
+
+.toc {
+  margin: 88px 0 0;
+}
+
+.tocList {
+  --rx: -28px;
+  --name: 28px;
+  --dot-y: 16px;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: min(460px, 100%);
+  text-align: left;
+}
+
+.tocItem {
+  position: relative;
+  margin: 0 0 22px;
+}
+
+.tocItem:last-child {
+  margin-bottom: 0;
+}
+
+.tocItem:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--rx) - 0.5px);
+  top: var(--dot-y);
+  height: calc(100% + 22px);
+  width: 1px;
+  background: var(--ink);
+}
+
+.tocLink {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tocName {
+  font-size: var(--name);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.2em;
+}
+
+.tocName::before {
+  content: "";
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: -9px;
+  left: calc(var(--rx) + 4.5px);
+  vertical-align: middle;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.tocLink:hover .tocName {
+  text-decoration-color: currentcolor;
+}
+
+.tocLink:hover .tocName::before {
+  background: var(--ink);
+}
+
+.tocNum {
+  position: relative;
+  display: inline-flex;
+  justify-content: flex-end;
+  width: 0;
+  left: calc(var(--rx) - 16px);
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--slate);
+}
+
+.tocSum {
+  margin: 6px 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* ── Chapters ────────────────────────────────────────────────── */
+
+.ch {
+  position: relative;
+  padding-top: 164px;
+  padding-bottom: 2rem;
+}
+
+.ch:last-of-type {
+  padding-bottom: 4rem;
+}
+
+.footer {
+  width: min(var(--col), calc(100% - 2 * var(--pad)));
+  margin: 12rem auto 0;
+  padding: 0 0 max(0.75rem, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.footerTop {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--slate);
+  text-decoration: underline 1px var(--rule);
+  text-underline-offset: 0.25em;
+}
+
+.footerTop:hover {
+  text-decoration-color: currentcolor;
+}
+
+.chHead {
+  margin: 0 0 58px;
+  text-align: center;
+}
+
+.chHead::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 46px;
+  margin: 32px auto 0;
+  background: var(--ink);
+  opacity: 0.3;
+}
+
+.chH {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.chKicker {
+  display: block;
+  margin: 0 0 22px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-left: 0.1em;
+  color: var(--slate);
+}
+
+.chTitle {
+  display: block;
+  font-size: clamp(38px, 5.2vw, 60px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.chTitle:hover {
+  text-decoration: none;
+}
+
+.prose p {
+  margin: 0;
+  hyphens: auto;
+  text-indent: 1.5em;
+}
+
+.ni,
+.dek {
+  text-indent: 0 !important;
+}
+
+.ru {
+  font-family: var(--mono);
+}
+
+.it {
+  font-style: normal;
+}
+
+.dek {
+  margin: 0 auto 58px;
+  max-width: 31em;
+  font-style: italic;
+  font-size: 1.05em;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--ink);
+  text-align: center;
+  hyphens: manual;
+  text-wrap: balance;
+}
+
+.declarationSheet {
+  margin: 3rem 0 1rem;
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  background: #f7f9fc !important;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  box-shadow: none;
+}
+
+.declarationLabel {
+  margin: 0 0 0.55rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--slate);
+  text-indent: 0;
+}
+
+.declarationTitle {
+  margin: 0 0 1.35rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.declarationBody {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.declarationBody p {
+  margin: 0;
+  text-indent: 0;
+  font-size: 1.05em;
+  line-height: 1.55;
+  text-align: left;
+  hyphens: auto;
+}
+
+@media (min-width: 760px) {
+  .declarationBody p {
+    text-align: justify;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 760px) {
+  .prose p {
+    text-align: justify;
+  }
+
+  .dek {
+    text-align: center;
+  }
+}
+
+@media (max-width: 759px) {
+  .root {
+    --fs: 19px;
+  }
+
+  .root {
+    line-height: 1.56;
+  }
+
+  .ch {
+    padding-top: 112px;
+  }
+
+  .chHead {
+    margin-bottom: 44px;
+  }
+
+  .front {
+    padding-top: 96px;
+  }
+
+  .tocList {
+    --rx: -24px;
+    --name: 24px;
+    --dot-y: 14px;
+    width: auto;
+    padding-left: 58px;
+  }
+
+  .tocNum {
+    left: calc(var(--rx) - 14px);
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ihL,
+  .ihDate {
+    animation: none;
+  }
+}

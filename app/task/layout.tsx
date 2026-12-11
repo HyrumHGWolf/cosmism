@@ -21,7 +21,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Church of Cosmism",
+  title: "Church of Cosmism (draft)",
   description:
     "I will establish this church so my family may be together forever.",
 };
