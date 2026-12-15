@@ -153,16 +153,17 @@ export default function TaskPage() {
             and biostasis nonprofits for the same reason.
           </p>
           <p>
-            People at church think I am nuts for what I do. People at work think
-            I am nuts for what I believe. I am prepared to sacrifice everything
-            for this. Nothing will stop it. It is my life&apos;s mission. This is
-            for my father. This is for my sons. This is it.
+            People at church think I am crazy for what I do. People at work think
+            I am out of my mind for what I believe. I am prepared to sacrifice
+            everything for this. Nothing will stop it. It is my life&apos;s
+            mission. This is for my father. This is for my sons. This is it.
           </p>
           <p>
-            I try to see this as a gift, but it often feels more like a burden. I
-            am working on it because it does not seem like anybody else is going
-            to, or will. If I wait for someone better positioned to take it up, it
-            most likely will not save my father, and is unlikely to save me.
+            I try to see this as a gift, but it often feels more like a burden.
+            I&apos;m working on it because if I don&apos;t, I&apos;m not
+            convinced anyone ever will. If I wait for someone better positioned
+            to take it up, it will not save my father, and is unlikely to save
+            me.
           </p>
         </div>
       </section>
@@ -179,47 +180,53 @@ export default function TaskPage() {
         <div className={styles.prose}>
           <p>
             It has been 1,993 years since Jesus Christ rose from the dead. In all
-            that time, not a single church standing today is taking on the
-            responsibility of fulfilling all the prophecies and the promises of
-            old, the highest of which is the resurrection of the dead, through
-            tangible, measurable means.
+            that time, I have yet to find a church that has taken upon itself the
+            responsibility of bringing about the resurrection of the dead through
+            tangible, measurable means. I plan to establish one: the Church of
+            Cosmism.
           </p>
           <p>
-            I plan to establish a church that breaks that pattern, the Church of
-            Cosmism. It does not seek to replace the faith people already have.
-            I will keep my own beliefs and practices outside of it, and I expect
-            others will too.
+            I don&apos;t intend to give up my own religious beliefs to build this
+            church, nor do I expect anyone else to give up theirs. What I hope to
+            offer people is an increase in faith. A more perfect brightness of
+            hope from actually doing something. If we believe we will one day be
+            reunited with the people we love, why aren&apos;t we working towards
+            that reunion today?
           </p>
           <p>
-            What it offers is an increase in faith: a way to bring out a more
-            perfect brightness of hope that all persons and people can carry into
-            material reality. Resurrection, reunion, everlasting life with the
-            people we love, a labor we take up together.
+            I&apos;ve given some thought to whether this should be a company or a
+            nonprofit. Neither makes much sense to me. What the task needs is
+            people who are religiously devoted, even fanatic.
           </p>
           <p>
-            This will not be a company. It does not make sense as a for-profit,
-            and a normal nonprofit is not enough either. The core engine has to
-            be religiously fanatic, and you do not get that from a nonprofit.
-            You get it from a church. Early Mormon consecration is the pattern I
-            mean to follow: time, talents, money, and possessions, voluntarily
-            offered to something people actually believe in. Broke saints built a
-            people, a state, a global church, and one of the largest humanitarian
-            forces in the world. Mission-aligned people come first, and
-            everything else follows.
+            Look at what the early Mormons accomplished through consecration.
+            These were broke saints who gave what little they had, whether that
+            was their time, money, possessions, ability to work, or all of the
+            above. They went on to build a state, a global church, and one of the
+            largest capacities for humanitarian work anywhere in the world.
+            Through that same system I hope to bring about the resurrection.
+          </p>
+          <p>The task begins with a church.</p>
+          <p>
+            Today the world treats death as both necessary and impossible to
+            overcome. Religion has gotten too comfortable sitting in cushy pews
+            and talking about what is to come. Many mistake this inactivity for
+            faith. I see it as evidence of just how little faith we have. Science
+            and longevity often refuse faith on principle. Yet this work, the
+            work that matters, requires faith. We have to believe in something
+            the zeitgeist calls impossible.
           </p>
           <p>
-            Today the world treats death as necessary and impossible to overcome.
-            Religion has gotten too comfortable, too focused on cushy seats and
-            talk, and not enough on work. Science and longevity often refuse
-            faith on principle, even though the work that matters requires
-            believing something the zeitgeist calls impossible.
+            Almost all of what gets called progress on death today is a lie,
+            intentional or otherwise. The idea of living longer has become a
+            powerful narrative used to peddle supplements and stoke cap tables.
+            None of it will save my father, or yours.
           </p>
           <p>
-            A lot of what gets called progress on death is incomplete or fake: a
-            powerful narrative used to peddle supplements, while none of it will
-            save my father, or yours. Sons keep losing fathers to a problem
-            everyone treats as settled. I am pushing against that stagnation so
-            the line of care can start with me.
+            I want my father to live. I imagine most sons do. At some point I
+            will have to lay my dad to rest. I have a hard time understanding why
+            more people aren&apos;t willing to dedicate their lives to making
+            that rest temporary.
           </p>
         </div>
       </section>
@@ -236,21 +243,15 @@ export default function TaskPage() {
         <div className={styles.prose}>
           <p>
             The Church of Cosmism will believe in, follow, and be subject to
-            humanity&apos;s Common Task. This Task is not new to the world. Put
-            in words inspired by scripture, I found it to be written on the heart
-            of everyone. It appears again and again, at least in part, across
-            religions and history.
+            humanity&apos;s Common Task. I do not claim to have come up with this
+            Task. Much of it can already be found in the religious beliefs of
+            people throughout history.
           </p>
           <p>
-            I am taking this Task up first for my father, and for the sons who
-            will one day stand where I stand. I love my family, and I refuse to
-            let death keep them.
-          </p>
-          <p>
-            What follows is my current version of the formal declaration. It does
-            not need to be a finished theology. History shows these things keep
-            developing. What matters first is a clear enough goal that people can
-            walk toward it. We can fine-tune the rest later.
+            Below is how I would define the Common Task today. I expect our
+            theology to develop as the church grows, and I see little reason to
+            try and settle every theological question before we have even
+            established the work.
           </p>
         </div>
 
@@ -258,58 +259,62 @@ export default function TaskPage() {
           <p className={styles.declarationLabel}>Formal declaration</p>
           <h3 className={styles.declarationTitle}>The Common Task</h3>
           <div className={styles.declarationBody}>
-            <p>We do hereby declare this, the Common Task of Cosmism:</p>
+            <p>We do hereby declare the Common Task of Cosmism:</p>
             <p>
-              We hold that humanity&apos;s highest moral and scientific duty is
-              to replenish, sustain, and restore all life. Death is not our fate
-              but our adversary; it can and must be overcome. All who have ever
-              lived, and all who shall ever live, should be restored through the
-              cooperative effort of all people. This is our Common Task.
+              We believe the highest duty of man, both moral and scientific, is
+              to replenish the earth, sustain the living, and restore the dead.
+              Death is the adversary of mankind, and we hold that it is
+              man&apos;s highest duty and obligation to overcome it. We undertake
+              this labor on behalf of all who have lived and all who shall yet
+              live. Such is our Common Task.
             </p>
             <p>
-              We declare that the entire human race should and must unite in
-              this shared endeavor: the resurrection of our ancestors and the
-              exaltation of the human family. This Task transcends every
-              boundary of nation, class, and denomination. It is universal, and
-              it demands the full support of each.
+              We invite all people to unite in the work of resurrection and in
+              the exaltation of the human family. Let no distinction of
+              nationality, wealth, station, or denomination stand between men in
+              the performance of this duty. The dead belong to us all.
             </p>
             <p>
-              We affirm that humanity must cultivate itself in eternal progress.
-              To be worthy of the Common Task we must acquire selflessness,
-              brotherhood, and harmony. The resurrection effort is at once
-              technical and moral; egoism, violence, and exploitation must yield
-              to responsibility, cooperation, and solidarity.
+              We believe in the eternal progress of man. In seeking the means by
+              which our dead may be restored, we must also become a people worthy
+              of their restoration. We cannot undertake a work of universal
+              resurrection while continuing to live at the expense of one
+              another. Selflessness, brotherhood, and a proper regard for the
+              lives of our fellow men are requisite to the accomplishment of the
+              Task.
             </p>
             <p>
-              We proclaim that mankind must rise above its mortal state. We are
-              called to cultivate nature and weather, and in time the cosmos,
-              creating conditions for universal life. Life should and shall not
-              be confined to one world, but shall spread throughout the heavens,
-              both for the sake of the generations to be restored, and for the
-              universe itself.
+              We affirm that man has a duty to cultivate and govern nature, even
+              the weather and, in due course, the heavens themselves. The earth
+              can not be the only habitation of life. As the generations of man
+              are restored, we must provide for their habitation and
+              perpetuation throughout the cosmos.
             </p>
             <p>
-              We declare that humanity is the nucleus, the instrument and organ
-              of the universe: the means by which blind matter becomes
-              conscious, moral, and loving. Without life, the cosmos would
-              remain unfinished and devoid of purpose.
+              In conscious life we find the nucleus of the universe. Humanity,
+              being possessed of consciousness, is both an instrument and an
+              organ of the universe itself. Through us, matter has come to know
+              matter, to love, and to exercise moral judgment. Were the universe
+              deprived of all conscious life, it would remain unfinished and
+              devoid of purpose.
             </p>
             <p>
-              We hold that science is the tool and religion the compass and the
-              inspiration, both for the resurrection and for the exaltation of
-              the human family. In them together our obligation, and the means
-              of its accomplishment, are revealed. Resurrection is not only a
-              hope, but a material duty laid upon us.
+              We acknowledge science as the instrument of resurrection and
+              religion as its inspiration and moral compass. We consider it
+              insufficient to profess a belief in the resurrection of the dead
+              without concerning ourselves with the means by which it may be
+              brought about. It is a duty of the living, and we accept it as
+              such.
             </p>
             <p>
-              We declare that war, conflict, and injustice are signs of
-              humanity&apos;s failure to unite. The Common Task abolishes
-              division, replacing competition with cooperation, and violence
-              with brotherhood. Its blessings are not for the few, but for all
-              generations, past, present, and yet to come.
+              We condemn the needless destruction of life, oppression, and the
+              exploitation of man by man. Let the wealth, knowledge, and labor
+              now given to our mutual destruction be consecrated to the Common
+              Task. Let no generation have greater claim upon its blessings than
+              another.
             </p>
             <p>
-              In this, life itself is the highest law we can and must answer to.
+              In this, life itself is the highest law to which we are answerable.
             </p>
             <p>
               To all of which we affirm and swear, in heart and mind, wealth and
@@ -320,11 +325,13 @@ export default function TaskPage() {
 
         <div className={styles.prose}>
           <p>
-            I still have more study ahead, including Russian and the Orthodox
-            depth in Fedorov&apos;s own pages. I also bring a Mormon formation
-            into this: two years on a mission with teachers and thinkers of my
-            faith, and a conviction that we are meant to become like God, and
-            that the frontier of building the kingdom still matters.
+            While much of this philosophy is built on Fedorov&apos;s work, I
+            still have more study ahead, including Russian and the Orthodox depth
+            in his own pages. My Mormon upbringing has served as a sufficient
+            foundation for the start of my work though. After two years on a
+            mission with teachers and thinkers of my faith, I have found a great
+            conviction that we are meant to become like God, and that the
+            frontier of building the kingdom still matters.
           </p>
           <p>
             Fedorov assumed the Task would happen whether he built it or not. I
@@ -347,35 +354,36 @@ export default function TaskPage() {
             Orthodox philosopher Nikolai Fedorov described a special place that
             needed to be built. It was at once a temple, but also a museum, and a
             school, where the living would gather to remember, study, and restore
-            the dead. Worship and knowledge belonged together there, as did art
-            and science, and the memory of the fathers with the work of their
-            sons. The temple was meant to take up the dead, and even the forces
-            in nature that cause death, so those forces could be turned toward
-            life. He did not write this simply. His pages can feel tangled even
-            when the duty underneath is clear.
+            the dead. Fedorov saw no reason for the work of scientists and
+            artists to be separate from that of the religious. In his temple,
+            sons would study their fathers and the very forces of nature that had
+            taken their lives, with the intention of putting those forces to use
+            in restoring them.
           </p>
           <p>
-            In Russian he named it{" "}
+            Fedorov is admittedly difficult to read. My interest here is in the
+            physical place he wanted built for the resurrection. In Russian he
+            named it{" "}
             <span lang="ru" className={styles.ru}>
               Храм Премудрости Божией
             </span>
             . In English, it can be understood to mean Temple of Divine Wisdom.
           </p>
           <p>
-            The work has to be holy for people to take it seriously. Care for
-            the dead toward revival is spiritual and ritual as well as
-            technical: a son taking over care of his father&apos;s body, and
+            This work both is and has to be holy to work. Care for the dead
+            toward revival is as much a spiritual and ritual practice as it is a
+            technical one: a son taking over care of his father&apos;s body, and
             preparing a place so his own sons can one day take over care for him.
             If you actually understand the Common Task, worship, research, and
-            care of the dead are not three hobbies. Research and care for the
-            dead are worship.
+            care of the dead are not three separated works. Research and care for
+            the dead are one worship.
           </p>
           <p>
             While the temple will serve several purposes, three matter most to
             start. It needs to be a religious gathering center, a home base from
             which missionaries go out to the four corners of the world. I am
             working with the Mormon Transhumanist Association to gather people
-            ready to take that mission up. It needs to be a research facility for
+            ready to take up that mission. It needs to be a research facility for
             the science the Task requires. I am working with research nonprofits
             in biotech toward that.
           </p>
@@ -389,31 +397,41 @@ export default function TaskPage() {
           <p>
             I work full time at Cryopets, on the frontier of preservation that
             keeps resurrection sooner rather than later on the table. I built the
-            world&apos;s largest cryosleep waitlist. That work shows me
-            where the tech is, where the industry fails, and why the best care
-            will need both financial and religious incentive.
+            world&apos;s largest cryosleep waitlist. Working in the industry has
+            given me a good idea of what I would and would not be comfortable
+            subjecting my own father to. I believe there must be a religious
+            nature to provide adequate care for the dead. That is wholly missing
+            from the industry today.
           </p>
           <p>
-            Those three uses have to live in one place, and they have to start
-            somewhere real. Unless I can get a lot more resources quickly, it
-            will probably be a warehouse with storage, a minimum lab, and
-            spiritual life held in that same building. New cryosleep efforts and
-            science need a home that is serious about patient safety. I want a
-            Temple of Divine Wisdom to be that home. If we do not have a
-            physical place where sons are religiously caring for their fathers,
-            so that my father and I, and my sons after us, have somewhere safe
-            to go, we will have treated life as a joke.
+            I don&apos;t intend to build three separate institutions. Unless I
+            can get a lot more resources quickly, it will probably start as a
+            plain building with storage, a minimum lab, and spiritual life held
+            in one place. New cryosleep efforts and science need a home that is
+            serious about patient safety. I want a Temple of Divine Wisdom to be
+            that home.
           </p>
           <p>
-            With the fellowship, I launch now: I formally announce that I am
-            building the first Temple of Divine Wisdom to store the dead for the
-            resurrection, and I push to have it in operation by the 2,000 year
-            anniversary of the resurrection of Jesus Christ. In that near term I
-            secure a real site, stand up storage and patient-safety basics, and
-            gather the first missionary and research cohorts. Without the
-            fellowship, the work continues, but through other people&apos;s
-            organizations. I do not yet have the connections or the resources to
-            launch this on my own, and building those up takes time.
+            If we do not have a physical place where sons are religiously caring
+            for their fathers, so that my father and I, and my sons after us,
+            have somewhere safe to go, we will have treated life as a joke.
+          </p>
+          <p>
+            With the fellowship, I believe I can begin gathering the founding
+            members of the Church of Cosmism immediately. I will formally
+            announce my intention to build the first Temple of Divine Wisdom and
+            work to have it in operation by the 2,000-year anniversary of the
+            resurrection of Jesus Christ. My first priorities will be gathering
+            the right people, securing a building, and making it a place where I
+            would be comfortable entrusting the care of my own father.
+          </p>
+          <p>
+            I will build this church and temple whether or not I receive the
+            fellowship. As it stands today, I am building the relationships and
+            financial means to do so through my work in other organizations.
+            However it may take me several more years to put myself in a position
+            to launch independently. Those are years I would much rather spend
+            building the temple, particularly while my father is still healthy.
           </p>
         </div>
       </section>
@@ -434,37 +452,37 @@ export default function TaskPage() {
           </p>
           <p>
             This is early. I do not have a thousand members, a few million
-            dollars in my pocket, or a building yet. I am a member of the
-            organizations where this work already lives, but in a supporting
-            role, not a leadership one. I intend to found this church and temple,
-            but I do not yet have the connections or resources to launch them on
-            my own. I am still very early. Ten years from now it will still be
-            early. But this work cannot wait. I will do everything I can as soon
-            as I can.
+            dollars in my pocket, or a building yet. Most of my time right now is
+            spent helping other people build their organizations. I am learning a
+            great deal doing that while developing the relationships and
+            financial means to establish the church. I intend to have it built
+            while my father is still alive.
           </p>
           <p>
-            This application is a bet to move faster than I can alone. With the
-            support of the Thiel Fellowship, I can take the loud path now and
-            announce the temple properly. Without it, I will keep working as I
-            have been: inside organizations where I am a supporting member. My
-            conviction does not change. The timeline for launching the church and
-            temple does.
+            I am under no impression that the money from the Thiel Fellowship
+            will be enough to build a temple. Much of the value I see in the
+            fellowship is in the people it would put me in a room with. I believe
+            I could begin gathering the most critical founding members of the
+            church immediately. Otherwise, it may take me several more years to
+            get there on my own. Either way, I intend to build it.
           </p>
           <p>
-            I am 22, and I work with people five to twenty years older than me.
-            Some of them see a kid. The harder truth is that many of the older
-            people in these rooms are scared: scared that full commitment to
-            resurrection will scare off the scientists, or that full commitment
-            to the science will scare off the religious. I think they are wrong.
-            You do what is true, and you lose who you lose.
+            I am 22. Most of the people I work with are anywhere from five to
+            twenty years my senior, and to some of them I am still a kid. Much of
+            my work has been with people who hold very different beliefs from my
+            own. In my conversations with them, there is often a concern about
+            how something will be received by either the scientific or the
+            religious community. I have little interest in building an
+            organization that has to be careful about how much it talks about the
+            resurrection of the dead. If that costs us, so be it.
           </p>
           <p>
             Yes, a 22-year-old saying he will start a church to make the
-            resurrection real sounds bonkers. I own that. When people say you
-            cannot overcome death, the answer is not an apology. The answer is
-            yes, we can. When they say you cannot exist forever, the answer is
-            yes, we can. Eternity is the only scale that is good enough for my
-            father and my sons. Death is not okay. We need an eternity of joy
+            resurrection real sounds bonkers. I own that. When people say we
+            cannot raise the dead, the answer is yes, we can. When they say we
+            cannot live forever, the answer is yes, we can. And we have a moral
+            obligation to do both. Eternity is the only scale that is good enough
+            for my family. Death is not okay. We need an eternity of joy
             reunited, eternal progress, and worlds without end.
           </p>
           <p>
@@ -475,38 +493,62 @@ export default function TaskPage() {
             handled by God alone. Cryonicists are often not focused enough on
             bringing the dead back as a human family. Religious people often do
             not give atheists enough credit for actually working on problems
-            instead of waiting on a mystical fix. Uniting these worlds is hard.
+            instead of waiting on a mystical fix.
+          </p>
+          <p>Uniting these worlds is hard.</p>
+          <p>
+            There is also the question of what happens to the people in our care
+            long after I am gone. I cannot ask someone to entrust their father to
+            a temple that will fall apart with the death of its founder. The
+            church will need to be financially sound, have competent people
+            caring for the dead, and have a means of passing that responsibility
+            from one generation to the next. We also cannot let our faith in the
+            resurrection get in the way of being truthful about the quality of
+            our preservation or the limitations of our science.
           </p>
           <p>
             Money matters less than the right people, devout people. Economies
             can collapse where missions survive. Mormon history is broke people
-            with a mission building far more than rich people with none.
-            Real membership in this church will mean consecration: time, talents,
-            money, basically everything. Professed belief will be common; real
-            consecration will not.
+            with a mission building far more than rich people with none. Real
+            membership in this church will mean voluntary consecration: time,
+            talents, money, basically everything. Professed belief will be
+            common; real consecration will not. I expect finding the first few
+            genuinely consecrated members to be much harder than finding hundreds
+            who agree with our theology.
           </p>
           <p>
-            The hardest part of this work is that it is personal. It is a
-            personal challenge to prepare to take responsibility for my
-            father&apos;s body. I love him. It is a tall order for me to ask him
-            to be without his father for a long time, and I sometimes wonder if I
-            should take that responsibility on myself instead of asking it of
-            him. I am glad it is not something I will have to place on my sons.
-            The burden of care is far lighter than that of distance.
+            The hardest part of this work for me is a personal one. In asking my
+            father to entrust the care of his body to me, I am asking him to
+            accept that he may be resurrected long before his own father. We
+            intend to restore them both, but the work we do today will bring
+            resurrection much closer for those we are able to preserve. I love my
+            father, and he loves his. Who am I to ask him to endure that
+            separation when I am reluctant to endure it myself? I sometimes
+            wonder whether the line of preservation in my family should begin
+            with me rather than him. I am glad this is not a decision I intend to
+            leave my sons with. The burden of care is far lighter than that of
+            distance.
           </p>
           <p>
             Where the work has been easiest is at Cryopets and the Mormon
-            Transhumanist Association. Ordinary people hate death more than they
-            admit, and many religious people will do physical work when they see
-            real progress aligned with their beliefs.
+            Transhumanist Association. At Cryopets I built the world&apos;s
+            largest cryosleep waitlist. Through the MTA I have been working to
+            gather religious people interested in much of the same work. Ordinary
+            people hate death more than they admit, and many religious people
+            will do physical work when they see real progress aligned with their
+            beliefs. I have spent much of my career learning how to reach these
+            people, and I intend to put that experience to use in building the
+            church.
           </p>
           <p>
-            I understand this feels impossible. It may still fail. Maybe I die
-            before I get far enough. Maybe there are never enough of us. Then
-            death wins. If there is a God, we answer for not working on what we
-            should have. If there is not, that failure leaves us doomed to
-            entropy. Even then, I would rather die working on this than live
-            having never touched it.
+            I have considered what it means for me to spend my entire life on
+            this and fail. I may very well die having accomplished relatively
+            little towards the resurrection of my father. But I cannot imagine
+            standing before God and explaining why I spent my life doing
+            something else. And if there is no God, we have even more reason to
+            concern ourselves with overcoming death, because there is nobody
+            coming to do it for us. I would rather give my life to the Common
+            Task and fail than have never undertaken it.
           </p>
         </div>
       </section>
@@ -529,25 +571,25 @@ export default function TaskPage() {
           </p>
           <p>
             I love my father. I love the sons I will raise. This is so I can take
-            responsibility for my father&apos;s body, and so my sons can take
-            over care for me, and so we can all be reunited. I hope I can do this
-            not just for my family, but for every family: for every father and
-            son, and every mother and daughter.
+            responsibility for my family, and so my children can take of theirs,
+            and so we can all be reunited. I hope I can do this not just for us,
+            but for every family: for every father and son, and every mother and
+            daughter.
           </p>
           <p>
             If there is going to be a resurrection that is not magic, it will be
-            this kind of work: religion and science, care for the dead, and
-            sons who will not quit on their fathers. Whether you are religious
-            or atheist, if you do not make plans for your father the way I am
-            making plans for mine, it is unreasonable to expect to see him
-            again. If you love him, this is what you should be working on.
+            this kind of work: religion and science, care for the dead, and sons
+            who will not quit on their fathers. Whether you are religious or
+            atheist, if you do not make plans for your family the way I am making
+            plans for mine, it is unreasonable to expect to see them again. If
+            you love him, this is what you should be working on.
           </p>
           <p>
             Jesus Christ rose from the dead. And I will spend my whole life
             ensuring that my father, my sons, my family, and even you, will rise
             from the dead as well. That is what love asks of us. We are up
-            against impossible circumstances, so may God save us all, or at
-            least help us save each other.
+            against impossible circumstances, so may God save us all, or at least
+            help us save each other.
           </p>
         </div>
       </section>
