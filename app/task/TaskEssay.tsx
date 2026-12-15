@@ -224,9 +224,9 @@ export default function TaskPage() {
           </p>
           <p>
             I want my father to live. I imagine most sons do. At some point I
-            will have to lay my dad to rest. I have a hard time understanding why
-            more people aren&apos;t willing to dedicate their lives to making
-            that rest temporary.
+            will have to lay my dad to rest. I have dedicated my life to making
+            that rest temporary, and this new church invites all people to do
+            the same.
           </p>
         </div>
       </section>
@@ -417,8 +417,8 @@ export default function TaskPage() {
             have somewhere safe to go, we will have treated life as a joke.
           </p>
           <p>
-            With the fellowship, I believe I can begin gathering the founding
-            members of the Church of Cosmism immediately. I will formally
+            With the fellowship, I believe I can begin gathering the critical
+            founding members of the Church of Cosmism immediately. I will formally
             announce my intention to build the first Temple of Divine Wisdom and
             work to have it in operation by the 2,000-year anniversary of the
             resurrection of Jesus Christ. My first priorities will be gathering
@@ -468,11 +468,11 @@ export default function TaskPage() {
           </p>
           <p>
             I am 22. Most of the people I work with are anywhere from five to
-            twenty years my senior, and to some of them I am still a kid. Much of
-            my work has been with people who hold very different beliefs from my
-            own. In my conversations with them, there is often a concern about
-            how something will be received by either the scientific or the
-            religious community. I have little interest in building an
+            twenty years my senior. Much of my work has been with people who
+            hold very different beliefs from my own. In my conversations with
+            them, there is often a concern about how something will be received
+            by either the scientific or the religious community. I have little
+            interest in building an
             organization that has to be careful about how much it talks about the
             resurrection of the dead. If that costs us, so be it.
           </p>
@@ -496,16 +496,6 @@ export default function TaskPage() {
             instead of waiting on a mystical fix.
           </p>
           <p>Uniting these worlds is hard.</p>
-          <p>
-            There is also the question of what happens to the people in our care
-            long after I am gone. I cannot ask someone to entrust their father to
-            a temple that will fall apart with the death of its founder. The
-            church will need to be financially sound, have competent people
-            caring for the dead, and have a means of passing that responsibility
-            from one generation to the next. We also cannot let our faith in the
-            resurrection get in the way of being truthful about the quality of
-            our preservation or the limitations of our science.
-          </p>
           <p>
             Money matters less than the right people, devout people. Economies
             can collapse where missions survive. Mormon history is broke people
@@ -571,10 +561,10 @@ export default function TaskPage() {
           </p>
           <p>
             I love my father. I love the sons I will raise. This is so I can take
-            responsibility for my family, and so my children can take of theirs,
-            and so we can all be reunited. I hope I can do this not just for us,
-            but for every family: for every father and son, and every mother and
-            daughter.
+            responsibility for my family, and so my children can take care of
+            theirs, and so we can all be reunited. I hope I can do this not just
+            for us, but for every family: for every father and son, and every
+            mother and daughter.
           </p>
           <p>
             If there is going to be a resurrection that is not magic, it will be
@@ -582,7 +572,7 @@ export default function TaskPage() {
             who will not quit on their fathers. Whether you are religious or
             atheist, if you do not make plans for your family the way I am making
             plans for mine, it is unreasonable to expect to see them again. If
-            you love him, this is what you should be working on.
+            you love your family, this is what you should be working on.
           </p>
           <p>
             Jesus Christ rose from the dead. And I will spend my whole life
