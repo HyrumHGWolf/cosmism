@@ -209,8 +209,9 @@ export default function TaskPage() {
           <p>
             The Church of Cosmism will believe in, follow, and be subject to
             humanity&apos;s Common Task. I do not claim to have come up with this
-            Task. Much of it can already be found in the religious beliefs of
-            people throughout history.
+            Task. Much of the idea of the Common Task is derived from Nikolai
+            Fedorov, and much of it can already be found in the religious beliefs
+            of people throughout history.
           </p>
           <p>
             Below is how I would define the Common Task today. I expect our
@@ -289,15 +290,6 @@ export default function TaskPage() {
         </article>
 
         <div className={styles.prose}>
-          <p>
-            While much of this philosophy is built on Fedorov&apos;s work, I
-            still have more study ahead, including Russian and the Orthodox depth
-            in his own pages. My Mormon upbringing has served as a sufficient
-            foundation for the start of my work though. After two years on a
-            mission with teachers and thinkers of my faith, I have found a great
-            conviction that we are meant to become like God, and that the
-            frontier of building the kingdom still matters.
-          </p>
           <p>
             Fedorov assumed the Task would happen whether he built it or not. I
             think that was his greatest mistake. I will not make it.
