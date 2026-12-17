@@ -1,3 +1,5 @@
+import { EssayNav } from "./EssayNav";
+import { ESSAY_SECTIONS } from "./sections";
 import styles from "./task.module.css";
 
 export default function TaskPage() {
@@ -71,54 +73,17 @@ export default function TaskPage() {
             Contents
           </h2>
           <ol className={styles.tocList}>
-            <li className={styles.tocItem}>
-              <a className={styles.tocLink} href="#preface">
-                <span className={styles.tocNum}>
-                  <span className={styles.vh}>Part </span>I
-                </span>
-                <span className={styles.tocName}>Preface</span>
-              </a>
-            </li>
-            <li className={styles.tocItem}>
-              <a className={styles.tocLink} href="#formation">
-                <span className={styles.tocNum}>
-                  <span className={styles.vh}>Part </span>II
-                </span>
-                <span className={styles.tocName}>Formation of the Church</span>
-              </a>
-            </li>
-            <li className={styles.tocItem}>
-              <a className={styles.tocLink} href="#declaration">
-                <span className={styles.tocNum}>
-                  <span className={styles.vh}>Part </span>III
-                </span>
-                <span className={styles.tocName}>The Declaration</span>
-              </a>
-            </li>
-            <li className={styles.tocItem}>
-              <a className={styles.tocLink} href="#temple">
-                <span className={styles.tocNum}>
-                  <span className={styles.vh}>Part </span>IV
-                </span>
-                <span className={styles.tocName}>Temple of Divine Wisdom</span>
-              </a>
-            </li>
-            <li className={styles.tocItem}>
-              <a className={styles.tocLink} href="#reality">
-                <span className={styles.tocNum}>
-                  <span className={styles.vh}>Part </span>V
-                </span>
-                <span className={styles.tocName}>Reality</span>
-              </a>
-            </li>
-            <li className={styles.tocItem}>
-              <a className={styles.tocLink} href="#conclusion">
-                <span className={styles.tocNum}>
-                  <span className={styles.vh}>Part </span>VI
-                </span>
-                <span className={styles.tocName}>Conclusion</span>
-              </a>
-            </li>
+            {ESSAY_SECTIONS.map((section) => (
+              <li key={section.id} className={styles.tocItem}>
+                <a className={styles.tocLink} href={`#${section.id}`}>
+                  <span className={styles.tocNum}>
+                    <span className={styles.vh}>Part </span>
+                    {section.part}
+                  </span>
+                  <span className={styles.tocName}>{section.title}</span>
+                </a>
+              </li>
+            ))}
           </ol>
         </nav>
       </div>
@@ -128,7 +93,7 @@ export default function TaskPage() {
           <h2 className={styles.chH}>
             <span className={styles.chKicker}>Part I</span>
             <a className={styles.chTitle} href="#preface">
-              Preface
+              For My Family
             </a>
           </h2>
         </header>
@@ -173,7 +138,7 @@ export default function TaskPage() {
           <h2 className={styles.chH}>
             <span className={styles.chKicker}>Part II</span>
             <a className={styles.chTitle} href="#formation">
-              Formation of the Church
+              Why a Church?
             </a>
           </h2>
         </header>
@@ -236,7 +201,7 @@ export default function TaskPage() {
           <h2 className={styles.chH}>
             <span className={styles.chKicker}>Part III</span>
             <a className={styles.chTitle} href="#declaration">
-              The Declaration
+              The Common Task
             </a>
           </h2>
         </header>
@@ -441,7 +406,7 @@ export default function TaskPage() {
           <h2 className={styles.chH}>
             <span className={styles.chKicker}>Part V</span>
             <a className={styles.chTitle} href="#reality">
-              Reality
+              What It Will Take
             </a>
           </h2>
         </header>
@@ -548,7 +513,7 @@ export default function TaskPage() {
           <h2 className={styles.chH}>
             <span className={styles.chKicker}>Part VI</span>
             <a className={styles.chTitle} href="#conclusion">
-              Conclusion
+              What Love Asks of Us
             </a>
           </h2>
         </header>
@@ -583,6 +548,8 @@ export default function TaskPage() {
           </p>
         </div>
       </section>
+
+      <EssayNav />
 
       <footer className={styles.footer}>
         <a className={styles.footerTop} href="#top">

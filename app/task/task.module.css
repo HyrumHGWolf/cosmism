@@ -626,9 +626,107 @@
   }
 }
 
+
+/* ── Right-side section guide ────────────────────────────────── */
+
+.guide {
+  position: fixed;
+  top: 50%;
+  right: max(1rem, env(safe-area-inset-right));
+  z-index: 40;
+  display: none;
+  width: 14px;
+  height: min(62vh, 480px);
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease);
+}
+
+.guideShow {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.guideList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.guideItem {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.guideLink {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  text-decoration: none;
+  transition: background 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.guideLink:hover,
+.guideLink:focus-visible {
+  background: var(--ink);
+  outline: none;
+}
+
+.guideLinkActive {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.guideRail {
+  position: relative;
+  flex: 1 1 auto;
+  width: 1px;
+  min-height: 0.5rem;
+  margin: 2px 0 0;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.guideRailFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+
+@media (min-width: 1180px) {
+  .guide {
+    display: block;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ihL,
   .ihDate {
     animation: none;
   }
+
 }
