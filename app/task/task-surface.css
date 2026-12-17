@@ -1,0 +1,7 @@
+/* Task route surface — cool mist paper, not sketchbook cream. */
+html:has(.taskRoot),
+body:has(.taskRoot) {
+  background: #e7eef0 !important;
+  background-color: #e7eef0 !important;
+  background-image: none !important;
+}

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Literata, Syne } from "next/font/google";
+import { TaskChrome } from "./TaskChrome";
+import "./task-surface.css";
 import styles from "./task.module.css";
 
 const brand = Syne({
@@ -18,9 +20,9 @@ const body = Literata({
 });
 
 export const metadata: Metadata = {
-  title: "Church of Cosmism",
+  title: "Church of Cosmism (draft)",
   description:
-    "I established this church so my family may be together forever.",
+    "I will establish this church so my family may be together forever.",
 };
 
 export default function TaskLayout({
@@ -30,8 +32,9 @@ export default function TaskLayout({
 }) {
   return (
     <div
-      className={`${brand.variable} ${body.variable} ${styles.root}`}
+      className={`taskRoot ${brand.variable} ${body.variable} ${styles.root}`}
     >
+      <TaskChrome />
       {children}
     </div>
   );
