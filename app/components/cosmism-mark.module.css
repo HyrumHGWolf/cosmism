@@ -1,0 +1,122 @@
+.mark {
+  display: block;
+  width: 5.5rem;
+  height: 5.5rem;
+  overflow: visible;
+  color: var(--mark, #e8c48a);
+}
+
+.ringOuter,
+.orbitA ellipse,
+.orbitB ellipse {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.ringOuter {
+  stroke-width: 1.35;
+  opacity: 0.9;
+  animation: markPulse 5.5s ease-in-out infinite;
+}
+
+.orbitA,
+.orbitB {
+  transform-origin: 48px 48px;
+}
+
+.orbitA {
+  animation: markSpin 22s linear infinite;
+}
+
+.orbitA ellipse {
+  stroke-width: 1.1;
+  opacity: 0.72;
+}
+
+.orbitB {
+  animation: markSpinRev 28s linear infinite;
+}
+
+.orbitB ellipse {
+  stroke-width: 0.95;
+  opacity: 0.45;
+  stroke-dasharray: 6 10;
+}
+
+.core {
+  fill: currentColor;
+  opacity: 0.95;
+}
+
+.spark {
+  fill: currentColor;
+  transform-origin: 48px 48px;
+  animation: markRise 3.8s ease-in-out infinite;
+}
+
+.node {
+  fill: currentColor;
+}
+
+.nodeSoft {
+  fill: currentColor;
+  opacity: 0.55;
+}
+
+@keyframes markPulse {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes markSpin {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(332deg);
+  }
+}
+
+@keyframes markSpinRev {
+  from {
+    transform: rotate(42deg);
+  }
+  to {
+    transform: rotate(-318deg);
+  }
+}
+
+@keyframes markRise {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ringOuter,
+  .orbitA,
+  .orbitB,
+  .spark {
+    animation: none;
+  }
+
+  .orbitA {
+    transform: rotate(-28deg);
+  }
+
+  .orbitB {
+    transform: rotate(42deg);
+  }
+}

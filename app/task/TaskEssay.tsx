@@ -1,3 +1,4 @@
+import { CosmismMark } from "../components/CosmismMark";
 import styles from "./task.module.css";
 
 export default function TaskPage() {
@@ -9,44 +10,33 @@ export default function TaskPage() {
 
       <header className={styles.hero} id="top">
         <div className={styles.ihPage}>
-          <h1 className={styles.ihTitle}>
-            <span className={styles.vh}>Church of Cosmism</span>
-            <span aria-hidden="true">
-              <span className={styles.ihL}>
-                <span className={styles.ihWd}>CHURCH OF</span>
+          {/* Brand lockup: Church of Cosmism — no leading "the", no date */}
+          <div className={styles.brandLockup}>
+            <CosmismMark className={styles.brandMark} />
+            <h1 className={styles.ihTitle}>
+              <span className={styles.vh}>Church of Cosmism</span>
+              <span className={styles.brandLine} aria-hidden="true">
+                Church of
               </span>
-              <span className={styles.ihL}>
-                <span className={styles.ihWd}>COSMISM</span>
+              <span className={styles.brandName} aria-hidden="true">
+                Cosmism
               </span>
-            </span>
-          </h1>
+            </h1>
+          </div>
 
-          <p className={`${styles.ihDef} ${styles.ihSc}`}>
-            <span className={styles.vh}>
-              I will establish this church so my family may be together forever.
-            </span>
-            <span aria-hidden="true">
-              <span className={`${styles.ihL} ${styles.ihQuote}`}>
-                &ldquo;I will establish this church so my family may be together
-                forever.&rdquo;
-              </span>
-            </span>
+          <p className={styles.ihDef}>
+            &ldquo;I will establish this church so my family may be together
+            forever.&rdquo;
           </p>
 
-          <p className={`${styles.ihNames} ${styles.ihSc}`}>
-            <span className={styles.ihL}>
-              <span className={styles.ihAu}>
-                <span className={styles.ihNm}>
-                  <span className={styles.ihWd}>Hyrum</span>{" "}
-                  <span className={styles.ihWd}>Wolf</span>
-                </span>
-              </span>
-            </span>
-          </p>
+          <p className={styles.ihNames}>Hyrum Wolf</p>
 
-          <p className={styles.ihDate}>
-            <time dateTime="2026-12-09">December 9, 2026</time>
-          </p>
+          <a className={styles.heroCue} href="#contents">
+            Continue
+            <span className={styles.heroCueArrow} aria-hidden="true">
+              ↓
+            </span>
+          </a>
         </div>
       </header>
 
@@ -182,7 +172,7 @@ export default function TaskPage() {
             It has been 1,993 years since Jesus Christ rose from the dead. In all
             that time, I have yet to find a church that has taken upon itself the
             responsibility of bringing about the resurrection of the dead through
-            tangible, measurable means. I plan to establish one: the Church of
+            tangible, measurable means. I plan to establish one: Church of
             Cosmism.
           </p>
           <p>
@@ -242,7 +232,7 @@ export default function TaskPage() {
         </header>
         <div className={styles.prose}>
           <p>
-            The Church of Cosmism will believe in, follow, and be subject to
+            Church of Cosmism will believe in, follow, and be subject to
             humanity&apos;s Common Task. I do not claim to have come up with this
             Task. Much of it can already be found in the religious beliefs of
             people throughout history.
@@ -418,7 +408,7 @@ export default function TaskPage() {
           </p>
           <p>
             With the fellowship, I believe I can begin gathering the critical
-            founding members of the Church of Cosmism immediately. I will formally
+            founding members of Church of Cosmism immediately. I will formally
             announce my intention to build the first Temple of Divine Wisdom and
             work to have it in operation by the 2,000-year anniversary of the
             resurrection of Jesus Christ. My first priorities will be gathering
@@ -554,7 +544,7 @@ export default function TaskPage() {
         </header>
         <div className={styles.prose}>
           <p>
-            I mean to found the Church of Cosmism, declare the Common Task, and
+            I mean to found Church of Cosmism, declare the Common Task, and
             build the first Temple of Divine Wisdom. I am ambitious. I am
             serious. I am committed to this no matter what. I know this sounds
             impossible. My certainty comes from my love for my family.
@@ -585,6 +575,9 @@ export default function TaskPage() {
       </section>
 
       <footer className={styles.footer}>
+        <div className={styles.footerMarkWrap} aria-hidden="true">
+          <CosmismMark className={styles.footerMark} />
+        </div>
         <a className={styles.footerTop} href="#top">
           Return to top of page
         </a>

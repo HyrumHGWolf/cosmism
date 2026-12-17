@@ -1,7 +1,7 @@
-/* Route-local surface lock for /task — cool blue-white, not sketchbook cream. */
-html,
-body {
-  background: #f7f9fc !important;
-  background-color: #f7f9fc !important;
+/* Task route surface — cool mist paper, not sketchbook cream. */
+html:has(.taskRoot),
+body:has(.taskRoot) {
+  background: #e7eef0 !important;
+  background-color: #e7eef0 !important;
   background-image: none !important;
 }

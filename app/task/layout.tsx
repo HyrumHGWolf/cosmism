@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { Source_Serif_4, IBM_Plex_Mono } from "next/font/google";
+import { Literata, Syne } from "next/font/google";
 import { TaskChrome } from "./TaskChrome";
 import "./task-surface.css";
 import styles from "./task.module.css";
 
-const serif = Source_Serif_4({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-task-serif",
+const brand = Syne({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-ch-brand",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
+const body = Literata({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-task-mono",
+  variable: "--font-ch-body",
   display: "swap",
 });
 
@@ -32,7 +31,9 @@ export default function TaskLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`${serif.variable} ${mono.variable} ${styles.root}`}>
+    <div
+      className={`taskRoot ${brand.variable} ${body.variable} ${styles.root}`}
+    >
       <TaskChrome />
       {children}
     </div>

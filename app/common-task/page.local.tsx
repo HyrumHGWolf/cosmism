@@ -86,7 +86,7 @@ export default function CommonTaskPublicPage() {
           <h2 className={styles.sectionTitle}>The Common Task</h2>
           <div className={styles.prose}>
             <p>
-              The Church of Cosmism believes in, follows, and is subject to
+              Church of Cosmism believes in, follows, and is subject to
               humanity&apos;s Common Task. This is the Task.
             </p>
           </div>

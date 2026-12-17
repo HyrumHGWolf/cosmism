@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-/** Keep /task on pure white even though the root app body is sketchbook cream. */
+/** Keep /task on the Cosmism paper surface, not the sketchbook cream body. */
 export function TaskChrome() {
   useEffect(() => {
     const html = document.documentElement;
@@ -15,7 +15,7 @@ export function TaskChrome() {
       bodyBgImage: body.style.backgroundImage,
     };
 
-    const surface = "#f7f9fc";
+    const surface = "#e7eef0";
     html.style.setProperty("background", surface, "important");
     html.style.setProperty("background-color", surface, "important");
     body.style.setProperty("background", surface, "important");
